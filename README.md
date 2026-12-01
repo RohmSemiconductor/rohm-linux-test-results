@@ -1,20 +1,26 @@
 # Automated Linux driver test results
 This repository holds test results of automated Linux driver test system.
 <br>
-🔗[Accelerometer results](https://github.com/RohmSemiconductor/rohm-linux-test-results/tree/Sensor)
+🔗[Sensor results](https://github.com/RohmSemiconductor/rohm-linux-test-results/tree/Sensor)
 - KX022ACR-Z
 - KX132ACR-LBZ
+- BM1390
+- BU27034
 
 🔗[PMIC results](https://github.com/RohmSemiconductor/rohm-linux-test-results/tree/PMIC)
 - BD71815
 - BD71828
 - BD71837
 - BD71847
+- BD72720
 - BD96801
+- BD96802
+- BD96805
+- BD96806
 - BD9576
 
-🔗[ADC/DAC results](https://github.com/RohmSemiconductor/rohm-linux-test-results/tree/ADDAC)
-- BD79703
+🔗[DAC/ADC results](https://github.com/RohmSemiconductor/rohm-linux-test-results/tree/ADDAC)
+- BD79703 / BD79124
 
 <br>
 
