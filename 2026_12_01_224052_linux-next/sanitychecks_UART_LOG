@@ -1,0 +1,2420 @@
+Labgrid Console Logfile for main
+Logfile started at 2026-12-01 22:40:54.928798
+=== Log starts here ===
+reading args
+spl_load_image_fat_os: error reading image args, err - -1
+reading u-boot.img
+reading u-boot.img
+
+
+U-Boot 2014.04-00014-g47880f5 (Apr 22 2014 - 13:23:54)
+
+I2C:   ready
+DRAM:  512 MiB
+NAND:  0 MiB
+MMC:   OMAP SD/MMC: 0, OMAP SD/MMC: 1
+*** Warning - readenv() failed, using default environment
+
+Net:   <ethaddr> not set. Validating first E-fuse MAC
+cpsw, usb_ether
+Hit any key to stop autoboot:  1  0 
+gpio: pin 53 (gpio 53) value is 1
+mmc0 is current device
+gpio: pin 54 (gpio 54) value is 1
+SD/MMC found on device 0
+reading uEnv.txt
+583 bytes read in 4 ms (141.6 KiB/s)
+gpio: pin 55 (gpio 55) value is 1
+Loaded environment from uEnv.txt
+Importing environment from mmc ...
+Checking if uenvcmd is set ...
+gpio: pin 56 (gpio 56) value is 1
+Running uenvcmd ...
+cpsw Waiting for PHY auto negotiation to complete. done
+link up on port 0, speed 100, full duplex
+Using cpsw device
+TFTP from server 192.168.255.126; our IP address is 192.168.255.1
+Filename 'zImage'.
+Load address: 0x81000000
+Loading: *#################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #############
+	 2.4 MiB/s
+done
+Bytes transferred = 5901752 (5a0db8 hex)
+link up on port 0, speed 100, full duplex
+Using cpsw device
+TFTP from server 192.168.255.126; our IP address is 192.168.255.1
+Filename 'am335x-boneblack.dtb'.
+Load address: 0x82000000
+Loading: *#######
+	 2.3 MiB/s
+done
+Bytes transferred = 98486 (180b6 hex)
+Kernel image @ 0x81000000 [ 0x000000 - 0x5a0db8 ]
+## Flattened Device Tree blob at 82000000
+   Booting using the fdt blob at 0x82000000
+   Using Device Tree in place at 82000000, end 8201b0b5
+
+Starting kernel ...
+
+[    0.000000] Booting Linux on physical CPU 0x0
+[    0.000000] Linux version 7.4.0-rc5-next-20261201 (user01@drvtest01) (arm-none-eabi-gcc (Arm GNU Toolchain 14.2.Rel1 (Build arm-14.52)) 14.2.1 20241119, GNU ld (Arm GNU Toolchain 14.2.Rel1 (Build arm-14.52)) 2.43.1.20241119) #1 SMP Tue Dec  1 22:39:53 EET 2026
+[    0.000000] CPU: ARMv7 Processor [413fc082] revision 2 (ARMv7), cr=10c5387d
+[    0.000000] CPU: PIPT / VIPT nonaliasing data cache, VIPT aliasing instruction cache
+[    0.000000] OF: fdt: Machine model: TI AM335x BeagleBone Black
+[    0.000000] Memory policy: Data cache writeback
+[    0.000000] cma: Reserved 16 MiB at 0x9e800000
+[    0.000000] CPU: All CPU(s) started in SVC mode.
+[    0.000000] AM335X ES2.1 (sgx neon)
+[    0.000000] Zone ranges:
+[    0.000000]   Normal   [mem 0x0000000080000000-0x000000009fdfffff]
+[    0.000000]   HighMem  empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000080000000-0x000000009fdfffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000080000000-0x000000009fdfffff]
+[    0.000000] On node 0, zone Normal: 512 pages in unavailable ranges
+[    0.000000] percpu: Embedded 18 pages/cpu s42316 r8192 d23220 u73728
+[    0.000000] Kernel command line: console=ttyO0,115200n8 root=/dev/nfs rw nfsroot=192.168.255.126:/home/user01/nfs,nfsvers=3 ip=192.168.255.1:192.168.255.126::255.255.255.0:bbb1:eth0 nfsrootdebug fw_devlink=no
+[    0.000000] Unknown kernel command line parameters "nfsrootdebug", will be passed to user space.
+[    0.000000] printk: log buffer data + meta data: 65536 + 204800 = 270336 bytes
+[    0.000000] Dentry cache hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 32768 (order: 5, 131072 bytes, linear)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 130560
+[    0.000000] mem auto-init: stack:off, heap alloc:off, heap free:off
+[    0.000000] SLUB: HWalign=16, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.000000] rcu: Hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU event tracing is enabled.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=2 to nr_cpu_ids=1.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 10 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+[    0.000000] NR_IRQS: 16, nr_irqs: 16, preallocated irqs: 16
+[    0.000000] IRQ: Found an INTC at 0x(ptrval) (revision 5.0) with 128 interrupts
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+[    0.000000] TI gptimer clocksource: always-on /ocp/interconnect@44c00000/segment@200000/target-module@31000
+[    0.000003] sched_clock: 32 bits at 24MHz, resolution 41ns, wraps every 89478484971ns
+[    0.000027] clocksource: dmtimer: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 79635851949 ns
+[    0.000660] TI gptimer clockevent: 24000000 Hz at /ocp/interconnect@48000000/segment@0/target-module@40000
+[    0.002674] Console: colour dummy device 80x30
+[    0.002758] WARNING: Your 'console=ttyO0' has been replaced by 'ttyS0'
+[    0.002766] This ensures that you still see kernel messages. Please
+[    0.002771] update your kernel commandline.
+[    0.002812] Calibrating delay loop... 996.14 BogoMIPS (lpj=4980736)
+[    0.090709] CPU: Testing write buffer coherency: ok
+[    0.090822] CPU0: Spectre v2: using BPIALL workaround
+[    0.090832] pid_max: default: 32768 minimum: 301
+[    0.091181] VFS: Disk quotas dquot_6.6.0
+[    0.091210] VFS: Dquot-cache hash table entries: 1024 (4096 bytes)
+[    0.091264] Mount-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.091281] Mountpoint-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.091728] VFS: Finished mounting rootfs on nullfs
+[    0.093343] CPU0: thread -1, cpu 0, socket -1, mpidr 0
+[    0.095527] Setting up static identity map for 0x80100000 - 0x80100078
+[    0.095815] rcu: Hierarchical SRCU implementation.
+[    0.095825] rcu: 	Max phase no-delay instances is 1000.
+[    0.098135] smp: Bringing up secondary CPUs ...
+[    0.098208] smp: Brought up 1 node, 1 CPU
+[    0.098221] SMP: Total of 1 processors activated (996.14 BogoMIPS).
+[    0.098233] CPU: All CPU(s) started in SVC mode.
+[    0.098506] Memory: 479212K/522240K available (12288K kernel code, 1297K rwdata, 3208K rodata, 1024K init, 270K bss, 24448K reserved, 16384K cma-reserved, 0K highmem)
+[    0.099351] devtmpfs: initialized
+[    0.117008] VFP support v0.3: implementor 41 architecture 3 part 30 variant c rev 3
+[    0.117430] posixtimers hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.117469] futex hash table entries: 256 (16384 bytes on 1 NUMA nodes, total 16 KiB, linear).
+[    0.120996] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.122610] DMA: preallocated 256 KiB pool for atomic coherent allocations
+[    0.123102] audit: initializing netlink subsys (disabled)
+[    0.123647] audit: type=2000 audit(0.120:1): state=initialized audit_enabled=0 res=1
+[    0.124620] thermal_sys: Registered thermal governor 'fair_share'
+[    0.124633] thermal_sys: Registered thermal governor 'step_wise'
+[    0.124642] thermal_sys: Registered thermal governor 'user_space'
+[    0.124764] cpuidle: using governor menu
+[    0.142826] /ocp/interconnect@48000000/segment@300000/target-module@e000/lcdc@0: Fixed dependency cycle(s) with /ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0/tda19988@70
+[    0.142910] /ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0/tda19988@70: Fixed dependency cycle(s) with /ocp/interconnect@48000000/segment@300000/target-module@e000/lcdc@0
+[    0.146316] No ATAGs?
+[    0.146339] hw-breakpoint: debug architecture 0x4 unsupported.
+[    0.148640] kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+[    0.162385] iommu: Default domain type: Translated
+[    0.162403] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.165025] SCSI subsystem initialized
+[    0.165928] pps_core: LinuxPPS API ver. 1 registered
+[    0.165939] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.165963] PTP clock support registered
+[    0.171442] vgaarb: loaded
+[    0.171817] clocksource: Switched to clocksource dmtimer
+[    0.195960] NET: Registered PF_INET protocol family
+[    0.196253] IP idents hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.197571] tcp_listen_portaddr_hash hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.197608] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.197625] TCP established hash table entries: 4096 (order: 2, 16384 bytes, linear)
+[    0.197670] TCP bind hash table entries: 4096 (order: 4, 65536 bytes, linear)
+[    0.197770] TCP: Hash tables configured (established 4096 bind 4096)
+[    0.197877] UDP hash table entries: 256 (order: 2, 14336 bytes, linear)
+[    0.198063] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.203059] RPC: Registered named UNIX socket transport module.
+[    0.203080] RPC: Registered udp transport module.
+[    0.203086] RPC: Registered tcp transport module.
+[    0.203091] RPC: Registered tcp-with-tls transport module.
+[    0.203096] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    0.203122] PCI: CLS 0 bytes, default 64
+[    0.203450] NET: Registered PF_INET6 protocol family
+[    0.213240] Segment Routing with IPv6
+[    0.213346] In-situ OAM (IOAM) with IPv6
+[    0.214823] Initialise system trusted keyrings
+[    0.215669] workingset: timestamp_bits=14 (anon: 9) max_order=17 bucket_order=3 (anon: 8)
+[    0.216530] Key type nfs_keyring registered
+[    0.217532] NFS: Registering the id_resolver key type
+[    0.217611] Key type id_resolver registered
+[    0.217619] Key type id_legacy registered
+[    0.217634] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    0.217645] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    0.217752] jffs2: version 2.2. (NAND) (SUMMARY)  © 2001-2006 Red Hat, Inc.
+[    0.218313] Key type asymmetric registered
+[    0.218333] Asymmetric key parser 'x509' registered
+[    0.218380] io scheduler mq-deadline registered
+[    0.218390] io scheduler kyber registered
+[    0.218476] io scheduler bfq registered
+[    0.220733] target-module@4b000000:target-module@140000:pmu@0:fck: device ID is greater than 24
+[    0.233509] ledtrig-cpu: registered to indicate activity on CPUs
+[    0.237737] Serial: 8250/16550 driver, 6 ports, IRQ sharing enabled
+[    0.284236] brd: module loaded
+[    0.295438] loop: module loaded
+[    0.296492] mtdoops: mtd device (mtddev=name/number) must be supplied
+[    0.304508] i2c_dev: i2c /dev entries driver
+[    0.305762] cpuidle: enable-method property 'ti,am3352' found operations
+[    0.321309] hw perfevents: enabled with armv7_cortex_a8 PMU driver, 5 (8000000f) counters available
+[    0.322116] Initializing XFRM netlink socket
+[    0.322171] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    0.323175] NET: Registered PF_PACKET protocol family
+[    0.323197] PFKEY is deprecated and scheduled to be removed in 2027, please contact the netdev mailing list
+[    0.323220] NET: Registered PF_KEY protocol family
+[    0.323400] Key type dns_resolver registered
+[    0.323628] ThumbEE CPU extension supported.
+[    0.323650] Registering SWP/SWPB emulation handler
+[    0.324227] omap_voltage_late_init: Voltage driver support not added
+[    0.324950] SmartReflex Class3 initialized
+[    0.349485] Loading compiled-in X.509 certificates
+[    0.469884] /ocp/interconnect@44c00000/segment@200000/target-module@10000/scm@0/pinmux@800: Fixed dependency cycle(s) with /ocp/interconnect@44c00000/segment@200000/target-module@10000/scm@0/pinmux@800/clkout2-pins
+[    0.470552] pinctrl-single 44e10800.pinmux: 142 pins, size 568
+[    0.576186] OMAP GPIO hardware version 0.1
+[    0.603726] omap_i2c 4819c000.i2c: bus 2 rev0.11 at 100 kHz
+[    0.628575] sdhci-omap 481d8000.mmc: supply pbias not found, using dummy regulator
+[    0.628990] sdhci-omap 481d8000.mmc: supply vqmmc not found, using dummy regulator
+[    0.634061] 48000000.interconnect:segment@200000:target-module@0:mpu@0:fck: device ID is greater than 24
+[    0.738238] davinci_mdio 4a101000.mdio: davinci mdio revision 1.6, bus freq 1000000
+[    0.878317] davinci_mdio 4a101000.mdio: phy[0]: device 4a101000.mdio:00, driver SMSC LAN8710/LAN8720
+[    0.879083] cpsw-switch 4a100000.switch: initialized cpsw ale version 1.4
+[    0.879104] cpsw-switch 4a100000.switch: ALE Table size 1024, Policers 0
+[    0.879295] cpsw-switch 4a100000.switch: cpts: overflow check period 500 (jiffies)
+[    0.879312] cpsw-switch 4a100000.switch: CPTS: ref_clk_freq:250000000 calc_mult:2147483648 calc_shift:29 error:0 nsec/sec
+[    0.879430] cpsw-switch 4a100000.switch: Detected MACID = 6c:ec:eb:68:de:78
+[    0.881243] cpsw-switch 4a100000.switch: initialized (regs 0x4a100000, pool size 256) hw_ver:0019010C 1.12 (0)
+[    0.918661] edma 49000000.dma: TI EDMA DMA engine driver
+[    0.981261] 44e09000.serial: ttyS0 MMIO:0x44e09000 (irq = 34, base_baud = 3000000) is a 8250
+[    0.997807] printk: console [ttyS0] enabled
+[    1.383501] tps65217-pmic: Failed to locate of_node [id: -1]
+[    1.383869] tps65217-bl: Failed to locate of_node [id: -1]
+[    1.546565] platform tps65217-charger: DMA mask not set
+[    1.674109] platform tps65217-pwrbutton: DMA mask not set
+[    1.781843] tps65217 0-0024: TPS65217 ID 0xe version 1.2
+[    1.782912] omap_i2c 44e0b000.i2c: bus 0 rev0.11 at 400 kHz
+[    2.015648] omap_gpio 44e07000.gpio: Could not set line 6 debounce to 200000 microseconds (-22)
+[    2.015661] sdhci-omap 48060000.mmc: Got CD GPIO
+[    2.016007] sdhci-omap 48060000.mmc: supply pbias not found, using dummy regulator
+[    2.016954] sdhci-omap 48060000.mmc: supply vqmmc not found, using dummy regulator
+[    2.019839] sdhci-omap 481d8000.mmc: supply pbias not found, using dummy regulator
+[    2.130046] sdhci-omap 481d8000.mmc: supply vqmmc not found, using dummy regulator
+[    2.183307] mmc0: SDHCI controller on 48060000.mmc [48060000.mmc] using External DMA
+[    2.183671] mmc1: SDHCI controller on 481d8000.mmc [481d8000.mmc] using External DMA
+[    2.184669] cpsw-switch 4a100000.switch: starting ndev. mode: dual_mac
+[    2.358572] SMSC LAN8710/LAN8720 4a101000.mdio:00: attached PHY driver (mii_bus:phy_addr=4a101000.mdio:00, irq=POLL)
+[    2.505753] mmc1: new high speed MMC card at address 0001
+[    2.507117] mmcblk1: mmc1:0001 MMC04G 3.60 GiB
+[    2.523992] mmc0: new high speed SDHC card at address aaaa
+[    2.530765] mmcblk0: mmc0:aaaa SE32G 29.7 GiB
+[    2.540333]  mmcblk1: p1 p2
+[    2.541717] mmcblk1boot0: mmc1:0001 MMC04G 2.00 MiB
+[    2.558011]  mmcblk0: p1 p2
+[    2.562319] mmcblk1boot1: mmc1:0001 MMC04G 2.00 MiB
+[    2.586609] mmcblk1rpmb: mmc1:0001 MMC04G 128 KiB, chardev (248:0)
+[    5.522572] cpsw-switch 4a100000.switch eth0: Link is Up - 100Mbps/Full - flow control off
+[    5.551838] IP-Config: Complete:
+[    5.551853]      device=eth0, hwaddr=6c:ec:eb:68:de:78, ipaddr=192.168.255.1, mask=255.255.255.0, gw=255.255.255.255
+[    5.551875]      host=bbb1, domain=, nis-domain=(none)
+[    5.551883]      bootserver=192.168.255.126, rootserver=192.168.255.126, rootpath=
+[    5.552296] clk: Disabling unused clocks
+[    5.552495] PM: genpd: Disabling unused power domains
+[    5.552981] KTAP version 1
+[    5.552999] 1..0
+[    5.615184] VFS: Mounted root (nfs filesystem) on device 0:21.
+[    5.616022] devtmpfs: mounted
+[    5.616294] VFS: Pivoted into new rootfs
+[    5.617918] Freeing unused kernel image (initmem) memory: 1024K
+[    5.618556] Run /sbin/init as init process
+[    6.300017] systemd[1]: System time before build time, advancing clock.
+[    7.821844] random: crng init done
+[    7.830506] systemd[1]: systemd 232 running in system mode. (+PAM +AUDIT +SELINUX +IMA +APPARMOR +SMACK +SYSVINIT +UTMP +LIBCRYPTSETUP +GCRYPT +GNUTLS +ACL +XZ +LZ4 +SECCOMP +BLKID +ELFUTILS +KMOD +IDN)
+[    7.831263] systemd[1]: Detected architecture arm.
+
+Welcome to [1mDebian GNU/Linux 9 (stretch)[0m!
+
+[    7.884759] systemd[1]: Set hostname to <arm>.
+[[0;32m  OK  [0m] Set up automount Arbitrary Executab…rmats [    8.930548] systemd[1]: Set up automount Arbitrary Executable File Formats File System Automount Point.
+File System Automount Point.
+[[0;32m  OK  [0m] Reached target Remote File Systems.
+[    8.962332] systemd[1]: Reached target Remote File Systems.
+[[0;32m  OK  [0m] Listening on Syslog Socket.
+[    8.985550] systemd[1]: syslog.socket: SO_PASSSEC failed: Operation not supported
+[    8.985745] systemd[1]: Listening on Syslog Socket.
+[[0;32m  OK  [0m] Listening on Journal Socket (/dev/log).
+[    9.005183] systemd[1]: systemd-journald-dev-log.socket: SO_PASSSEC failed: Operation not supported
+[    9.005419] systemd[1]: Listening on Journal Socket (/dev/log).
+[[0;32m  OK  [0m] Listening on /dev/initctl Compatibility Name[    9.028853] systemd[1]: Listening on /dev/initctl Compatibility Named Pipe.
+d Pipe.
+[[0;32m  OK  [0m] Started Dispatch Password Requests to Console Directory Watch.
+[[0;32m  OK  [0m] Listening on udev Control Socket.
+[[0;32m  OK  [0m] Listening on udev Kernel Socket.
+[[0;32m  OK  [0m] Listening on Journal Audit Socket.
+[[0;32m  OK  [0m] Created slice System Slice.
+[[0;32m  OK  [0m] Created slice system-serial\x2dgetty.slice.
+         Mounting POSIX Message Queue File System...
+         Mounting Debug File System...
+[[0;32m  OK  [0m] Created slice User and Session Slice.
+[[0;32m  OK  [0m] Reached target Slices.
+[[0;32m  OK  [0m] Started Forward Password Requests to Wall Directory Watch.
+[[0;32m  OK  [0m] Reached target Encrypted Volumes.
+[[0;32m  OK  [0m] Reached target Paths.
+[[0;32m  OK  [0m] Listening on Journal Socket.
+         Starting Load Kernel Modules...
+         Starting Create list of required st…ce nodes for the current kernel...
+         Starting Journal Service...
+         Starting Remount Root and Kernel File Systems...
+[[0;32m  OK  [0m] Created slice system-getty.slice.
+[[0;32m  OK  [0m] Reached target Swap.
+[[0;32m  OK  [0m] Mounted POSIX Message Queue File System.
+[[0;32m  OK  [0m] Mounted Debug File System.
+[[0;32m  OK  [0m] Started Create list of required sta…vice nodes for the current kernel.
+         Starting Create Static Device Nodes in /dev...
+[[0;32m  OK  [0m] Started Load Kernel Modules.
+         Mounting Configuration File System...
+         Starting Apply Kernel Variables...
+[[0;32m  OK  [0m] Started Remount Root and Kernel File Systems.
+         Starting udev Coldplug all Devices...
+         Starting Load/Save Random Seed...
+[[0;32m  OK  [0m] Mounted Configuration File System.
+[[0;32m  OK  [0m] Started Apply Kernel Variables.
+[[0;32m  OK  [0m] Started Load/Save Random Seed.
+[[0;32m  OK  [0m] Started Create Static Device Nodes in /dev.
+         Starting udev Kernel Device Manager...
+[[0;32m  OK  [0m] Reached target Local File Systems (Pre).
+[[0;32m  OK  [0m] Reached target Local File Systems.
+         Starting Raise network interfaces...
+[[0;32m  OK  [0m] Started Journal Service.
+         Starting Flush Journal to Persistent Storage...
+[   11.206470] systemd-journald[87]: Received request to flush runtime journal from PID 1
+[[0;32m  OK  [0m] Started Flush Journal to Persistent Storage.
+         Starting Create Volatile Files and Directories...
+[[0;32m  OK  [0m] Started udev Kernel Device Manager.
+[   12.646782] omap_prm 44e00d00.prm: sync_state() pending due to 44d00000.cpu
+[[0;32m  OK  [0m] Started Create Volatile Files and Directories.
+         Starting Network Time Synchronization...
+         Starting Update UTMP about System Boot/Shutdown...
+[[0;32m  OK  [0m] Started Update UTMP about System Boot/Shutdown.
+[[0;32m  OK  [0m] Started Network Time Synchronization.
+[[0;32m  OK  [0m] Reached target System Time Synchronized.
+[[0;32m  OK  [0m] Started udev Coldplug all Devices.
+[[0;32m  OK  [0m] Reached target System Initialization.
+[[0;32m  OK  [0m] Listening on Avahi mDNS/DNS-SD Stack Activation Socket.
+[[0;32m  OK  [0m] Listening on D-Bus System Message Bus Socket.
+[[0;32m  OK  [0m] Reached target Sockets.
+[[0;32m  OK  [0m] Reached target Basic System.
+         Starting Generic Board Startup...
+[[0;32m  OK  [0m] Started D-Bus System Message Bus.
+[   14.907449] remoteproc remoteproc0: wkup_m3 is available
+[   15.226923] omap_rtc 44e3e000.rtc: registered as rtc0
+[   15.227027] omap_rtc 44e3e000.rtc: setting system clock to 2000-01-01T00:00:00 UTC (946684800)
+[   15.247151] omap_wdt: OMAP Watchdog Timer Rev 0x01: initial timeout 60 sec
+[   15.327909] at24 2-0054: supply vcc not found, using dummy regulator
+[   15.376458] at24 2-0055: supply vcc not found, using dummy regulator
+[   15.414970] at24 2-0056: supply vcc not found, using dummy regulator
+[   15.464895] at24 2-0057: supply vcc not found, using dummy regulator
+[   15.523206] at24 0-0050: 4096 byte 24c32 EEPROM, writable, 1 bytes/write
+[   15.524195] am335x-phy-driver 47401300.usb-phy: dummy supplies not allowed for exclusive requests (id=vbus)
+[   15.941028] input: tps65217_pwrbutton as /devices/platform/ocp/44c00000.interconnect/44c00000.interconnect:segment@200000/44e0b000.target-module/44e0b000.i2c/i2c-0/0-0024/tps65217-pwrbutton/input/input0
+[   16.124207] am335x-phy-driver 47401b00.usb-phy: dummy supplies not allowed for exclusive requests (id=vbus)
+[   16.700267] usbcore: registered new interface driver usbfs
+[   16.700364] usbcore: registered new interface driver hub
+[   16.700478] usbcore: registered new device driver usb
+[   17.428823] musb-hdrc musb-hdrc.1: MUSB HDRC host driver
+[   17.428886] musb-hdrc musb-hdrc.1: new USB bus registered, assigned bus number 1
+[   17.539296] usb usb1: New USB device found: idVendor=1d6b, idProduct=0002, bcdDevice=7.04
+[   17.546642] usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[   17.546682] usb usb1: Product: MUSB HDRC host driver
+[   17.546692] usb usb1: Manufacturer: Linux 7.4.0-rc5-next-20261201 musb-hcd
+[   17.546701] usb usb1: SerialNumber: musb-hdrc.1
+[   17.582660] hub 1-0:1.0: USB hub found
+[   17.584370] hub 1-0:1.0: 1 port detected
+[   17.717551] omap-mailbox 480c8000.mailbox: omap mailbox rev 0x400
+[   17.762552] remoteproc remoteproc0: powering up wkup_m3
+[   17.824718] remoteproc remoteproc0: Direct firmware load for am335x-pm-firmware.elf failed with error -2
+[   17.824774] remoteproc remoteproc0: request_firmware failed: -2
+[   17.824789] wkup_m3_ipc 44e11324.wkup_m3_ipc: rproc_boot failed
+[   18.144236] tda998x 0-0070: found TDA19988
+         Starting Connection service...
+         Starting Telephony service...
+[[0;32m  OK  [0m] Started Regular background program processing daemon.
+         Starting LSB: Load kernel modules needed to enable cpufreq scaling...
+[[0;32m  OK  [0m] Started Daily apt download activities.
+[[0;32m  OK  [0m] Started Daily apt upgrade and clean activities.
+         Starting System Logging Service...
+[[0;32m  OK  [0m] Started Daily Cleanup of Temporary Directories.
+[[0;32m  OK  [0m] Reached target Timers.
+         Starting DUN service...
+         Starting LSB: Start busybox udhcpd at boot time...
+         Starting Avahi mDNS/DNS-SD Stack...
+         Starting Cape Manager Service...
+         Starting Login Service...
+[   20.798192] omap_rng 48310000.rng: Random Number Generator ver. 20
+[[0;32m  OK  [0m] Found device /dev/ttyS0.
+[   22.035889] [drm] Initialized tilcdc 1.0.0 for 4830e000.lcdc on minor 0
+[   22.037106] tilcdc 4830e000.lcdc: [drm] Cannot find any crtc or sizes
+[   22.041510] tilcdc 4830e000.lcdc: [drm] Cannot find any crtc or sizes
+[   22.595648] omap-aes 53500000.aes: OMAP AES hw accel rev: 3.2
+[   22.623939] omap-aes 53500000.aes: will run requests pump with realtime priority
+[   22.639393] omap-sham 53100000.sham: hw accel on OMAP rev 4.3
+[   22.664928] PM: Cannot get wkup_m3_ipc handle
+[   22.677669] omap-sham 53100000.sham: will run requests pump with realtime priority
+[   22.696363] PM: Cannot get wkup_m3_ipc handle
+[[0;32m  OK  [0m] Started System Logging Service.
+[[0;32m  OK  [0m] Started Cape Manager Service.
+[   24.230507] Bluetooth: Core ver 2.22
+[   24.230683] NET: Registered PF_BLUETOOTH protocol family
+[   24.230694] Bluetooth: HCI device and connection manager initialized
+[   24.230728] Bluetooth: HCI socket layer initialized
+[   24.230744] Bluetooth: L2CAP socket layer initialized
+[   24.230774] Bluetooth: SCO socket layer initialized
+[[0;32m  OK  [0m] Started Raise network interfaces.
+[   26.722866] gpio-537 (nxp,calib): gpiod_direction_output_nonotify: tried to set a GPIO tied to an IRQ as output
+[   26.727938] PM: Cannot get wkup_m3_ipc handle
+[   26.835468] PM: Cannot get wkup_m3_ipc handle
+[   26.926169] tda9950 0-0034: TDA9950 CEC interface, hardware version 3.3
+[   26.961693] PM: Cannot get wkup_m3_ipc handle
+[[0;32m  OK  [0m] Started LSB: Start busybox udhcpd at boot time.
+[[0;32m  OK  [0m] Started LSB: Load kernel modules needed to enable cpufreq scaling.
+[   28.570296] configfs-gadget.g_multi gadget.0 usb0: HOST MAC 1c:ba:8c:a2:ed:6c
+[   28.570487] configfs-gadget.g_multi gadget.0 usb0: MAC 1c:ba:8c:a2:ed:70
+[   28.591990] configfs-gadget.g_multi gadget.0 usb1: HOST MAC 1c:ba:8c:a2:ed:6c
+[   28.592033] configfs-gadget.g_multi gadget.0 usb1: MAC 1c:ba:8c:a2:ed:6d
+[   28.597359] PM: Cannot get wkup_m3_ipc handle
+[[0;32m  OK  [0m] Started Telephony service.
+[[0;32m  OK  [0m] Started DUN service.
+[[0;32m  OK  [0m] Started Connection service.
+[[0;32m  OK  [0m] Started Avahi mDNS/DNS-SD Stack.
+[[0;32m  OK  [0m] Started Login Service.
+         Starting Hostname Service...
+         Starting WPA supplicant...
+[[0;32m  OK  [0m] Reached target Sound Card.
+         Starting LSB: set CPUFreq kernel parameters...
+[[0;32m  OK  [0m] Started Hostname Service.
+[[0;32m  OK  [0m] Started WPA supplicant.
+[[0;32m  OK  [0m] Reached target Network.
+         Starting The Apache HTTP Server...
+[[0;32m  OK  [0m] Reached target Network is Online.
+         Starting LSB: Advanced IEEE 802.11 management daemon...
+         Starting Permit User Sessions...
+         Starting OpenBSD Secure Shell server...
+[[0;32m  OK  [0m] Started LSB: Advanced IEEE 802.11 management daemon.
+[[0;32m  OK  [0m] Started LSB: set CPUFreq kernel parameters.
+[[0;32m  OK  [0m] Started Permit User Sessions.
+         Stopping LSB: Start busybox udhcpd at boot time...
+[[0;32m  OK  [0m] Started Getty on tty1.
+[[0;32m  OK  [0m] Started Serial Getty on ttyS0.
+[[0;32m  OK  [0m] Reached target Login Prompts.
+[[0;32m  OK  [0m] Stopped LSB: Start busybox udhcpd at boot time.
+[[0;32m  OK  [0m] Started OpenBSD Secure Shell server.
+         Starting dnsmasq - A lightweight DHCP and caching DNS server...
+[[0;32m  OK  [0m] Started The Apache HTTP Server.
+[[0;32m  OK  [0m] Started dnsmasq - A lightweight DHCP and caching DNS server.
+[[0;32m  OK  [0m] Reached target Host and Network Name Lookups.
+[[0;32m  OK  [0m] Started Serial Getty on ttyGS0.
+[[0;32m  OK  [0m] Started Generic Board Startup.
+[[0;32m  OK  [0m] Reached target Multi-User System.
+[[0;32m  OK  [0m] Reached target Graphical Interface.
+         Starting Update UTMP about System Runlevel Changes...
+[[0;32m  OK  [0m] Started Update UTMP about System Runlevel Changes.
+
+Debian GNU/Linux 9 arm ttyS0
+
+default username:password is [debian:temppwd]
+
+arm login: root
+Password: 
+Last login: Sat Jan  1 00:00:23 UTC 2000 on ttyS0
+root
+Linux arm 7.4.0-rc5-next-20261201 #1 SMP Tue Dec  1 22:39:53 EET 2026 armv7l
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+root@arm:~# root
+-bash: root: command not found
+root@arm:~# dmesg -n 1
+root@arm:~# echo 'ZZLS''CTUQOL'
+ZZLSCTUQOL
+root@arm:~# run() { echo -n "$MARKER"; sh -c "$@"; echo "$MARKER $?"; }
+root@arm:~# echo 'CGJV''UXWQKP'
+CGJVUXWQKP
+root@arm:~# MARKER='GWVG''CLSPHM' run 'cat /proc/version'
+GWVGCLSPHMLinux version 7.4.0-rc5-next-20261201 (user01@drvtest01) (arm-none-eabi-gcc (Arm GNU Toolchain 14.2.Rel1 (Build arm-14.52)) 14.2.1 20241119, GNU ld (Arm GNU Toolchain 14.2.Rel1 (Build arm-14.52)) 2.43.1.20241119) #1 SMP Tue Dec  1 22:39:53 EET 2026
+GWVGCLSPHM 0
+root@arm:~# echo 'FUXE''WQTXBC'
+FUXEWQTXBC
+root@arm:~# MARKER='VLBH''FNYUMF' run false
+VLBHFNYUMFVLBHFNYUMF 1
+root@arm:~# Labgrid Console Logfile for main
+Logfile started at 2026-12-01 22:41:51.484368
+=== Log starts here ===
+
+root@arm:~# run() { echo -n "$MARKER"; sh -c "$@"; echo "$MARKER $?"; }
+root@arm:~# echo 'FQEV''VESHFA'
+FQEVVESHFA
+root@arm:~# MARKER='GEAL''GMVGFF' run 'ls /iio_generic_buffer; echo $?'
+GEALGMVGFF/iio_generic_buffer
+0
+GEALGMVGFF 0
+root@arm:~# Labgrid Console Logfile for main
+Logfile started at 2026-12-01 22:41:55.099437
+=== Log starts here ===
+
+root@arm:~# run() { echo -n "$MARKER"; sh -c "$@"; echo "$MARKER $?"; }
+root@arm:~# echo 'ZCJM''THKUNU'
+ZCJMTHKUNU
+root@arm:~# MARKER='FTAA''ZZLCZX' run dmesg
+FTAAZZLCZX[    0.000000] Booting Linux on physical CPU 0x0
+[    0.000000] Linux version 7.4.0-rc5-next-20261201 (user01@drvtest01) (arm-none-eabi-gcc (Arm GNU Toolchain 14.2.Rel1 (Build arm-14.52)) 14.2.1 20241119, GNU ld (Arm GNU Toolchain 14.2.Rel1 (Build arm-14.52)) 2.43.1.20241119) #1 SMP Tue Dec  1 22:39:53 EET 2026
+[    0.000000] CPU: ARMv7 Processor [413fc082] revision 2 (ARMv7), cr=10c5387d
+[    0.000000] CPU: PIPT / VIPT nonaliasing data cache, VIPT aliasing instruction cache
+[    0.000000] OF: fdt: Machine model: TI AM335x BeagleBone Black
+[    0.000000] Memory policy: Data cache writeback
+[    0.000000] cma: Reserved 16 MiB at 0x9e800000
+[    0.000000] CPU: All CPU(s) started in SVC mode.
+[    0.000000] AM335X ES2.1 (sgx neon)
+[    0.000000] Zone ranges:
+[    0.000000]   Normal   [mem 0x0000000080000000-0x000000009fdfffff]
+[    0.000000]   HighMem  empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000080000000-0x000000009fdfffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000080000000-0x000000009fdfffff]
+[    0.000000] On node 0, zone Normal: 512 pages in unavailable ranges
+[    0.000000] percpu: Embedded 18 pages/cpu s42316 r8192 d23220 u73728
+[    0.000000] pcpu-alloc: s42316 r8192 d23220 u73728 alloc=18*4096
+[    0.000000] pcpu-alloc: [0] 0 
+[    0.000000] Kernel command line: console=ttyO0,115200n8 root=/dev/nfs rw nfsroot=192.168.255.126:/home/user01/nfs,nfsvers=3 ip=192.168.255.1:192.168.255.126::255.255.255.0:bbb1:eth0 nfsrootdebug fw_devlink=no
+[    0.000000] Unknown kernel command line parameters "nfsrootdebug", will be passed to user space.
+[    0.000000] printk: log buffer data + meta data: 65536 + 204800 = 270336 bytes
+[    0.000000] Dentry cache hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 32768 (order: 5, 131072 bytes, linear)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 130560
+[    0.000000] mem auto-init: stack:off, heap alloc:off, heap free:off
+[    0.000000] SLUB: HWalign=16, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.000000] rcu: Hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU event tracing is enabled.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=2 to nr_cpu_ids=1.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 10 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+[    0.000000] NR_IRQS: 16, nr_irqs: 16, preallocated irqs: 16
+[    0.000000] IRQ: Found an INTC at 0x(ptrval) (revision 5.0) with 128 interrupts
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+[    0.000000] TI gptimer clocksource: always-on /ocp/interconnect@44c00000/segment@200000/target-module@31000
+[    0.000003] sched_clock: 32 bits at 24MHz, resolution 41ns, wraps every 89478484971ns
+[    0.000027] clocksource: dmtimer: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 79635851949 ns
+[    0.000660] TI gptimer clockevent: 24000000 Hz at /ocp/interconnect@48000000/segment@0/target-module@40000
+[    0.002674] Console: colour dummy device 80x30
+[    0.002758] WARNING: Your 'console=ttyO0' has been replaced by 'ttyS0'
+[    0.002766] This ensures that you still see kernel messages. Please
+[    0.002771] update your kernel commandline.
+[    0.002812] Calibrating delay loop... 996.14 BogoMIPS (lpj=4980736)
+[    0.090709] CPU: Testing write buffer coherency: ok
+[    0.090822] CPU0: Spectre v2: using BPIALL workaround
+[    0.090832] pid_max: default: 32768 minimum: 301
+[    0.091181] VFS: Disk quotas dquot_6.6.0
+[    0.091210] VFS: Dquot-cache hash table entries: 1024 (4096 bytes)
+[    0.091264] Mount-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.091281] Mountpoint-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.091728] VFS: Finished mounting rootfs on nullfs
+[    0.093343] CPU0: thread -1, cpu 0, socket -1, mpidr 0
+[    0.095527] Setting up static identity map for 0x80100000 - 0x80100078
+[    0.095815] rcu: Hierarchical SRCU implementation.
+[    0.095825] rcu: 	Max phase no-delay instances is 1000.
+[    0.098135] smp: Bringing up secondary CPUs ...
+[    0.098208] smp: Brought up 1 node, 1 CPU
+[    0.098221] SMP: Total of 1 processors activated (996.14 BogoMIPS).
+[    0.098233] CPU: All CPU(s) started in SVC mode.
+[    0.098506] Memory: 479212K/522240K available (12288K kernel code, 1297K rwdata, 3208K rodata, 1024K init, 270K bss, 24448K reserved, 16384K cma-reserved, 0K highmem)
+[    0.099351] devtmpfs: initialized
+[    0.117008] VFP support v0.3: implementor 41 architecture 3 part 30 variant c rev 3
+[    0.117430] posixtimers hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.117469] futex hash table entries: 256 (16384 bytes on 1 NUMA nodes, total 16 KiB, linear).
+[    0.120996] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.122610] DMA: preallocated 256 KiB pool for atomic coherent allocations
+[    0.123102] audit: initializing netlink subsys (disabled)
+[    0.123647] audit: type=2000 audit(0.120:1): state=initialized audit_enabled=0 res=1
+[    0.124620] thermal_sys: Registered thermal governor 'fair_share'
+[    0.124633] thermal_sys: Registered thermal governor 'step_wise'
+[    0.124642] thermal_sys: Registered thermal governor 'user_space'
+[    0.124764] cpuidle: using governor menu
+[    0.142826] /ocp/interconnect@48000000/segment@300000/target-module@e000/lcdc@0: Fixed dependency cycle(s) with /ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0/tda19988@70
+[    0.142910] /ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0/tda19988@70: Fixed dependency cycle(s) with /ocp/interconnect@48000000/segment@300000/target-module@e000/lcdc@0
+[    0.146316] No ATAGs?
+[    0.146339] hw-breakpoint: debug architecture 0x4 unsupported.
+[    0.148640] kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+[    0.154640] reg-fixed-voltage fixedregulator0: using DT '/fixedregulator0' for '(default)' GPIO lookup
+[    0.154701] of_get_named_gpiod_flags: can't parse 'gpios' property of node '/fixedregulator0[0]'
+[    0.154729] of_get_named_gpiod_flags: can't parse 'gpio' property of node '/fixedregulator0[0]'
+[    0.154748] reg-fixed-voltage fixedregulator0: using lookup tables for GPIO lookup
+[    0.154758] reg-fixed-voltage fixedregulator0: No GPIO consumer (default) found
+[    0.162385] iommu: Default domain type: Translated
+[    0.162403] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.165025] SCSI subsystem initialized
+[    0.165504] libata version 3.00 loaded.
+[    0.165928] pps_core: LinuxPPS API ver. 1 registered
+[    0.165939] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.165963] PTP clock support registered
+[    0.171442] vgaarb: loaded
+[    0.171817] clocksource: Switched to clocksource dmtimer
+[    0.195960] NET: Registered PF_INET protocol family
+[    0.196253] IP idents hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.197571] tcp_listen_portaddr_hash hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.197608] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.197625] TCP established hash table entries: 4096 (order: 2, 16384 bytes, linear)
+[    0.197670] TCP bind hash table entries: 4096 (order: 4, 65536 bytes, linear)
+[    0.197770] TCP: Hash tables configured (established 4096 bind 4096)
+[    0.197877] UDP hash table entries: 256 (order: 2, 14336 bytes, linear)
+[    0.198063] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.203059] RPC: Registered named UNIX socket transport module.
+[    0.203080] RPC: Registered udp transport module.
+[    0.203086] RPC: Registered tcp transport module.
+[    0.203091] RPC: Registered tcp-with-tls transport module.
+[    0.203096] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    0.203122] PCI: CLS 0 bytes, default 64
+[    0.203450] NET: Registered PF_INET6 protocol family
+[    0.213240] Segment Routing with IPv6
+[    0.213346] In-situ OAM (IOAM) with IPv6
+[    0.214823] Initialise system trusted keyrings
+[    0.215669] workingset: timestamp_bits=14 (anon: 9) max_order=17 bucket_order=3 (anon: 8)
+[    0.216530] Key type nfs_keyring registered
+[    0.217532] NFS: Registering the id_resolver key type
+[    0.217611] Key type id_resolver registered
+[    0.217619] Key type id_legacy registered
+[    0.217634] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    0.217645] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    0.217752] jffs2: version 2.2. (NAND) (SUMMARY)  © 2001-2006 Red Hat, Inc.
+[    0.218313] Key type asymmetric registered
+[    0.218333] Asymmetric key parser 'x509' registered
+[    0.218380] io scheduler mq-deadline registered
+[    0.218390] io scheduler kyber registered
+[    0.218476] io scheduler bfq registered
+[    0.220733] target-module@4b000000:target-module@140000:pmu@0:fck: device ID is greater than 24
+[    0.233509] ledtrig-cpu: registered to indicate activity on CPUs
+[    0.237737] Serial: 8250/16550 driver, 6 ports, IRQ sharing enabled
+[    0.284236] brd: module loaded
+[    0.295438] loop: module loaded
+[    0.296492] mtdoops: mtd device (mtddev=name/number) must be supplied
+[    0.302856] mdio_bus fixed-0: using lookup tables for GPIO lookup
+[    0.302881] mdio_bus fixed-0: No GPIO consumer reset found
+[    0.304508] i2c_dev: i2c /dev entries driver
+[    0.305762] cpuidle: enable-method property 'ti,am3352' found operations
+[    0.321309] hw perfevents: enabled with armv7_cortex_a8 PMU driver, 5 (8000000f) counters available
+[    0.322116] Initializing XFRM netlink socket
+[    0.322171] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    0.323175] NET: Registered PF_PACKET protocol family
+[    0.323197] PFKEY is deprecated and scheduled to be removed in 2027, please contact the netdev mailing list
+[    0.323220] NET: Registered PF_KEY protocol family
+[    0.323400] Key type dns_resolver registered
+[    0.323628] ThumbEE CPU extension supported.
+[    0.323650] Registering SWP/SWPB emulation handler
+[    0.324227] omap_voltage_late_init: Voltage driver support not added
+[    0.324950] SmartReflex Class3 initialized
+[    0.349485] Loading compiled-in X.509 certificates
+[    0.450601] gpiochip_find_base_unlocked: found new base at 512
+[    0.469884] /ocp/interconnect@44c00000/segment@200000/target-module@10000/scm@0/pinmux@800: Fixed dependency cycle(s) with /ocp/interconnect@44c00000/segment@200000/target-module@10000/scm@0/pinmux@800/clkout2-pins
+[    0.470552] pinctrl-single 44e10800.pinmux: 142 pins, size 568
+[    0.574655] gpiochip_find_base_unlocked: found new base at 512
+[    0.574739] gpio gpiochip0: (4804c000.gpio): created GPIO range 0->7 ==> 44e10800.pinmux PIN 0->7
+[    0.574758] gpio gpiochip0: (4804c000.gpio): created GPIO range 8->11 ==> 44e10800.pinmux PIN 90->93
+[    0.574774] gpio gpiochip0: (4804c000.gpio): created GPIO range 12->27 ==> 44e10800.pinmux PIN 12->27
+[    0.574790] gpio gpiochip0: (4804c000.gpio): created GPIO range 28->31 ==> 44e10800.pinmux PIN 30->33
+[    0.575903] gpio gpiochip0: (4804c000.gpio): added GPIO chardev (254:0)
+[    0.576091] gpio gpiochip0: registered GPIOs 512 to 543 on 4804c000.gpio
+[    0.576186] OMAP GPIO hardware version 0.1
+[    0.590099] i2c i2c-2: using DT '/ocp/interconnect@48000000/segment@100000/target-module@9c000/i2c@0' for 'scl' GPIO lookup
+[    0.590181] of_get_named_gpiod_flags: can't parse 'scl-gpios' property of node '/ocp/interconnect@48000000/segment@100000/target-module@9c000/i2c@0[0]'
+[    0.590224] of_get_named_gpiod_flags: can't parse 'scl-gpio' property of node '/ocp/interconnect@48000000/segment@100000/target-module@9c000/i2c@0[0]'
+[    0.590262] i2c i2c-2: using lookup tables for GPIO lookup
+[    0.590272] i2c i2c-2: No GPIO consumer scl found
+[    0.590293] i2c i2c-2: using DT '/ocp/interconnect@48000000/segment@100000/target-module@9c000/i2c@0' for 'sda' GPIO lookup
+[    0.590329] of_get_named_gpiod_flags: can't parse 'sda-gpios' property of node '/ocp/interconnect@48000000/segment@100000/target-module@9c000/i2c@0[0]'
+[    0.590366] of_get_named_gpiod_flags: can't parse 'sda-gpio' property of node '/ocp/interconnect@48000000/segment@100000/target-module@9c000/i2c@0[0]'
+[    0.590397] i2c i2c-2: using lookup tables for GPIO lookup
+[    0.590404] i2c i2c-2: No GPIO consumer sda found
+[    0.603726] omap_i2c 4819c000.i2c: bus 2 rev0.11 at 100 kHz
+[    0.610381] gpiochip_find_base_unlocked: found new base at 544
+[    0.610459] gpio gpiochip1: (481ac000.gpio): created GPIO range 0->17 ==> 44e10800.pinmux PIN 34->51
+[    0.610478] gpio gpiochip1: (481ac000.gpio): created GPIO range 18->21 ==> 44e10800.pinmux PIN 77->80
+[    0.610494] gpio gpiochip1: (481ac000.gpio): created GPIO range 22->31 ==> 44e10800.pinmux PIN 56->65
+[    0.611096] gpio gpiochip1: (481ac000.gpio): added GPIO chardev (254:1)
+[    0.611282] gpio gpiochip1: registered GPIOs 544 to 575 on 481ac000.gpio
+[    0.614237] gpiochip_find_base_unlocked: found new base at 576
+[    0.614308] gpio gpiochip2: (481ae000.gpio): created GPIO range 0->4 ==> 44e10800.pinmux PIN 66->70
+[    0.614327] gpio gpiochip2: (481ae000.gpio): created GPIO range 5->6 ==> 44e10800.pinmux PIN 98->99
+[    0.614342] gpio gpiochip2: (481ae000.gpio): created GPIO range 7->8 ==> 44e10800.pinmux PIN 75->76
+[    0.614358] gpio gpiochip2: (481ae000.gpio): created GPIO range 13->13 ==> 44e10800.pinmux PIN 141->141
+[    0.614374] gpio gpiochip2: (481ae000.gpio): created GPIO range 14->21 ==> 44e10800.pinmux PIN 100->107
+[    0.622436] gpio gpiochip2: (481ae000.gpio): added GPIO chardev (254:2)
+[    0.622627] gpio gpiochip2: registered GPIOs 576 to 607 on 481ae000.gpio
+[    0.628227] sdhci-omap 481d8000.mmc: using DT '/ocp/interconnect@48000000/segment@100000/target-module@d8000/mmc@0' for 'wp' GPIO lookup
+[    0.628297] of_get_named_gpiod_flags: can't parse 'wp-gpios' property of node '/ocp/interconnect@48000000/segment@100000/target-module@d8000/mmc@0[0]'
+[    0.628338] of_get_named_gpiod_flags: can't parse 'wp-gpio' property of node '/ocp/interconnect@48000000/segment@100000/target-module@d8000/mmc@0[0]'
+[    0.628375] sdhci-omap 481d8000.mmc: using lookup tables for GPIO lookup
+[    0.628384] sdhci-omap 481d8000.mmc: No GPIO consumer wp found
+[    0.628575] sdhci-omap 481d8000.mmc: supply pbias not found, using dummy regulator
+[    0.628990] sdhci-omap 481d8000.mmc: supply vqmmc not found, using dummy regulator
+[    0.634061] 48000000.interconnect:segment@200000:target-module@0:mpu@0:fck: device ID is greater than 24
+[    0.688596] mdio_bus 4a101000.mdio: using DT '/ocp/interconnect@4a000000/segment@0/target-module@100000/switch@0/mdio@1000' for 'reset' GPIO lookup
+[    0.688668] of_get_named_gpiod_flags: can't parse 'reset-gpios' property of node '/ocp/interconnect@4a000000/segment@0/target-module@100000/switch@0/mdio@1000[0]'
+[    0.688714] of_get_named_gpiod_flags: can't parse 'reset-gpio' property of node '/ocp/interconnect@4a000000/segment@0/target-module@100000/switch@0/mdio@1000[0]'
+[    0.688762] mdio_bus 4a101000.mdio: using lookup tables for GPIO lookup
+[    0.688771] mdio_bus 4a101000.mdio: No GPIO consumer reset found
+[    0.738238] davinci_mdio 4a101000.mdio: davinci mdio revision 1.6, bus freq 1000000
+[    0.745058] mdio_bus 4a101000.mdio:00: using DT '/ocp/interconnect@4a000000/segment@0/target-module@100000/switch@0/mdio@1000/ethernet-phy@0' for 'reset' GPIO lookup
+[    0.745153] of_get_named_gpiod_flags: parsed 'reset-gpios' property of node '/ocp/interconnect@4a000000/segment@0/target-module@100000/switch@0/mdio@1000/ethernet-phy@0[0]' - status (0)
+[    0.745319] gpio gpiochip0: Persistence not supported for GPIO 8
+[    0.878317] davinci_mdio 4a101000.mdio: phy[0]: device 4a101000.mdio:00, driver SMSC LAN8710/LAN8720
+[    0.879083] cpsw-switch 4a100000.switch: initialized cpsw ale version 1.4
+[    0.879104] cpsw-switch 4a100000.switch: ALE Table size 1024, Policers 0
+[    0.879295] cpsw-switch 4a100000.switch: cpts: overflow check period 500 (jiffies)
+[    0.879312] cpsw-switch 4a100000.switch: CPTS: ref_clk_freq:250000000 calc_mult:2147483648 calc_shift:29 error:0 nsec/sec
+[    0.879430] cpsw-switch 4a100000.switch: Detected MACID = 6c:ec:eb:68:de:78
+[    0.881243] cpsw-switch 4a100000.switch: initialized (regs 0x4a100000, pool size 256) hw_ver:0019010C 1.12 (0)
+[    0.918661] edma 49000000.dma: TI EDMA DMA engine driver
+[    0.960130] gpio-clk clk_mcasp0: using DT '/clk_mcasp0' for 'enable' GPIO lookup
+[    0.960208] of_get_named_gpiod_flags: parsed 'enable-gpios' property of node '/clk_mcasp0[0]' - status (0)
+[    0.960253] gpio gpiochip0: Persistence not supported for GPIO 27
+[    0.961078] gpiochip_find_base_unlocked: found new base at 608
+[    0.961153] gpio gpiochip3: (44e07000.gpio): created GPIO range 0->7 ==> 44e10800.pinmux PIN 82->89
+[    0.961173] gpio gpiochip3: (44e07000.gpio): created GPIO range 8->11 ==> 44e10800.pinmux PIN 52->55
+[    0.961188] gpio gpiochip3: (44e07000.gpio): created GPIO range 12->15 ==> 44e10800.pinmux PIN 94->97
+[    0.961204] gpio gpiochip3: (44e07000.gpio): created GPIO range 16->17 ==> 44e10800.pinmux PIN 71->72
+[    0.961219] gpio gpiochip3: (44e07000.gpio): created GPIO range 18->18 ==> 44e10800.pinmux PIN 135->135
+[    0.961236] gpio gpiochip3: (44e07000.gpio): created GPIO range 19->20 ==> 44e10800.pinmux PIN 108->109
+[    0.961253] gpio gpiochip3: (44e07000.gpio): created GPIO range 21->21 ==> 44e10800.pinmux PIN 73->73
+[    0.961270] gpio gpiochip3: (44e07000.gpio): created GPIO range 22->23 ==> 44e10800.pinmux PIN 8->9
+[    0.961287] gpio gpiochip3: (44e07000.gpio): created GPIO range 26->27 ==> 44e10800.pinmux PIN 10->11
+[    0.961305] gpio gpiochip3: (44e07000.gpio): created GPIO range 28->28 ==> 44e10800.pinmux PIN 74->74
+[    0.961323] gpio gpiochip3: (44e07000.gpio): created GPIO range 29->29 ==> 44e10800.pinmux PIN 81->81
+[    0.961342] gpio gpiochip3: (44e07000.gpio): created GPIO range 30->31 ==> 44e10800.pinmux PIN 28->29
+[    0.978023] gpio gpiochip3: (44e07000.gpio): added GPIO chardev (254:3)
+[    0.978318] gpio gpiochip3: registered GPIOs 608 to 639 on 44e07000.gpio
+[    0.980462] omap8250 44e09000.serial: using DT '/ocp/interconnect@44c00000/segment@200000/target-module@9000/serial@0' for 'rs485-term' GPIO lookup
+[    0.980533] of_get_named_gpiod_flags: can't parse 'rs485-term-gpios' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@9000/serial@0[0]'
+[    0.980576] of_get_named_gpiod_flags: can't parse 'rs485-term-gpio' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@9000/serial@0[0]'
+[    0.980614] omap8250 44e09000.serial: using lookup tables for GPIO lookup
+[    0.980623] omap8250 44e09000.serial: No GPIO consumer rs485-term found
+[    0.980634] omap8250 44e09000.serial: using DT '/ocp/interconnect@44c00000/segment@200000/target-module@9000/serial@0' for 'rs485-rx-during-tx' GPIO lookup
+[    0.980669] of_get_named_gpiod_flags: can't parse 'rs485-rx-during-tx-gpios' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@9000/serial@0[0]'
+[    0.980707] of_get_named_gpiod_flags: can't parse 'rs485-rx-during-tx-gpio' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@9000/serial@0[0]'
+[    0.980739] omap8250 44e09000.serial: using lookup tables for GPIO lookup
+[    0.980747] omap8250 44e09000.serial: No GPIO consumer rs485-rx-during-tx found
+[    0.981261] 44e09000.serial: ttyS0 MMIO:0x44e09000 (irq = 34, base_baud = 3000000) is a 8250
+[    0.997807] printk: console [ttyS0] enabled
+[    1.098626] i2c i2c-0: using DT '/ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0' for 'scl' GPIO lookup
+[    1.098703] of_get_named_gpiod_flags: can't parse 'scl-gpios' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0[0]'
+[    1.098747] of_get_named_gpiod_flags: can't parse 'scl-gpio' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0[0]'
+[    1.098784] i2c i2c-0: using lookup tables for GPIO lookup
+[    1.098794] i2c i2c-0: No GPIO consumer scl found
+[    1.098815] i2c i2c-0: using DT '/ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0' for 'sda' GPIO lookup
+[    1.098850] of_get_named_gpiod_flags: can't parse 'sda-gpios' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0[0]'
+[    1.098888] of_get_named_gpiod_flags: can't parse 'sda-gpio' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0[0]'
+[    1.098919] i2c i2c-0: using lookup tables for GPIO lookup
+[    1.098927] i2c i2c-0: No GPIO consumer sda found
+[    1.383501] tps65217-pmic: Failed to locate of_node [id: -1]
+[    1.383869] tps65217-bl: Failed to locate of_node [id: -1]
+[    1.546565] platform tps65217-charger: DMA mask not set
+[    1.674109] platform tps65217-pwrbutton: DMA mask not set
+[    1.781843] tps65217 0-0024: TPS65217 ID 0xe version 1.2
+[    1.782912] omap_i2c 44e0b000.i2c: bus 0 rev0.11 at 400 kHz
+[    2.015462] sdhci-omap 48060000.mmc: using DT '/ocp/interconnect@48000000/segment@0/target-module@60000/mmc@0' for 'cd' GPIO lookup
+[    2.015563] of_get_named_gpiod_flags: parsed 'cd-gpios' property of node '/ocp/interconnect@48000000/segment@0/target-module@60000/mmc@0[0]' - status (0)
+[    2.015628] gpio gpiochip3: Persistence not supported for GPIO 6
+[    2.015648] omap_gpio 44e07000.gpio: Could not set line 6 debounce to 200000 microseconds (-22)
+[    2.015661] sdhci-omap 48060000.mmc: Got CD GPIO
+[    2.015670] sdhci-omap 48060000.mmc: using DT '/ocp/interconnect@48000000/segment@0/target-module@60000/mmc@0' for 'wp' GPIO lookup
+[    2.015709] of_get_named_gpiod_flags: can't parse 'wp-gpios' property of node '/ocp/interconnect@48000000/segment@0/target-module@60000/mmc@0[0]'
+[    2.015747] of_get_named_gpiod_flags: can't parse 'wp-gpio' property of node '/ocp/interconnect@48000000/segment@0/target-module@60000/mmc@0[0]'
+[    2.015782] sdhci-omap 48060000.mmc: using lookup tables for GPIO lookup
+[    2.015792] sdhci-omap 48060000.mmc: No GPIO consumer wp found
+[    2.016007] sdhci-omap 48060000.mmc: supply pbias not found, using dummy regulator
+[    2.016954] sdhci-omap 48060000.mmc: supply vqmmc not found, using dummy regulator
+[    2.019471] sdhci-omap 481d8000.mmc: using DT '/ocp/interconnect@48000000/segment@100000/target-module@d8000/mmc@0' for 'wp' GPIO lookup
+[    2.019544] of_get_named_gpiod_flags: can't parse 'wp-gpios' property of node '/ocp/interconnect@48000000/segment@100000/target-module@d8000/mmc@0[0]'
+[    2.019588] of_get_named_gpiod_flags: can't parse 'wp-gpio' property of node '/ocp/interconnect@48000000/segment@100000/target-module@d8000/mmc@0[0]'
+[    2.019625] sdhci-omap 481d8000.mmc: using lookup tables for GPIO lookup
+[    2.019635] sdhci-omap 481d8000.mmc: No GPIO consumer wp found
+[    2.019839] sdhci-omap 481d8000.mmc: supply pbias not found, using dummy regulator
+[    2.130046] sdhci-omap 481d8000.mmc: supply vqmmc not found, using dummy regulator
+[    2.183307] mmc0: SDHCI controller on 48060000.mmc [48060000.mmc] using External DMA
+[    2.183671] mmc1: SDHCI controller on 481d8000.mmc [481d8000.mmc] using External DMA
+[    2.184669] cpsw-switch 4a100000.switch: starting ndev. mode: dual_mac
+[    2.358572] SMSC LAN8710/LAN8720 4a101000.mdio:00: attached PHY driver (mii_bus:phy_addr=4a101000.mdio:00, irq=POLL)
+[    2.505753] mmc1: new high speed MMC card at address 0001
+[    2.507117] mmcblk1: mmc1:0001 MMC04G 3.60 GiB
+[    2.523992] mmc0: new high speed SDHC card at address aaaa
+[    2.530765] mmcblk0: mmc0:aaaa SE32G 29.7 GiB
+[    2.540333]  mmcblk1: p1 p2
+[    2.541717] mmcblk1boot0: mmc1:0001 MMC04G 2.00 MiB
+[    2.558011]  mmcblk0: p1 p2
+[    2.562319] mmcblk1boot1: mmc1:0001 MMC04G 2.00 MiB
+[    2.586609] mmcblk1rpmb: mmc1:0001 MMC04G 128 KiB, chardev (248:0)
+[    5.522572] cpsw-switch 4a100000.switch eth0: Link is Up - 100Mbps/Full - flow control off
+[    5.551838] IP-Config: Complete:
+[    5.551853]      device=eth0, hwaddr=6c:ec:eb:68:de:78, ipaddr=192.168.255.1, mask=255.255.255.0, gw=255.255.255.255
+[    5.551875]      host=bbb1, domain=, nis-domain=(none)
+[    5.551883]      bootserver=192.168.255.126, rootserver=192.168.255.126, rootpath=
+[    5.552296] clk: Disabling unused clocks
+[    5.552495] PM: genpd: Disabling unused power domains
+[    5.552981] KTAP version 1
+[    5.552999] 1..0
+[    5.615184] VFS: Mounted root (nfs filesystem) on device 0:21.
+[    5.616022] devtmpfs: mounted
+[    5.616294] VFS: Pivoted into new rootfs
+[    5.617918] Freeing unused kernel image (initmem) memory: 1024K
+[    5.618556] Run /sbin/init as init process
+[    5.618566]   with arguments:
+[    5.618575]     /sbin/init
+[    5.618581]     nfsrootdebug
+[    5.618587]   with environment:
+[    5.618593]     HOME=/
+[    5.618599]     TERM=linux
+[    6.300017] systemd[1]: System time before build time, advancing clock.
+[    7.821844] random: crng init done
+[    7.830506] systemd[1]: systemd 232 running in system mode. (+PAM +AUDIT +SELINUX +IMA +APPARMOR +SMACK +SYSVINIT +UTMP +LIBCRYPTSETUP +GCRYPT +GNUTLS +ACL +XZ +LZ4 +SECCOMP +BLKID +ELFUTILS +KMOD +IDN)
+[    7.831263] systemd[1]: Detected architecture arm.
+[    7.884759] systemd[1]: Set hostname to <arm>.
+[    8.930548] systemd[1]: Set up automount Arbitrary Executable File Formats File System Automount Point.
+[    8.962332] systemd[1]: Reached target Remote File Systems.
+[    8.985550] systemd[1]: syslog.socket: SO_PASSSEC failed: Operation not supported
+[    8.985745] systemd[1]: Listening on Syslog Socket.
+[    9.005183] systemd[1]: systemd-journald-dev-log.socket: SO_PASSSEC failed: Operation not supported
+[    9.005419] systemd[1]: Listening on Journal Socket (/dev/log).
+[    9.028853] systemd[1]: Listening on /dev/initctl Compatibility Named Pipe.
+[   11.206470] systemd-journald[87]: Received request to flush runtime journal from PID 1
+[   12.646782] omap_prm 44e00d00.prm: sync_state() pending due to 44d00000.cpu
+[   14.464291] leds-gpio leds: using DT '/leds/led2' for '(default)' GPIO lookup
+[   14.464378] of_get_named_gpiod_flags: parsed 'gpios' property of node '/leds/led2[0]' - status (0)
+[   14.464436] gpio gpiochip0: Persistence not supported for GPIO 21
+[   14.464447] gpio-533 (?): no flags found for GPIO (default)
+[   14.552921] leds-gpio leds: using DT '/leds/led3' for '(default)' GPIO lookup
+[   14.553014] of_get_named_gpiod_flags: parsed 'gpios' property of node '/leds/led3[0]' - status (0)
+[   14.553071] gpio gpiochip0: Persistence not supported for GPIO 22
+[   14.553082] gpio-534 (?): no flags found for GPIO (default)
+[   14.579909] leds-gpio leds: using DT '/leds/led4' for '(default)' GPIO lookup
+[   14.579992] of_get_named_gpiod_flags: parsed 'gpios' property of node '/leds/led4[0]' - status (0)
+[   14.580040] gpio gpiochip0: Persistence not supported for GPIO 23
+[   14.580051] gpio-535 (?): no flags found for GPIO (default)
+[   14.672972] leds-gpio leds: using DT '/leds/led5' for '(default)' GPIO lookup
+[   14.673256] of_get_named_gpiod_flags: parsed 'gpios' property of node '/leds/led5[0]' - status (0)
+[   14.673316] gpio gpiochip0: Persistence not supported for GPIO 24
+[   14.673327] gpio-536 (?): no flags found for GPIO (default)
+[   14.907449] remoteproc remoteproc0: wkup_m3 is available
+[   15.226923] omap_rtc 44e3e000.rtc: registered as rtc0
+[   15.227027] omap_rtc 44e3e000.rtc: setting system clock to 2000-01-01T00:00:00 UTC (946684800)
+[   15.227110] omap_rtc 44e3e000.rtc: using DT '/ocp/interconnect@44c00000/segment@200000/target-module@3e000/rtc@0' for 'wp' GPIO lookup
+[   15.227178] of_get_named_gpiod_flags: can't parse 'wp-gpios' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@3e000/rtc@0[0]'
+[   15.227225] of_get_named_gpiod_flags: can't parse 'wp-gpio' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@3e000/rtc@0[0]'
+[   15.227261] omap_rtc 44e3e000.rtc: using lookup tables for GPIO lookup
+[   15.227272] omap_rtc 44e3e000.rtc: No GPIO consumer wp found
+[   15.247151] omap_wdt: OMAP Watchdog Timer Rev 0x01: initial timeout 60 sec
+[   15.327909] at24 2-0054: supply vcc not found, using dummy regulator
+[   15.376458] at24 2-0055: supply vcc not found, using dummy regulator
+[   15.414970] at24 2-0056: supply vcc not found, using dummy regulator
+[   15.464895] at24 2-0057: supply vcc not found, using dummy regulator
+[   15.495625] am335x-phy-driver 47401300.usb-phy: using DT '/ocp/target-module@47400000/usb-phy@1300' for 'reset' GPIO lookup
+[   15.495709] of_get_named_gpiod_flags: can't parse 'reset-gpios' property of node '/ocp/target-module@47400000/usb-phy@1300[0]'
+[   15.495751] of_get_named_gpiod_flags: can't parse 'reset-gpio' property of node '/ocp/target-module@47400000/usb-phy@1300[0]'
+[   15.495787] am335x-phy-driver 47401300.usb-phy: using lookup tables for GPIO lookup
+[   15.495798] am335x-phy-driver 47401300.usb-phy: No GPIO consumer reset found
+[   15.495809] am335x-phy-driver 47401300.usb-phy: using DT '/ocp/target-module@47400000/usb-phy@1300' for 'vbus-detect' GPIO lookup
+[   15.495836] of_get_named_gpiod_flags: can't parse 'vbus-detect-gpios' property of node '/ocp/target-module@47400000/usb-phy@1300[0]'
+[   15.495865] of_get_named_gpiod_flags: can't parse 'vbus-detect-gpio' property of node '/ocp/target-module@47400000/usb-phy@1300[0]'
+[   15.495888] am335x-phy-driver 47401300.usb-phy: using lookup tables for GPIO lookup
+[   15.495896] am335x-phy-driver 47401300.usb-phy: No GPIO consumer vbus-detect found
+[   15.522247] at24 0-0050: using DT '/ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0/eeprom@50' for 'wp' GPIO lookup
+[   15.522345] of_get_named_gpiod_flags: can't parse 'wp-gpios' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0/eeprom@50[0]'
+[   15.522398] of_get_named_gpiod_flags: can't parse 'wp-gpio' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0/eeprom@50[0]'
+[   15.522441] at24 0-0050: using lookup tables for GPIO lookup
+[   15.522452] at24 0-0050: No GPIO consumer wp found
+[   15.523206] at24 0-0050: 4096 byte 24c32 EEPROM, writable, 1 bytes/write
+[   15.524195] am335x-phy-driver 47401300.usb-phy: dummy supplies not allowed for exclusive requests (id=vbus)
+[   15.941028] input: tps65217_pwrbutton as /devices/platform/ocp/44c00000.interconnect/44c00000.interconnect:segment@200000/44e0b000.target-module/44e0b000.i2c/i2c-0/0-0024/tps65217-pwrbutton/input/input0
+[   16.123790] am335x-phy-driver 47401b00.usb-phy: using DT '/ocp/target-module@47400000/usb-phy@1b00' for 'reset' GPIO lookup
+[   16.123869] of_get_named_gpiod_flags: can't parse 'reset-gpios' property of node '/ocp/target-module@47400000/usb-phy@1b00[0]'
+[   16.123907] of_get_named_gpiod_flags: can't parse 'reset-gpio' property of node '/ocp/target-module@47400000/usb-phy@1b00[0]'
+[   16.123943] am335x-phy-driver 47401b00.usb-phy: using lookup tables for GPIO lookup
+[   16.123954] am335x-phy-driver 47401b00.usb-phy: No GPIO consumer reset found
+[   16.123965] am335x-phy-driver 47401b00.usb-phy: using DT '/ocp/target-module@47400000/usb-phy@1b00' for 'vbus-detect' GPIO lookup
+[   16.123994] of_get_named_gpiod_flags: can't parse 'vbus-detect-gpios' property of node '/ocp/target-module@47400000/usb-phy@1b00[0]'
+[   16.124023] of_get_named_gpiod_flags: can't parse 'vbus-detect-gpio' property of node '/ocp/target-module@47400000/usb-phy@1b00[0]'
+[   16.124046] am335x-phy-driver 47401b00.usb-phy: using lookup tables for GPIO lookup
+[   16.124054] am335x-phy-driver 47401b00.usb-phy: No GPIO consumer vbus-detect found
+[   16.124207] am335x-phy-driver 47401b00.usb-phy: dummy supplies not allowed for exclusive requests (id=vbus)
+[   16.700267] usbcore: registered new interface driver usbfs
+[   16.700364] usbcore: registered new interface driver hub
+[   16.700478] usbcore: registered new device driver usb
+[   17.428823] musb-hdrc musb-hdrc.1: MUSB HDRC host driver
+[   17.428886] musb-hdrc musb-hdrc.1: new USB bus registered, assigned bus number 1
+[   17.539296] usb usb1: New USB device found: idVendor=1d6b, idProduct=0002, bcdDevice=7.04
+[   17.546642] usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[   17.546682] usb usb1: Product: MUSB HDRC host driver
+[   17.546692] usb usb1: Manufacturer: Linux 7.4.0-rc5-next-20261201 musb-hcd
+[   17.546701] usb usb1: SerialNumber: musb-hdrc.1
+[   17.582660] hub 1-0:1.0: USB hub found
+[   17.584370] hub 1-0:1.0: 1 port detected
+[   17.717551] omap-mailbox 480c8000.mailbox: omap mailbox rev 0x400
+[   17.762552] remoteproc remoteproc0: powering up wkup_m3
+[   17.824718] remoteproc remoteproc0: Direct firmware load for am335x-pm-firmware.elf failed with error -2
+[   17.824774] remoteproc remoteproc0: request_firmware failed: -2
+[   17.824789] wkup_m3_ipc 44e11324.wkup_m3_ipc: rproc_boot failed
+[   18.144236] tda998x 0-0070: found TDA19988
+[   20.798192] omap_rng 48310000.rng: Random Number Generator ver. 20
+[   22.035889] [drm] Initialized tilcdc 1.0.0 for 4830e000.lcdc on minor 0
+[   22.037106] tilcdc 4830e000.lcdc: [drm] Cannot find any crtc or sizes
+[   22.041510] tilcdc 4830e000.lcdc: [drm] Cannot find any crtc or sizes
+[   22.595648] omap-aes 53500000.aes: OMAP AES hw accel rev: 3.2
+[   22.623939] omap-aes 53500000.aes: will run requests pump with realtime priority
+[   22.639393] omap-sham 53100000.sham: hw accel on OMAP rev 4.3
+[   22.664928] PM: Cannot get wkup_m3_ipc handle
+[   22.677669] omap-sham 53100000.sham: will run requests pump with realtime priority
+[   22.696363] PM: Cannot get wkup_m3_ipc handle
+[   24.230507] Bluetooth: Core ver 2.22
+[   24.230683] NET: Registered PF_BLUETOOTH protocol family
+[   24.230694] Bluetooth: HCI device and connection manager initialized
+[   24.230728] Bluetooth: HCI socket layer initialized
+[   24.230744] Bluetooth: L2CAP socket layer initialized
+[   24.230774] Bluetooth: SCO socket layer initialized
+[   26.705710] tda998x 0-0070: using DT '/ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0/tda19988@70' for 'nxp,calib' GPIO lookup
+[   26.705841] of_get_named_gpiod_flags: parsed 'nxp,calib-gpios' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0/tda19988@70[0]' - status (0)
+[   26.706078] gpio gpiochip0: Persistence not supported for GPIO 25
+[   26.706095] gpio-537 (nxp,calib): no flags found for GPIO nxp,calib
+[   26.722866] gpio-537 (nxp,calib): gpiod_direction_output_nonotify: tried to set a GPIO tied to an IRQ as output
+[   26.727938] PM: Cannot get wkup_m3_ipc handle
+[   26.729422] asoc-simple-card sound: using DT '/sound' for 'simple-audio-card,hp-det' GPIO lookup
+[   26.729479] of_get_named_gpiod_flags: can't parse 'simple-audio-card,hp-det-gpios' property of node '/sound[0]'
+[   26.729509] of_get_named_gpiod_flags: can't parse 'simple-audio-card,hp-det-gpio' property of node '/sound[0]'
+[   26.729531] asoc-simple-card sound: using lookup tables for GPIO lookup
+[   26.729541] asoc-simple-card sound: No GPIO consumer simple-audio-card,hp-det found
+[   26.729553] asoc-simple-card sound: using DT '/sound' for 'simple-audio-card,mic-det' GPIO lookup
+[   26.729574] of_get_named_gpiod_flags: can't parse 'simple-audio-card,mic-det-gpios' property of node '/sound[0]'
+[   26.729596] of_get_named_gpiod_flags: can't parse 'simple-audio-card,mic-det-gpio' property of node '/sound[0]'
+[   26.729611] asoc-simple-card sound: using lookup tables for GPIO lookup
+[   26.729620] asoc-simple-card sound: No GPIO consumer simple-audio-card,mic-det found
+[   26.835468] PM: Cannot get wkup_m3_ipc handle
+[   26.926169] tda9950 0-0034: TDA9950 CEC interface, hardware version 3.3
+[   26.961693] PM: Cannot get wkup_m3_ipc handle
+[   28.223850] userial_init: registered 8 ttyGS* devices
+[   28.460198] rndis_register: configNr = 0
+[   28.557210] udc musb-hdrc.0: binding gadget driver [g_multi]
+[   28.557294] configfs-gadget.g_multi gadget.0: adding 'rndis'/745c50b7 to config 'c'/ee31d7bc
+[   28.570296] configfs-gadget.g_multi gadget.0 usb0: HOST MAC 1c:ba:8c:a2:ed:6c
+[   28.570487] configfs-gadget.g_multi gadget.0 usb0: MAC 1c:ba:8c:a2:ed:70
+[   28.570547] rndis_set_param_medium: 0 0
+[   28.570564] configfs-gadget.g_multi gadget.0: RNDIS: IN/ep1in OUT/ep1out NOTIFY/ep2in
+[   28.570579] configfs-gadget.g_multi gadget.0: adding 'cdc_ethernet'/776afcd4 to config 'c'/ee31d7bc
+[   28.591990] configfs-gadget.g_multi gadget.0 usb1: HOST MAC 1c:ba:8c:a2:ed:6c
+[   28.592033] configfs-gadget.g_multi gadget.0 usb1: MAC 1c:ba:8c:a2:ed:6d
+[   28.593860] configfs-gadget.g_multi gadget.0: CDC Ethernet: IN/ep3in OUT/ep2out NOTIFY/ep4in
+[   28.593898] configfs-gadget.g_multi gadget.0: adding 'acm'/5d79ba44 to config 'c'/ee31d7bc
+[   28.593938] configfs-gadget.g_multi gadget.0: acm ttyGS0: IN/ep5in OUT/ep3out NOTIFY/ep6in
+[   28.597359] PM: Cannot get wkup_m3_ipc handle
+[   29.805990] configfs-gadget.g_multi gadget.0 usb1: eth_open
+[   34.736328] gs_open: ttyGS0 (f0c4f0b7,08ec112c)
+[   34.736476] gs_close: ttyGS0 (f0c4f0b7,08ec112c) ...
+[   34.736498] gs_close: ttyGS0 (f0c4f0b7,08ec112c) done!
+[   34.737678] gs_open: ttyGS0 (91490e58,08ec112c)
+[   34.737783] gs_close: ttyGS0 (91490e58,08ec112c) ...
+[   34.737800] gs_close: ttyGS0 (91490e58,08ec112c) done!
+[   34.870346] gs_open: ttyGS0 (f0c4f0b7,832a8106)
+[   34.870584] gs_close: ttyGS0 (f0c4f0b7,832a8106) ...
+[   34.870606] gs_close: ttyGS0 (f0c4f0b7,832a8106) done!
+[   34.876411] gs_open: ttyGS0 (f0c4f0b7,832a8106)
+FTAAZZLCZX 0
+root@arm:~# echo 'FOUJ''VMJGMO'
+FOUJVMJGMO
+root@arm:~# MARKER='MZFT''XLEXTM' run 'modprobe test_linear_ranges'
+MZFTXLEXTMMZFTXLEXTM 0
+root@arm:~# echo 'KJMJ''HNYOUC'
+KJMJHNYOUC
+root@arm:~# MARKER='EOUB''EZUCJM' run dmesg
+EOUBEZUCJM[    0.000000] Booting Linux on physical CPU 0x0
+[    0.000000] Linux version 7.4.0-rc5-next-20261201 (user01@drvtest01) (arm-none-eabi-gcc (Arm GNU Toolchain 14.2.Rel1 (Build arm-14.52)) 14.2.1 20241119, GNU ld (Arm GNU Toolchain 14.2.Rel1 (Build arm-14.52)) 2.43.1.20241119) #1 SMP Tue Dec  1 22:39:53 EET 2026
+[    0.000000] CPU: ARMv7 Processor [413fc082] revision 2 (ARMv7), cr=10c5387d
+[    0.000000] CPU: PIPT / VIPT nonaliasing data cache, VIPT aliasing instruction cache
+[    0.000000] OF: fdt: Machine model: TI AM335x BeagleBone Black
+[    0.000000] Memory policy: Data cache writeback
+[    0.000000] cma: Reserved 16 MiB at 0x9e800000
+[    0.000000] CPU: All CPU(s) started in SVC mode.
+[    0.000000] AM335X ES2.1 (sgx neon)
+[    0.000000] Zone ranges:
+[    0.000000]   Normal   [mem 0x0000000080000000-0x000000009fdfffff]
+[    0.000000]   HighMem  empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000080000000-0x000000009fdfffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000080000000-0x000000009fdfffff]
+[    0.000000] On node 0, zone Normal: 512 pages in unavailable ranges
+[    0.000000] percpu: Embedded 18 pages/cpu s42316 r8192 d23220 u73728
+[    0.000000] pcpu-alloc: s42316 r8192 d23220 u73728 alloc=18*4096
+[    0.000000] pcpu-alloc: [0] 0 
+[    0.000000] Kernel command line: console=ttyO0,115200n8 root=/dev/nfs rw nfsroot=192.168.255.126:/home/user01/nfs,nfsvers=3 ip=192.168.255.1:192.168.255.126::255.255.255.0:bbb1:eth0 nfsrootdebug fw_devlink=no
+[    0.000000] Unknown kernel command line parameters "nfsrootdebug", will be passed to user space.
+[    0.000000] printk: log buffer data + meta data: 65536 + 204800 = 270336 bytes
+[    0.000000] Dentry cache hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 32768 (order: 5, 131072 bytes, linear)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 130560
+[    0.000000] mem auto-init: stack:off, heap alloc:off, heap free:off
+[    0.000000] SLUB: HWalign=16, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.000000] rcu: Hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU event tracing is enabled.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=2 to nr_cpu_ids=1.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 10 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+[    0.000000] NR_IRQS: 16, nr_irqs: 16, preallocated irqs: 16
+[    0.000000] IRQ: Found an INTC at 0x(ptrval) (revision 5.0) with 128 interrupts
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+[    0.000000] TI gptimer clocksource: always-on /ocp/interconnect@44c00000/segment@200000/target-module@31000
+[    0.000003] sched_clock: 32 bits at 24MHz, resolution 41ns, wraps every 89478484971ns
+[    0.000027] clocksource: dmtimer: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 79635851949 ns
+[    0.000660] TI gptimer clockevent: 24000000 Hz at /ocp/interconnect@48000000/segment@0/target-module@40000
+[    0.002674] Console: colour dummy device 80x30
+[    0.002758] WARNING: Your 'console=ttyO0' has been replaced by 'ttyS0'
+[    0.002766] This ensures that you still see kernel messages. Please
+[    0.002771] update your kernel commandline.
+[    0.002812] Calibrating delay loop... 996.14 BogoMIPS (lpj=4980736)
+[    0.090709] CPU: Testing write buffer coherency: ok
+[    0.090822] CPU0: Spectre v2: using BPIALL workaround
+[    0.090832] pid_max: default: 32768 minimum: 301
+[    0.091181] VFS: Disk quotas dquot_6.6.0
+[    0.091210] VFS: Dquot-cache hash table entries: 1024 (4096 bytes)
+[    0.091264] Mount-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.091281] Mountpoint-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.091728] VFS: Finished mounting rootfs on nullfs
+[    0.093343] CPU0: thread -1, cpu 0, socket -1, mpidr 0
+[    0.095527] Setting up static identity map for 0x80100000 - 0x80100078
+[    0.095815] rcu: Hierarchical SRCU implementation.
+[    0.095825] rcu: 	Max phase no-delay instances is 1000.
+[    0.098135] smp: Bringing up secondary CPUs ...
+[    0.098208] smp: Brought up 1 node, 1 CPU
+[    0.098221] SMP: Total of 1 processors activated (996.14 BogoMIPS).
+[    0.098233] CPU: All CPU(s) started in SVC mode.
+[    0.098506] Memory: 479212K/522240K available (12288K kernel code, 1297K rwdata, 3208K rodata, 1024K init, 270K bss, 24448K reserved, 16384K cma-reserved, 0K highmem)
+[    0.099351] devtmpfs: initialized
+[    0.117008] VFP support v0.3: implementor 41 architecture 3 part 30 variant c rev 3
+[    0.117430] posixtimers hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.117469] futex hash table entries: 256 (16384 bytes on 1 NUMA nodes, total 16 KiB, linear).
+[    0.120996] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.122610] DMA: preallocated 256 KiB pool for atomic coherent allocations
+[    0.123102] audit: initializing netlink subsys (disabled)
+[    0.123647] audit: type=2000 audit(0.120:1): state=initialized audit_enabled=0 res=1
+[    0.124620] thermal_sys: Registered thermal governor 'fair_share'
+[    0.124633] thermal_sys: Registered thermal governor 'step_wise'
+[    0.124642] thermal_sys: Registered thermal governor 'user_space'
+[    0.124764] cpuidle: using governor menu
+[    0.142826] /ocp/interconnect@48000000/segment@300000/target-module@e000/lcdc@0: Fixed dependency cycle(s) with /ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0/tda19988@70
+[    0.142910] /ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0/tda19988@70: Fixed dependency cycle(s) with /ocp/interconnect@48000000/segment@300000/target-module@e000/lcdc@0
+[    0.146316] No ATAGs?
+[    0.146339] hw-breakpoint: debug architecture 0x4 unsupported.
+[    0.148640] kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+[    0.154640] reg-fixed-voltage fixedregulator0: using DT '/fixedregulator0' for '(default)' GPIO lookup
+[    0.154701] of_get_named_gpiod_flags: can't parse 'gpios' property of node '/fixedregulator0[0]'
+[    0.154729] of_get_named_gpiod_flags: can't parse 'gpio' property of node '/fixedregulator0[0]'
+[    0.154748] reg-fixed-voltage fixedregulator0: using lookup tables for GPIO lookup
+[    0.154758] reg-fixed-voltage fixedregulator0: No GPIO consumer (default) found
+[    0.162385] iommu: Default domain type: Translated
+[    0.162403] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.165025] SCSI subsystem initialized
+[    0.165504] libata version 3.00 loaded.
+[    0.165928] pps_core: LinuxPPS API ver. 1 registered
+[    0.165939] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.165963] PTP clock support registered
+[    0.171442] vgaarb: loaded
+[    0.171817] clocksource: Switched to clocksource dmtimer
+[    0.195960] NET: Registered PF_INET protocol family
+[    0.196253] IP idents hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.197571] tcp_listen_portaddr_hash hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.197608] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.197625] TCP established hash table entries: 4096 (order: 2, 16384 bytes, linear)
+[    0.197670] TCP bind hash table entries: 4096 (order: 4, 65536 bytes, linear)
+[    0.197770] TCP: Hash tables configured (established 4096 bind 4096)
+[    0.197877] UDP hash table entries: 256 (order: 2, 14336 bytes, linear)
+[    0.198063] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.203059] RPC: Registered named UNIX socket transport module.
+[    0.203080] RPC: Registered udp transport module.
+[    0.203086] RPC: Registered tcp transport module.
+[    0.203091] RPC: Registered tcp-with-tls transport module.
+[    0.203096] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    0.203122] PCI: CLS 0 bytes, default 64
+[    0.203450] NET: Registered PF_INET6 protocol family
+[    0.213240] Segment Routing with IPv6
+[    0.213346] In-situ OAM (IOAM) with IPv6
+[    0.214823] Initialise system trusted keyrings
+[    0.215669] workingset: timestamp_bits=14 (anon: 9) max_order=17 bucket_order=3 (anon: 8)
+[    0.216530] Key type nfs_keyring registered
+[    0.217532] NFS: Registering the id_resolver key type
+[    0.217611] Key type id_resolver registered
+[    0.217619] Key type id_legacy registered
+[    0.217634] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    0.217645] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    0.217752] jffs2: version 2.2. (NAND) (SUMMARY)  © 2001-2006 Red Hat, Inc.
+[    0.218313] Key type asymmetric registered
+[    0.218333] Asymmetric key parser 'x509' registered
+[    0.218380] io scheduler mq-deadline registered
+[    0.218390] io scheduler kyber registered
+[    0.218476] io scheduler bfq registered
+[    0.220733] target-module@4b000000:target-module@140000:pmu@0:fck: device ID is greater than 24
+[    0.233509] ledtrig-cpu: registered to indicate activity on CPUs
+[    0.237737] Serial: 8250/16550 driver, 6 ports, IRQ sharing enabled
+[    0.284236] brd: module loaded
+[    0.295438] loop: module loaded
+[    0.296492] mtdoops: mtd device (mtddev=name/number) must be supplied
+[    0.302856] mdio_bus fixed-0: using lookup tables for GPIO lookup
+[    0.302881] mdio_bus fixed-0: No GPIO consumer reset found
+[    0.304508] i2c_dev: i2c /dev entries driver
+[    0.305762] cpuidle: enable-method property 'ti,am3352' found operations
+[    0.321309] hw perfevents: enabled with armv7_cortex_a8 PMU driver, 5 (8000000f) counters available
+[    0.322116] Initializing XFRM netlink socket
+[    0.322171] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    0.323175] NET: Registered PF_PACKET protocol family
+[    0.323197] PFKEY is deprecated and scheduled to be removed in 2027, please contact the netdev mailing list
+[    0.323220] NET: Registered PF_KEY protocol family
+[    0.323400] Key type dns_resolver registered
+[    0.323628] ThumbEE CPU extension supported.
+[    0.323650] Registering SWP/SWPB emulation handler
+[    0.324227] omap_voltage_late_init: Voltage driver support not added
+[    0.324950] SmartReflex Class3 initialized
+[    0.349485] Loading compiled-in X.509 certificates
+[    0.450601] gpiochip_find_base_unlocked: found new base at 512
+[    0.469884] /ocp/interconnect@44c00000/segment@200000/target-module@10000/scm@0/pinmux@800: Fixed dependency cycle(s) with /ocp/interconnect@44c00000/segment@200000/target-module@10000/scm@0/pinmux@800/clkout2-pins
+[    0.470552] pinctrl-single 44e10800.pinmux: 142 pins, size 568
+[    0.574655] gpiochip_find_base_unlocked: found new base at 512
+[    0.574739] gpio gpiochip0: (4804c000.gpio): created GPIO range 0->7 ==> 44e10800.pinmux PIN 0->7
+[    0.574758] gpio gpiochip0: (4804c000.gpio): created GPIO range 8->11 ==> 44e10800.pinmux PIN 90->93
+[    0.574774] gpio gpiochip0: (4804c000.gpio): created GPIO range 12->27 ==> 44e10800.pinmux PIN 12->27
+[    0.574790] gpio gpiochip0: (4804c000.gpio): created GPIO range 28->31 ==> 44e10800.pinmux PIN 30->33
+[    0.575903] gpio gpiochip0: (4804c000.gpio): added GPIO chardev (254:0)
+[    0.576091] gpio gpiochip0: registered GPIOs 512 to 543 on 4804c000.gpio
+[    0.576186] OMAP GPIO hardware version 0.1
+[    0.590099] i2c i2c-2: using DT '/ocp/interconnect@48000000/segment@100000/target-module@9c000/i2c@0' for 'scl' GPIO lookup
+[    0.590181] of_get_named_gpiod_flags: can't parse 'scl-gpios' property of node '/ocp/interconnect@48000000/segment@100000/target-module@9c000/i2c@0[0]'
+[    0.590224] of_get_named_gpiod_flags: can't parse 'scl-gpio' property of node '/ocp/interconnect@48000000/segment@100000/target-module@9c000/i2c@0[0]'
+[    0.590262] i2c i2c-2: using lookup tables for GPIO lookup
+[    0.590272] i2c i2c-2: No GPIO consumer scl found
+[    0.590293] i2c i2c-2: using DT '/ocp/interconnect@48000000/segment@100000/target-module@9c000/i2c@0' for 'sda' GPIO lookup
+[    0.590329] of_get_named_gpiod_flags: can't parse 'sda-gpios' property of node '/ocp/interconnect@48000000/segment@100000/target-module@9c000/i2c@0[0]'
+[    0.590366] of_get_named_gpiod_flags: can't parse 'sda-gpio' property of node '/ocp/interconnect@48000000/segment@100000/target-module@9c000/i2c@0[0]'
+[    0.590397] i2c i2c-2: using lookup tables for GPIO lookup
+[    0.590404] i2c i2c-2: No GPIO consumer sda found
+[    0.603726] omap_i2c 4819c000.i2c: bus 2 rev0.11 at 100 kHz
+[    0.610381] gpiochip_find_base_unlocked: found new base at 544
+[    0.610459] gpio gpiochip1: (481ac000.gpio): created GPIO range 0->17 ==> 44e10800.pinmux PIN 34->51
+[    0.610478] gpio gpiochip1: (481ac000.gpio): created GPIO range 18->21 ==> 44e10800.pinmux PIN 77->80
+[    0.610494] gpio gpiochip1: (481ac000.gpio): created GPIO range 22->31 ==> 44e10800.pinmux PIN 56->65
+[    0.611096] gpio gpiochip1: (481ac000.gpio): added GPIO chardev (254:1)
+[    0.611282] gpio gpiochip1: registered GPIOs 544 to 575 on 481ac000.gpio
+[    0.614237] gpiochip_find_base_unlocked: found new base at 576
+[    0.614308] gpio gpiochip2: (481ae000.gpio): created GPIO range 0->4 ==> 44e10800.pinmux PIN 66->70
+[    0.614327] gpio gpiochip2: (481ae000.gpio): created GPIO range 5->6 ==> 44e10800.pinmux PIN 98->99
+[    0.614342] gpio gpiochip2: (481ae000.gpio): created GPIO range 7->8 ==> 44e10800.pinmux PIN 75->76
+[    0.614358] gpio gpiochip2: (481ae000.gpio): created GPIO range 13->13 ==> 44e10800.pinmux PIN 141->141
+[    0.614374] gpio gpiochip2: (481ae000.gpio): created GPIO range 14->21 ==> 44e10800.pinmux PIN 100->107
+[    0.622436] gpio gpiochip2: (481ae000.gpio): added GPIO chardev (254:2)
+[    0.622627] gpio gpiochip2: registered GPIOs 576 to 607 on 481ae000.gpio
+[    0.628227] sdhci-omap 481d8000.mmc: using DT '/ocp/interconnect@48000000/segment@100000/target-module@d8000/mmc@0' for 'wp' GPIO lookup
+[    0.628297] of_get_named_gpiod_flags: can't parse 'wp-gpios' property of node '/ocp/interconnect@48000000/segment@100000/target-module@d8000/mmc@0[0]'
+[    0.628338] of_get_named_gpiod_flags: can't parse 'wp-gpio' property of node '/ocp/interconnect@48000000/segment@100000/target-module@d8000/mmc@0[0]'
+[    0.628375] sdhci-omap 481d8000.mmc: using lookup tables for GPIO lookup
+[    0.628384] sdhci-omap 481d8000.mmc: No GPIO consumer wp found
+[    0.628575] sdhci-omap 481d8000.mmc: supply pbias not found, using dummy regulator
+[    0.628990] sdhci-omap 481d8000.mmc: supply vqmmc not found, using dummy regulator
+[    0.634061] 48000000.interconnect:segment@200000:target-module@0:mpu@0:fck: device ID is greater than 24
+[    0.688596] mdio_bus 4a101000.mdio: using DT '/ocp/interconnect@4a000000/segment@0/target-module@100000/switch@0/mdio@1000' for 'reset' GPIO lookup
+[    0.688668] of_get_named_gpiod_flags: can't parse 'reset-gpios' property of node '/ocp/interconnect@4a000000/segment@0/target-module@100000/switch@0/mdio@1000[0]'
+[    0.688714] of_get_named_gpiod_flags: can't parse 'reset-gpio' property of node '/ocp/interconnect@4a000000/segment@0/target-module@100000/switch@0/mdio@1000[0]'
+[    0.688762] mdio_bus 4a101000.mdio: using lookup tables for GPIO lookup
+[    0.688771] mdio_bus 4a101000.mdio: No GPIO consumer reset found
+[    0.738238] davinci_mdio 4a101000.mdio: davinci mdio revision 1.6, bus freq 1000000
+[    0.745058] mdio_bus 4a101000.mdio:00: using DT '/ocp/interconnect@4a000000/segment@0/target-module@100000/switch@0/mdio@1000/ethernet-phy@0' for 'reset' GPIO lookup
+[    0.745153] of_get_named_gpiod_flags: parsed 'reset-gpios' property of node '/ocp/interconnect@4a000000/segment@0/target-module@100000/switch@0/mdio@1000/ethernet-phy@0[0]' - status (0)
+[    0.745319] gpio gpiochip0: Persistence not supported for GPIO 8
+[    0.878317] davinci_mdio 4a101000.mdio: phy[0]: device 4a101000.mdio:00, driver SMSC LAN8710/LAN8720
+[    0.879083] cpsw-switch 4a100000.switch: initialized cpsw ale version 1.4
+[    0.879104] cpsw-switch 4a100000.switch: ALE Table size 1024, Policers 0
+[    0.879295] cpsw-switch 4a100000.switch: cpts: overflow check period 500 (jiffies)
+[    0.879312] cpsw-switch 4a100000.switch: CPTS: ref_clk_freq:250000000 calc_mult:2147483648 calc_shift:29 error:0 nsec/sec
+[    0.879430] cpsw-switch 4a100000.switch: Detected MACID = 6c:ec:eb:68:de:78
+[    0.881243] cpsw-switch 4a100000.switch: initialized (regs 0x4a100000, pool size 256) hw_ver:0019010C 1.12 (0)
+[    0.918661] edma 49000000.dma: TI EDMA DMA engine driver
+[    0.960130] gpio-clk clk_mcasp0: using DT '/clk_mcasp0' for 'enable' GPIO lookup
+[    0.960208] of_get_named_gpiod_flags: parsed 'enable-gpios' property of node '/clk_mcasp0[0]' - status (0)
+[    0.960253] gpio gpiochip0: Persistence not supported for GPIO 27
+[    0.961078] gpiochip_find_base_unlocked: found new base at 608
+[    0.961153] gpio gpiochip3: (44e07000.gpio): created GPIO range 0->7 ==> 44e10800.pinmux PIN 82->89
+[    0.961173] gpio gpiochip3: (44e07000.gpio): created GPIO range 8->11 ==> 44e10800.pinmux PIN 52->55
+[    0.961188] gpio gpiochip3: (44e07000.gpio): created GPIO range 12->15 ==> 44e10800.pinmux PIN 94->97
+[    0.961204] gpio gpiochip3: (44e07000.gpio): created GPIO range 16->17 ==> 44e10800.pinmux PIN 71->72
+[    0.961219] gpio gpiochip3: (44e07000.gpio): created GPIO range 18->18 ==> 44e10800.pinmux PIN 135->135
+[    0.961236] gpio gpiochip3: (44e07000.gpio): created GPIO range 19->20 ==> 44e10800.pinmux PIN 108->109
+[    0.961253] gpio gpiochip3: (44e07000.gpio): created GPIO range 21->21 ==> 44e10800.pinmux PIN 73->73
+[    0.961270] gpio gpiochip3: (44e07000.gpio): created GPIO range 22->23 ==> 44e10800.pinmux PIN 8->9
+[    0.961287] gpio gpiochip3: (44e07000.gpio): created GPIO range 26->27 ==> 44e10800.pinmux PIN 10->11
+[    0.961305] gpio gpiochip3: (44e07000.gpio): created GPIO range 28->28 ==> 44e10800.pinmux PIN 74->74
+[    0.961323] gpio gpiochip3: (44e07000.gpio): created GPIO range 29->29 ==> 44e10800.pinmux PIN 81->81
+[    0.961342] gpio gpiochip3: (44e07000.gpio): created GPIO range 30->31 ==> 44e10800.pinmux PIN 28->29
+[    0.978023] gpio gpiochip3: (44e07000.gpio): added GPIO chardev (254:3)
+[    0.978318] gpio gpiochip3: registered GPIOs 608 to 639 on 44e07000.gpio
+[    0.980462] omap8250 44e09000.serial: using DT '/ocp/interconnect@44c00000/segment@200000/target-module@9000/serial@0' for 'rs485-term' GPIO lookup
+[    0.980533] of_get_named_gpiod_flags: can't parse 'rs485-term-gpios' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@9000/serial@0[0]'
+[    0.980576] of_get_named_gpiod_flags: can't parse 'rs485-term-gpio' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@9000/serial@0[0]'
+[    0.980614] omap8250 44e09000.serial: using lookup tables for GPIO lookup
+[    0.980623] omap8250 44e09000.serial: No GPIO consumer rs485-term found
+[    0.980634] omap8250 44e09000.serial: using DT '/ocp/interconnect@44c00000/segment@200000/target-module@9000/serial@0' for 'rs485-rx-during-tx' GPIO lookup
+[    0.980669] of_get_named_gpiod_flags: can't parse 'rs485-rx-during-tx-gpios' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@9000/serial@0[0]'
+[    0.980707] of_get_named_gpiod_flags: can't parse 'rs485-rx-during-tx-gpio' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@9000/serial@0[0]'
+[    0.980739] omap8250 44e09000.serial: using lookup tables for GPIO lookup
+[    0.980747] omap8250 44e09000.serial: No GPIO consumer rs485-rx-during-tx found
+[    0.981261] 44e09000.serial: ttyS0 MMIO:0x44e09000 (irq = 34, base_baud = 3000000) is a 8250
+[    0.997807] printk: console [ttyS0] enabled
+[    1.098626] i2c i2c-0: using DT '/ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0' for 'scl' GPIO lookup
+[    1.098703] of_get_named_gpiod_flags: can't parse 'scl-gpios' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0[0]'
+[    1.098747] of_get_named_gpiod_flags: can't parse 'scl-gpio' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0[0]'
+[    1.098784] i2c i2c-0: using lookup tables for GPIO lookup
+[    1.098794] i2c i2c-0: No GPIO consumer scl found
+[    1.098815] i2c i2c-0: using DT '/ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0' for 'sda' GPIO lookup
+[    1.098850] of_get_named_gpiod_flags: can't parse 'sda-gpios' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0[0]'
+[    1.098888] of_get_named_gpiod_flags: can't parse 'sda-gpio' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0[0]'
+[    1.098919] i2c i2c-0: using lookup tables for GPIO lookup
+[    1.098927] i2c i2c-0: No GPIO consumer sda found
+[    1.383501] tps65217-pmic: Failed to locate of_node [id: -1]
+[    1.383869] tps65217-bl: Failed to locate of_node [id: -1]
+[    1.546565] platform tps65217-charger: DMA mask not set
+[    1.674109] platform tps65217-pwrbutton: DMA mask not set
+[    1.781843] tps65217 0-0024: TPS65217 ID 0xe version 1.2
+[    1.782912] omap_i2c 44e0b000.i2c: bus 0 rev0.11 at 400 kHz
+[    2.015462] sdhci-omap 48060000.mmc: using DT '/ocp/interconnect@48000000/segment@0/target-module@60000/mmc@0' for 'cd' GPIO lookup
+[    2.015563] of_get_named_gpiod_flags: parsed 'cd-gpios' property of node '/ocp/interconnect@48000000/segment@0/target-module@60000/mmc@0[0]' - status (0)
+[    2.015628] gpio gpiochip3: Persistence not supported for GPIO 6
+[    2.015648] omap_gpio 44e07000.gpio: Could not set line 6 debounce to 200000 microseconds (-22)
+[    2.015661] sdhci-omap 48060000.mmc: Got CD GPIO
+[    2.015670] sdhci-omap 48060000.mmc: using DT '/ocp/interconnect@48000000/segment@0/target-module@60000/mmc@0' for 'wp' GPIO lookup
+[    2.015709] of_get_named_gpiod_flags: can't parse 'wp-gpios' property of node '/ocp/interconnect@48000000/segment@0/target-module@60000/mmc@0[0]'
+[    2.015747] of_get_named_gpiod_flags: can't parse 'wp-gpio' property of node '/ocp/interconnect@48000000/segment@0/target-module@60000/mmc@0[0]'
+[    2.015782] sdhci-omap 48060000.mmc: using lookup tables for GPIO lookup
+[    2.015792] sdhci-omap 48060000.mmc: No GPIO consumer wp found
+[    2.016007] sdhci-omap 48060000.mmc: supply pbias not found, using dummy regulator
+[    2.016954] sdhci-omap 48060000.mmc: supply vqmmc not found, using dummy regulator
+[    2.019471] sdhci-omap 481d8000.mmc: using DT '/ocp/interconnect@48000000/segment@100000/target-module@d8000/mmc@0' for 'wp' GPIO lookup
+[    2.019544] of_get_named_gpiod_flags: can't parse 'wp-gpios' property of node '/ocp/interconnect@48000000/segment@100000/target-module@d8000/mmc@0[0]'
+[    2.019588] of_get_named_gpiod_flags: can't parse 'wp-gpio' property of node '/ocp/interconnect@48000000/segment@100000/target-module@d8000/mmc@0[0]'
+[    2.019625] sdhci-omap 481d8000.mmc: using lookup tables for GPIO lookup
+[    2.019635] sdhci-omap 481d8000.mmc: No GPIO consumer wp found
+[    2.019839] sdhci-omap 481d8000.mmc: supply pbias not found, using dummy regulator
+[    2.130046] sdhci-omap 481d8000.mmc: supply vqmmc not found, using dummy regulator
+[    2.183307] mmc0: SDHCI controller on 48060000.mmc [48060000.mmc] using External DMA
+[    2.183671] mmc1: SDHCI controller on 481d8000.mmc [481d8000.mmc] using External DMA
+[    2.184669] cpsw-switch 4a100000.switch: starting ndev. mode: dual_mac
+[    2.358572] SMSC LAN8710/LAN8720 4a101000.mdio:00: attached PHY driver (mii_bus:phy_addr=4a101000.mdio:00, irq=POLL)
+[    2.505753] mmc1: new high speed MMC card at address 0001
+[    2.507117] mmcblk1: mmc1:0001 MMC04G 3.60 GiB
+[    2.523992] mmc0: new high speed SDHC card at address aaaa
+[    2.530765] mmcblk0: mmc0:aaaa SE32G 29.7 GiB
+[    2.540333]  mmcblk1: p1 p2
+[    2.541717] mmcblk1boot0: mmc1:0001 MMC04G 2.00 MiB
+[    2.558011]  mmcblk0: p1 p2
+[    2.562319] mmcblk1boot1: mmc1:0001 MMC04G 2.00 MiB
+[    2.586609] mmcblk1rpmb: mmc1:0001 MMC04G 128 KiB, chardev (248:0)
+[    5.522572] cpsw-switch 4a100000.switch eth0: Link is Up - 100Mbps/Full - flow control off
+[    5.551838] IP-Config: Complete:
+[    5.551853]      device=eth0, hwaddr=6c:ec:eb:68:de:78, ipaddr=192.168.255.1, mask=255.255.255.0, gw=255.255.255.255
+[    5.551875]      host=bbb1, domain=, nis-domain=(none)
+[    5.551883]      bootserver=192.168.255.126, rootserver=192.168.255.126, rootpath=
+[    5.552296] clk: Disabling unused clocks
+[    5.552495] PM: genpd: Disabling unused power domains
+[    5.552981] KTAP version 1
+[    5.552999] 1..0
+[    5.615184] VFS: Mounted root (nfs filesystem) on device 0:21.
+[    5.616022] devtmpfs: mounted
+[    5.616294] VFS: Pivoted into new rootfs
+[    5.617918] Freeing unused kernel image (initmem) memory: 1024K
+[    5.618556] Run /sbin/init as init process
+[    5.618566]   with arguments:
+[    5.618575]     /sbin/init
+[    5.618581]     nfsrootdebug
+[    5.618587]   with environment:
+[    5.618593]     HOME=/
+[    5.618599]     TERM=linux
+[    6.300017] systemd[1]: System time before build time, advancing clock.
+[    7.821844] random: crng init done
+[    7.830506] systemd[1]: systemd 232 running in system mode. (+PAM +AUDIT +SELINUX +IMA +APPARMOR +SMACK +SYSVINIT +UTMP +LIBCRYPTSETUP +GCRYPT +GNUTLS +ACL +XZ +LZ4 +SECCOMP +BLKID +ELFUTILS +KMOD +IDN)
+[    7.831263] systemd[1]: Detected architecture arm.
+[    7.884759] systemd[1]: Set hostname to <arm>.
+[    8.930548] systemd[1]: Set up automount Arbitrary Executable File Formats File System Automount Point.
+[    8.962332] systemd[1]: Reached target Remote File Systems.
+[    8.985550] systemd[1]: syslog.socket: SO_PASSSEC failed: Operation not supported
+[    8.985745] systemd[1]: Listening on Syslog Socket.
+[    9.005183] systemd[1]: systemd-journald-dev-log.socket: SO_PASSSEC failed: Operation not supported
+[    9.005419] systemd[1]: Listening on Journal Socket (/dev/log).
+[    9.028853] systemd[1]: Listening on /dev/initctl Compatibility Named Pipe.
+[   11.206470] systemd-journald[87]: Received request to flush runtime journal from PID 1
+[   12.646782] omap_prm 44e00d00.prm: sync_state() pending due to 44d00000.cpu
+[   14.464291] leds-gpio leds: using DT '/leds/led2' for '(default)' GPIO lookup
+[   14.464378] of_get_named_gpiod_flags: parsed 'gpios' property of node '/leds/led2[0]' - status (0)
+[   14.464436] gpio gpiochip0: Persistence not supported for GPIO 21
+[   14.464447] gpio-533 (?): no flags found for GPIO (default)
+[   14.552921] leds-gpio leds: using DT '/leds/led3' for '(default)' GPIO lookup
+[   14.553014] of_get_named_gpiod_flags: parsed 'gpios' property of node '/leds/led3[0]' - status (0)
+[   14.553071] gpio gpiochip0: Persistence not supported for GPIO 22
+[   14.553082] gpio-534 (?): no flags found for GPIO (default)
+[   14.579909] leds-gpio leds: using DT '/leds/led4' for '(default)' GPIO lookup
+[   14.579992] of_get_named_gpiod_flags: parsed 'gpios' property of node '/leds/led4[0]' - status (0)
+[   14.580040] gpio gpiochip0: Persistence not supported for GPIO 23
+[   14.580051] gpio-535 (?): no flags found for GPIO (default)
+[   14.672972] leds-gpio leds: using DT '/leds/led5' for '(default)' GPIO lookup
+[   14.673256] of_get_named_gpiod_flags: parsed 'gpios' property of node '/leds/led5[0]' - status (0)
+[   14.673316] gpio gpiochip0: Persistence not supported for GPIO 24
+[   14.673327] gpio-536 (?): no flags found for GPIO (default)
+[   14.907449] remoteproc remoteproc0: wkup_m3 is available
+[   15.226923] omap_rtc 44e3e000.rtc: registered as rtc0
+[   15.227027] omap_rtc 44e3e000.rtc: setting system clock to 2000-01-01T00:00:00 UTC (946684800)
+[   15.227110] omap_rtc 44e3e000.rtc: using DT '/ocp/interconnect@44c00000/segment@200000/target-module@3e000/rtc@0' for 'wp' GPIO lookup
+[   15.227178] of_get_named_gpiod_flags: can't parse 'wp-gpios' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@3e000/rtc@0[0]'
+[   15.227225] of_get_named_gpiod_flags: can't parse 'wp-gpio' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@3e000/rtc@0[0]'
+[   15.227261] omap_rtc 44e3e000.rtc: using lookup tables for GPIO lookup
+[   15.227272] omap_rtc 44e3e000.rtc: No GPIO consumer wp found
+[   15.247151] omap_wdt: OMAP Watchdog Timer Rev 0x01: initial timeout 60 sec
+[   15.327909] at24 2-0054: supply vcc not found, using dummy regulator
+[   15.376458] at24 2-0055: supply vcc not found, using dummy regulator
+[   15.414970] at24 2-0056: supply vcc not found, using dummy regulator
+[   15.464895] at24 2-0057: supply vcc not found, using dummy regulator
+[   15.495625] am335x-phy-driver 47401300.usb-phy: using DT '/ocp/target-module@47400000/usb-phy@1300' for 'reset' GPIO lookup
+[   15.495709] of_get_named_gpiod_flags: can't parse 'reset-gpios' property of node '/ocp/target-module@47400000/usb-phy@1300[0]'
+[   15.495751] of_get_named_gpiod_flags: can't parse 'reset-gpio' property of node '/ocp/target-module@47400000/usb-phy@1300[0]'
+[   15.495787] am335x-phy-driver 47401300.usb-phy: using lookup tables for GPIO lookup
+[   15.495798] am335x-phy-driver 47401300.usb-phy: No GPIO consumer reset found
+[   15.495809] am335x-phy-driver 47401300.usb-phy: using DT '/ocp/target-module@47400000/usb-phy@1300' for 'vbus-detect' GPIO lookup
+[   15.495836] of_get_named_gpiod_flags: can't parse 'vbus-detect-gpios' property of node '/ocp/target-module@47400000/usb-phy@1300[0]'
+[   15.495865] of_get_named_gpiod_flags: can't parse 'vbus-detect-gpio' property of node '/ocp/target-module@47400000/usb-phy@1300[0]'
+[   15.495888] am335x-phy-driver 47401300.usb-phy: using lookup tables for GPIO lookup
+[   15.495896] am335x-phy-driver 47401300.usb-phy: No GPIO consumer vbus-detect found
+[   15.522247] at24 0-0050: using DT '/ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0/eeprom@50' for 'wp' GPIO lookup
+[   15.522345] of_get_named_gpiod_flags: can't parse 'wp-gpios' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0/eeprom@50[0]'
+[   15.522398] of_get_named_gpiod_flags: can't parse 'wp-gpio' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0/eeprom@50[0]'
+[   15.522441] at24 0-0050: using lookup tables for GPIO lookup
+[   15.522452] at24 0-0050: No GPIO consumer wp found
+[   15.523206] at24 0-0050: 4096 byte 24c32 EEPROM, writable, 1 bytes/write
+[   15.524195] am335x-phy-driver 47401300.usb-phy: dummy supplies not allowed for exclusive requests (id=vbus)
+[   15.941028] input: tps65217_pwrbutton as /devices/platform/ocp/44c00000.interconnect/44c00000.interconnect:segment@200000/44e0b000.target-module/44e0b000.i2c/i2c-0/0-0024/tps65217-pwrbutton/input/input0
+[   16.123790] am335x-phy-driver 47401b00.usb-phy: using DT '/ocp/target-module@47400000/usb-phy@1b00' for 'reset' GPIO lookup
+[   16.123869] of_get_named_gpiod_flags: can't parse 'reset-gpios' property of node '/ocp/target-module@47400000/usb-phy@1b00[0]'
+[   16.123907] of_get_named_gpiod_flags: can't parse 'reset-gpio' property of node '/ocp/target-module@47400000/usb-phy@1b00[0]'
+[   16.123943] am335x-phy-driver 47401b00.usb-phy: using lookup tables for GPIO lookup
+[   16.123954] am335x-phy-driver 47401b00.usb-phy: No GPIO consumer reset found
+[   16.123965] am335x-phy-driver 47401b00.usb-phy: using DT '/ocp/target-module@47400000/usb-phy@1b00' for 'vbus-detect' GPIO lookup
+[   16.123994] of_get_named_gpiod_flags: can't parse 'vbus-detect-gpios' property of node '/ocp/target-module@47400000/usb-phy@1b00[0]'
+[   16.124023] of_get_named_gpiod_flags: can't parse 'vbus-detect-gpio' property of node '/ocp/target-module@47400000/usb-phy@1b00[0]'
+[   16.124046] am335x-phy-driver 47401b00.usb-phy: using lookup tables for GPIO lookup
+[   16.124054] am335x-phy-driver 47401b00.usb-phy: No GPIO consumer vbus-detect found
+[   16.124207] am335x-phy-driver 47401b00.usb-phy: dummy supplies not allowed for exclusive requests (id=vbus)
+[   16.700267] usbcore: registered new interface driver usbfs
+[   16.700364] usbcore: registered new interface driver hub
+[   16.700478] usbcore: registered new device driver usb
+[   17.428823] musb-hdrc musb-hdrc.1: MUSB HDRC host driver
+[   17.428886] musb-hdrc musb-hdrc.1: new USB bus registered, assigned bus number 1
+[   17.539296] usb usb1: New USB device found: idVendor=1d6b, idProduct=0002, bcdDevice=7.04
+[   17.546642] usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[   17.546682] usb usb1: Product: MUSB HDRC host driver
+[   17.546692] usb usb1: Manufacturer: Linux 7.4.0-rc5-next-20261201 musb-hcd
+[   17.546701] usb usb1: SerialNumber: musb-hdrc.1
+[   17.582660] hub 1-0:1.0: USB hub found
+[   17.584370] hub 1-0:1.0: 1 port detected
+[   17.717551] omap-mailbox 480c8000.mailbox: omap mailbox rev 0x400
+[   17.762552] remoteproc remoteproc0: powering up wkup_m3
+[   17.824718] remoteproc remoteproc0: Direct firmware load for am335x-pm-firmware.elf failed with error -2
+[   17.824774] remoteproc remoteproc0: request_firmware failed: -2
+[   17.824789] wkup_m3_ipc 44e11324.wkup_m3_ipc: rproc_boot failed
+[   18.144236] tda998x 0-0070: found TDA19988
+[   20.798192] omap_rng 48310000.rng: Random Number Generator ver. 20
+[   22.035889] [drm] Initialized tilcdc 1.0.0 for 4830e000.lcdc on minor 0
+[   22.037106] tilcdc 4830e000.lcdc: [drm] Cannot find any crtc or sizes
+[   22.041510] tilcdc 4830e000.lcdc: [drm] Cannot find any crtc or sizes
+[   22.595648] omap-aes 53500000.aes: OMAP AES hw accel rev: 3.2
+[   22.623939] omap-aes 53500000.aes: will run requests pump with realtime priority
+[   22.639393] omap-sham 53100000.sham: hw accel on OMAP rev 4.3
+[   22.664928] PM: Cannot get wkup_m3_ipc handle
+[   22.677669] omap-sham 53100000.sham: will run requests pump with realtime priority
+[   22.696363] PM: Cannot get wkup_m3_ipc handle
+[   24.230507] Bluetooth: Core ver 2.22
+[   24.230683] NET: Registered PF_BLUETOOTH protocol family
+[   24.230694] Bluetooth: HCI device and connection manager initialized
+[   24.230728] Bluetooth: HCI socket layer initialized
+[   24.230744] Bluetooth: L2CAP socket layer initialized
+[   24.230774] Bluetooth: SCO socket layer initialized
+[   26.705710] tda998x 0-0070: using DT '/ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0/tda19988@70' for 'nxp,calib' GPIO lookup
+[   26.705841] of_get_named_gpiod_flags: parsed 'nxp,calib-gpios' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0/tda19988@70[0]' - status (0)
+[   26.706078] gpio gpiochip0: Persistence not supported for GPIO 25
+[   26.706095] gpio-537 (nxp,calib): no flags found for GPIO nxp,calib
+[   26.722866] gpio-537 (nxp,calib): gpiod_direction_output_nonotify: tried to set a GPIO tied to an IRQ as output
+[   26.727938] PM: Cannot get wkup_m3_ipc handle
+[   26.729422] asoc-simple-card sound: using DT '/sound' for 'simple-audio-card,hp-det' GPIO lookup
+[   26.729479] of_get_named_gpiod_flags: can't parse 'simple-audio-card,hp-det-gpios' property of node '/sound[0]'
+[   26.729509] of_get_named_gpiod_flags: can't parse 'simple-audio-card,hp-det-gpio' property of node '/sound[0]'
+[   26.729531] asoc-simple-card sound: using lookup tables for GPIO lookup
+[   26.729541] asoc-simple-card sound: No GPIO consumer simple-audio-card,hp-det found
+[   26.729553] asoc-simple-card sound: using DT '/sound' for 'simple-audio-card,mic-det' GPIO lookup
+[   26.729574] of_get_named_gpiod_flags: can't parse 'simple-audio-card,mic-det-gpios' property of node '/sound[0]'
+[   26.729596] of_get_named_gpiod_flags: can't parse 'simple-audio-card,mic-det-gpio' property of node '/sound[0]'
+[   26.729611] asoc-simple-card sound: using lookup tables for GPIO lookup
+[   26.729620] asoc-simple-card sound: No GPIO consumer simple-audio-card,mic-det found
+[   26.835468] PM: Cannot get wkup_m3_ipc handle
+[   26.926169] tda9950 0-0034: TDA9950 CEC interface, hardware version 3.3
+[   26.961693] PM: Cannot get wkup_m3_ipc handle
+[   28.223850] userial_init: registered 8 ttyGS* devices
+[   28.460198] rndis_register: configNr = 0
+[   28.557210] udc musb-hdrc.0: binding gadget driver [g_multi]
+[   28.557294] configfs-gadget.g_multi gadget.0: adding 'rndis'/745c50b7 to config 'c'/ee31d7bc
+[   28.570296] configfs-gadget.g_multi gadget.0 usb0: HOST MAC 1c:ba:8c:a2:ed:6c
+[   28.570487] configfs-gadget.g_multi gadget.0 usb0: MAC 1c:ba:8c:a2:ed:70
+[   28.570547] rndis_set_param_medium: 0 0
+[   28.570564] configfs-gadget.g_multi gadget.0: RNDIS: IN/ep1in OUT/ep1out NOTIFY/ep2in
+[   28.570579] configfs-gadget.g_multi gadget.0: adding 'cdc_ethernet'/776afcd4 to config 'c'/ee31d7bc
+[   28.591990] configfs-gadget.g_multi gadget.0 usb1: HOST MAC 1c:ba:8c:a2:ed:6c
+[   28.592033] configfs-gadget.g_multi gadget.0 usb1: MAC 1c:ba:8c:a2:ed:6d
+[   28.593860] configfs-gadget.g_multi gadget.0: CDC Ethernet: IN/ep3in OUT/ep2out NOTIFY/ep4in
+[   28.593898] configfs-gadget.g_multi gadget.0: adding 'acm'/5d79ba44 to config 'c'/ee31d7bc
+[   28.593938] configfs-gadget.g_multi gadget.0: acm ttyGS0: IN/ep5in OUT/ep3out NOTIFY/ep6in
+[   28.597359] PM: Cannot get wkup_m3_ipc handle
+[   29.805990] configfs-gadget.g_multi gadget.0 usb1: eth_open
+[   34.736328] gs_open: ttyGS0 (f0c4f0b7,08ec112c)
+[   34.736476] gs_close: ttyGS0 (f0c4f0b7,08ec112c) ...
+[   34.736498] gs_close: ttyGS0 (f0c4f0b7,08ec112c) done!
+[   34.737678] gs_open: ttyGS0 (91490e58,08ec112c)
+[   34.737783] gs_close: ttyGS0 (91490e58,08ec112c) ...
+[   34.737800] gs_close: ttyGS0 (91490e58,08ec112c) done!
+[   34.870346] gs_open: ttyGS0 (f0c4f0b7,832a8106)
+[   34.870584] gs_close: ttyGS0 (f0c4f0b7,832a8106) ...
+[   34.870606] gs_close: ttyGS0 (f0c4f0b7,832a8106) done!
+[   34.876411] gs_open: ttyGS0 (f0c4f0b7,832a8106)
+[   55.050570] KTAP version 1
+[   55.050609] 1..1
+[   55.050629]     KTAP version 1
+[   55.050637]     # Subtest: linear-ranges-test
+[   55.050653]     # module: test_linear_ranges
+[   55.050668]     1..4
+[   55.051594]     ok 1 range_test_get_value_amount
+[   55.058700]     ok 2 range_test_get_selector_high
+[   55.061625]     ok 3 range_test_get_selector_low
+[   55.063714]     ok 4 range_test_get_value
+[   55.063751] # linear-ranges-test: pass:4 fail:0 skip:0 total:4
+[   55.063763] # Totals: pass:4 fail:0 skip:0 total:4
+[   55.063772] ok 1 linear-ranges-test
+EOUBEZUCJM 0
+root@arm:~# Labgrid Console Logfile for main
+Logfile started at 2026-12-01 22:42:05.686888
+=== Log starts here ===
+
+root@arm:~# run() { echo -n "$MARKER"; sh -c "$@"; echo "$MARKER $?"; }
+root@arm:~# echo 'UYPW''NMKXMU'
+UYPWNMKXMU
+root@arm:~# MARKER='ZVAZ''BGESGC' run dmesg
+ZVAZBGESGC[    0.000000] Booting Linux on physical CPU 0x0
+[    0.000000] Linux version 7.4.0-rc5-next-20261201 (user01@drvtest01) (arm-none-eabi-gcc (Arm GNU Toolchain 14.2.Rel1 (Build arm-14.52)) 14.2.1 20241119, GNU ld (Arm GNU Toolchain 14.2.Rel1 (Build arm-14.52)) 2.43.1.20241119) #1 SMP Tue Dec  1 22:39:53 EET 2026
+[    0.000000] CPU: ARMv7 Processor [413fc082] revision 2 (ARMv7), cr=10c5387d
+[    0.000000] CPU: PIPT / VIPT nonaliasing data cache, VIPT aliasing instruction cache
+[    0.000000] OF: fdt: Machine model: TI AM335x BeagleBone Black
+[    0.000000] Memory policy: Data cache writeback
+[    0.000000] cma: Reserved 16 MiB at 0x9e800000
+[    0.000000] CPU: All CPU(s) started in SVC mode.
+[    0.000000] AM335X ES2.1 (sgx neon)
+[    0.000000] Zone ranges:
+[    0.000000]   Normal   [mem 0x0000000080000000-0x000000009fdfffff]
+[    0.000000]   HighMem  empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000080000000-0x000000009fdfffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000080000000-0x000000009fdfffff]
+[    0.000000] On node 0, zone Normal: 512 pages in unavailable ranges
+[    0.000000] percpu: Embedded 18 pages/cpu s42316 r8192 d23220 u73728
+[    0.000000] pcpu-alloc: s42316 r8192 d23220 u73728 alloc=18*4096
+[    0.000000] pcpu-alloc: [0] 0 
+[    0.000000] Kernel command line: console=ttyO0,115200n8 root=/dev/nfs rw nfsroot=192.168.255.126:/home/user01/nfs,nfsvers=3 ip=192.168.255.1:192.168.255.126::255.255.255.0:bbb1:eth0 nfsrootdebug fw_devlink=no
+[    0.000000] Unknown kernel command line parameters "nfsrootdebug", will be passed to user space.
+[    0.000000] printk: log buffer data + meta data: 65536 + 204800 = 270336 bytes
+[    0.000000] Dentry cache hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 32768 (order: 5, 131072 bytes, linear)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 130560
+[    0.000000] mem auto-init: stack:off, heap alloc:off, heap free:off
+[    0.000000] SLUB: HWalign=16, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.000000] rcu: Hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU event tracing is enabled.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=2 to nr_cpu_ids=1.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 10 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+[    0.000000] NR_IRQS: 16, nr_irqs: 16, preallocated irqs: 16
+[    0.000000] IRQ: Found an INTC at 0x(ptrval) (revision 5.0) with 128 interrupts
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+[    0.000000] TI gptimer clocksource: always-on /ocp/interconnect@44c00000/segment@200000/target-module@31000
+[    0.000003] sched_clock: 32 bits at 24MHz, resolution 41ns, wraps every 89478484971ns
+[    0.000027] clocksource: dmtimer: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 79635851949 ns
+[    0.000660] TI gptimer clockevent: 24000000 Hz at /ocp/interconnect@48000000/segment@0/target-module@40000
+[    0.002674] Console: colour dummy device 80x30
+[    0.002758] WARNING: Your 'console=ttyO0' has been replaced by 'ttyS0'
+[    0.002766] This ensures that you still see kernel messages. Please
+[    0.002771] update your kernel commandline.
+[    0.002812] Calibrating delay loop... 996.14 BogoMIPS (lpj=4980736)
+[    0.090709] CPU: Testing write buffer coherency: ok
+[    0.090822] CPU0: Spectre v2: using BPIALL workaround
+[    0.090832] pid_max: default: 32768 minimum: 301
+[    0.091181] VFS: Disk quotas dquot_6.6.0
+[    0.091210] VFS: Dquot-cache hash table entries: 1024 (4096 bytes)
+[    0.091264] Mount-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.091281] Mountpoint-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.091728] VFS: Finished mounting rootfs on nullfs
+[    0.093343] CPU0: thread -1, cpu 0, socket -1, mpidr 0
+[    0.095527] Setting up static identity map for 0x80100000 - 0x80100078
+[    0.095815] rcu: Hierarchical SRCU implementation.
+[    0.095825] rcu: 	Max phase no-delay instances is 1000.
+[    0.098135] smp: Bringing up secondary CPUs ...
+[    0.098208] smp: Brought up 1 node, 1 CPU
+[    0.098221] SMP: Total of 1 processors activated (996.14 BogoMIPS).
+[    0.098233] CPU: All CPU(s) started in SVC mode.
+[    0.098506] Memory: 479212K/522240K available (12288K kernel code, 1297K rwdata, 3208K rodata, 1024K init, 270K bss, 24448K reserved, 16384K cma-reserved, 0K highmem)
+[    0.099351] devtmpfs: initialized
+[    0.117008] VFP support v0.3: implementor 41 architecture 3 part 30 variant c rev 3
+[    0.117430] posixtimers hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.117469] futex hash table entries: 256 (16384 bytes on 1 NUMA nodes, total 16 KiB, linear).
+[    0.120996] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.122610] DMA: preallocated 256 KiB pool for atomic coherent allocations
+[    0.123102] audit: initializing netlink subsys (disabled)
+[    0.123647] audit: type=2000 audit(0.120:1): state=initialized audit_enabled=0 res=1
+[    0.124620] thermal_sys: Registered thermal governor 'fair_share'
+[    0.124633] thermal_sys: Registered thermal governor 'step_wise'
+[    0.124642] thermal_sys: Registered thermal governor 'user_space'
+[    0.124764] cpuidle: using governor menu
+[    0.142826] /ocp/interconnect@48000000/segment@300000/target-module@e000/lcdc@0: Fixed dependency cycle(s) with /ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0/tda19988@70
+[    0.142910] /ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0/tda19988@70: Fixed dependency cycle(s) with /ocp/interconnect@48000000/segment@300000/target-module@e000/lcdc@0
+[    0.146316] No ATAGs?
+[    0.146339] hw-breakpoint: debug architecture 0x4 unsupported.
+[    0.148640] kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+[    0.154640] reg-fixed-voltage fixedregulator0: using DT '/fixedregulator0' for '(default)' GPIO lookup
+[    0.154701] of_get_named_gpiod_flags: can't parse 'gpios' property of node '/fixedregulator0[0]'
+[    0.154729] of_get_named_gpiod_flags: can't parse 'gpio' property of node '/fixedregulator0[0]'
+[    0.154748] reg-fixed-voltage fixedregulator0: using lookup tables for GPIO lookup
+[    0.154758] reg-fixed-voltage fixedregulator0: No GPIO consumer (default) found
+[    0.162385] iommu: Default domain type: Translated
+[    0.162403] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.165025] SCSI subsystem initialized
+[    0.165504] libata version 3.00 loaded.
+[    0.165928] pps_core: LinuxPPS API ver. 1 registered
+[    0.165939] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.165963] PTP clock support registered
+[    0.171442] vgaarb: loaded
+[    0.171817] clocksource: Switched to clocksource dmtimer
+[    0.195960] NET: Registered PF_INET protocol family
+[    0.196253] IP idents hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.197571] tcp_listen_portaddr_hash hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.197608] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.197625] TCP established hash table entries: 4096 (order: 2, 16384 bytes, linear)
+[    0.197670] TCP bind hash table entries: 4096 (order: 4, 65536 bytes, linear)
+[    0.197770] TCP: Hash tables configured (established 4096 bind 4096)
+[    0.197877] UDP hash table entries: 256 (order: 2, 14336 bytes, linear)
+[    0.198063] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.203059] RPC: Registered named UNIX socket transport module.
+[    0.203080] RPC: Registered udp transport module.
+[    0.203086] RPC: Registered tcp transport module.
+[    0.203091] RPC: Registered tcp-with-tls transport module.
+[    0.203096] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    0.203122] PCI: CLS 0 bytes, default 64
+[    0.203450] NET: Registered PF_INET6 protocol family
+[    0.213240] Segment Routing with IPv6
+[    0.213346] In-situ OAM (IOAM) with IPv6
+[    0.214823] Initialise system trusted keyrings
+[    0.215669] workingset: timestamp_bits=14 (anon: 9) max_order=17 bucket_order=3 (anon: 8)
+[    0.216530] Key type nfs_keyring registered
+[    0.217532] NFS: Registering the id_resolver key type
+[    0.217611] Key type id_resolver registered
+[    0.217619] Key type id_legacy registered
+[    0.217634] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    0.217645] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    0.217752] jffs2: version 2.2. (NAND) (SUMMARY)  © 2001-2006 Red Hat, Inc.
+[    0.218313] Key type asymmetric registered
+[    0.218333] Asymmetric key parser 'x509' registered
+[    0.218380] io scheduler mq-deadline registered
+[    0.218390] io scheduler kyber registered
+[    0.218476] io scheduler bfq registered
+[    0.220733] target-module@4b000000:target-module@140000:pmu@0:fck: device ID is greater than 24
+[    0.233509] ledtrig-cpu: registered to indicate activity on CPUs
+[    0.237737] Serial: 8250/16550 driver, 6 ports, IRQ sharing enabled
+[    0.284236] brd: module loaded
+[    0.295438] loop: module loaded
+[    0.296492] mtdoops: mtd device (mtddev=name/number) must be supplied
+[    0.302856] mdio_bus fixed-0: using lookup tables for GPIO lookup
+[    0.302881] mdio_bus fixed-0: No GPIO consumer reset found
+[    0.304508] i2c_dev: i2c /dev entries driver
+[    0.305762] cpuidle: enable-method property 'ti,am3352' found operations
+[    0.321309] hw perfevents: enabled with armv7_cortex_a8 PMU driver, 5 (8000000f) counters available
+[    0.322116] Initializing XFRM netlink socket
+[    0.322171] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    0.323175] NET: Registered PF_PACKET protocol family
+[    0.323197] PFKEY is deprecated and scheduled to be removed in 2027, please contact the netdev mailing list
+[    0.323220] NET: Registered PF_KEY protocol family
+[    0.323400] Key type dns_resolver registered
+[    0.323628] ThumbEE CPU extension supported.
+[    0.323650] Registering SWP/SWPB emulation handler
+[    0.324227] omap_voltage_late_init: Voltage driver support not added
+[    0.324950] SmartReflex Class3 initialized
+[    0.349485] Loading compiled-in X.509 certificates
+[    0.450601] gpiochip_find_base_unlocked: found new base at 512
+[    0.469884] /ocp/interconnect@44c00000/segment@200000/target-module@10000/scm@0/pinmux@800: Fixed dependency cycle(s) with /ocp/interconnect@44c00000/segment@200000/target-module@10000/scm@0/pinmux@800/clkout2-pins
+[    0.470552] pinctrl-single 44e10800.pinmux: 142 pins, size 568
+[    0.574655] gpiochip_find_base_unlocked: found new base at 512
+[    0.574739] gpio gpiochip0: (4804c000.gpio): created GPIO range 0->7 ==> 44e10800.pinmux PIN 0->7
+[    0.574758] gpio gpiochip0: (4804c000.gpio): created GPIO range 8->11 ==> 44e10800.pinmux PIN 90->93
+[    0.574774] gpio gpiochip0: (4804c000.gpio): created GPIO range 12->27 ==> 44e10800.pinmux PIN 12->27
+[    0.574790] gpio gpiochip0: (4804c000.gpio): created GPIO range 28->31 ==> 44e10800.pinmux PIN 30->33
+[    0.575903] gpio gpiochip0: (4804c000.gpio): added GPIO chardev (254:0)
+[    0.576091] gpio gpiochip0: registered GPIOs 512 to 543 on 4804c000.gpio
+[    0.576186] OMAP GPIO hardware version 0.1
+[    0.590099] i2c i2c-2: using DT '/ocp/interconnect@48000000/segment@100000/target-module@9c000/i2c@0' for 'scl' GPIO lookup
+[    0.590181] of_get_named_gpiod_flags: can't parse 'scl-gpios' property of node '/ocp/interconnect@48000000/segment@100000/target-module@9c000/i2c@0[0]'
+[    0.590224] of_get_named_gpiod_flags: can't parse 'scl-gpio' property of node '/ocp/interconnect@48000000/segment@100000/target-module@9c000/i2c@0[0]'
+[    0.590262] i2c i2c-2: using lookup tables for GPIO lookup
+[    0.590272] i2c i2c-2: No GPIO consumer scl found
+[    0.590293] i2c i2c-2: using DT '/ocp/interconnect@48000000/segment@100000/target-module@9c000/i2c@0' for 'sda' GPIO lookup
+[    0.590329] of_get_named_gpiod_flags: can't parse 'sda-gpios' property of node '/ocp/interconnect@48000000/segment@100000/target-module@9c000/i2c@0[0]'
+[    0.590366] of_get_named_gpiod_flags: can't parse 'sda-gpio' property of node '/ocp/interconnect@48000000/segment@100000/target-module@9c000/i2c@0[0]'
+[    0.590397] i2c i2c-2: using lookup tables for GPIO lookup
+[    0.590404] i2c i2c-2: No GPIO consumer sda found
+[    0.603726] omap_i2c 4819c000.i2c: bus 2 rev0.11 at 100 kHz
+[    0.610381] gpiochip_find_base_unlocked: found new base at 544
+[    0.610459] gpio gpiochip1: (481ac000.gpio): created GPIO range 0->17 ==> 44e10800.pinmux PIN 34->51
+[    0.610478] gpio gpiochip1: (481ac000.gpio): created GPIO range 18->21 ==> 44e10800.pinmux PIN 77->80
+[    0.610494] gpio gpiochip1: (481ac000.gpio): created GPIO range 22->31 ==> 44e10800.pinmux PIN 56->65
+[    0.611096] gpio gpiochip1: (481ac000.gpio): added GPIO chardev (254:1)
+[    0.611282] gpio gpiochip1: registered GPIOs 544 to 575 on 481ac000.gpio
+[    0.614237] gpiochip_find_base_unlocked: found new base at 576
+[    0.614308] gpio gpiochip2: (481ae000.gpio): created GPIO range 0->4 ==> 44e10800.pinmux PIN 66->70
+[    0.614327] gpio gpiochip2: (481ae000.gpio): created GPIO range 5->6 ==> 44e10800.pinmux PIN 98->99
+[    0.614342] gpio gpiochip2: (481ae000.gpio): created GPIO range 7->8 ==> 44e10800.pinmux PIN 75->76
+[    0.614358] gpio gpiochip2: (481ae000.gpio): created GPIO range 13->13 ==> 44e10800.pinmux PIN 141->141
+[    0.614374] gpio gpiochip2: (481ae000.gpio): created GPIO range 14->21 ==> 44e10800.pinmux PIN 100->107
+[    0.622436] gpio gpiochip2: (481ae000.gpio): added GPIO chardev (254:2)
+[    0.622627] gpio gpiochip2: registered GPIOs 576 to 607 on 481ae000.gpio
+[    0.628227] sdhci-omap 481d8000.mmc: using DT '/ocp/interconnect@48000000/segment@100000/target-module@d8000/mmc@0' for 'wp' GPIO lookup
+[    0.628297] of_get_named_gpiod_flags: can't parse 'wp-gpios' property of node '/ocp/interconnect@48000000/segment@100000/target-module@d8000/mmc@0[0]'
+[    0.628338] of_get_named_gpiod_flags: can't parse 'wp-gpio' property of node '/ocp/interconnect@48000000/segment@100000/target-module@d8000/mmc@0[0]'
+[    0.628375] sdhci-omap 481d8000.mmc: using lookup tables for GPIO lookup
+[    0.628384] sdhci-omap 481d8000.mmc: No GPIO consumer wp found
+[    0.628575] sdhci-omap 481d8000.mmc: supply pbias not found, using dummy regulator
+[    0.628990] sdhci-omap 481d8000.mmc: supply vqmmc not found, using dummy regulator
+[    0.634061] 48000000.interconnect:segment@200000:target-module@0:mpu@0:fck: device ID is greater than 24
+[    0.688596] mdio_bus 4a101000.mdio: using DT '/ocp/interconnect@4a000000/segment@0/target-module@100000/switch@0/mdio@1000' for 'reset' GPIO lookup
+[    0.688668] of_get_named_gpiod_flags: can't parse 'reset-gpios' property of node '/ocp/interconnect@4a000000/segment@0/target-module@100000/switch@0/mdio@1000[0]'
+[    0.688714] of_get_named_gpiod_flags: can't parse 'reset-gpio' property of node '/ocp/interconnect@4a000000/segment@0/target-module@100000/switch@0/mdio@1000[0]'
+[    0.688762] mdio_bus 4a101000.mdio: using lookup tables for GPIO lookup
+[    0.688771] mdio_bus 4a101000.mdio: No GPIO consumer reset found
+[    0.738238] davinci_mdio 4a101000.mdio: davinci mdio revision 1.6, bus freq 1000000
+[    0.745058] mdio_bus 4a101000.mdio:00: using DT '/ocp/interconnect@4a000000/segment@0/target-module@100000/switch@0/mdio@1000/ethernet-phy@0' for 'reset' GPIO lookup
+[    0.745153] of_get_named_gpiod_flags: parsed 'reset-gpios' property of node '/ocp/interconnect@4a000000/segment@0/target-module@100000/switch@0/mdio@1000/ethernet-phy@0[0]' - status (0)
+[    0.745319] gpio gpiochip0: Persistence not supported for GPIO 8
+[    0.878317] davinci_mdio 4a101000.mdio: phy[0]: device 4a101000.mdio:00, driver SMSC LAN8710/LAN8720
+[    0.879083] cpsw-switch 4a100000.switch: initialized cpsw ale version 1.4
+[    0.879104] cpsw-switch 4a100000.switch: ALE Table size 1024, Policers 0
+[    0.879295] cpsw-switch 4a100000.switch: cpts: overflow check period 500 (jiffies)
+[    0.879312] cpsw-switch 4a100000.switch: CPTS: ref_clk_freq:250000000 calc_mult:2147483648 calc_shift:29 error:0 nsec/sec
+[    0.879430] cpsw-switch 4a100000.switch: Detected MACID = 6c:ec:eb:68:de:78
+[    0.881243] cpsw-switch 4a100000.switch: initialized (regs 0x4a100000, pool size 256) hw_ver:0019010C 1.12 (0)
+[    0.918661] edma 49000000.dma: TI EDMA DMA engine driver
+[    0.960130] gpio-clk clk_mcasp0: using DT '/clk_mcasp0' for 'enable' GPIO lookup
+[    0.960208] of_get_named_gpiod_flags: parsed 'enable-gpios' property of node '/clk_mcasp0[0]' - status (0)
+[    0.960253] gpio gpiochip0: Persistence not supported for GPIO 27
+[    0.961078] gpiochip_find_base_unlocked: found new base at 608
+[    0.961153] gpio gpiochip3: (44e07000.gpio): created GPIO range 0->7 ==> 44e10800.pinmux PIN 82->89
+[    0.961173] gpio gpiochip3: (44e07000.gpio): created GPIO range 8->11 ==> 44e10800.pinmux PIN 52->55
+[    0.961188] gpio gpiochip3: (44e07000.gpio): created GPIO range 12->15 ==> 44e10800.pinmux PIN 94->97
+[    0.961204] gpio gpiochip3: (44e07000.gpio): created GPIO range 16->17 ==> 44e10800.pinmux PIN 71->72
+[    0.961219] gpio gpiochip3: (44e07000.gpio): created GPIO range 18->18 ==> 44e10800.pinmux PIN 135->135
+[    0.961236] gpio gpiochip3: (44e07000.gpio): created GPIO range 19->20 ==> 44e10800.pinmux PIN 108->109
+[    0.961253] gpio gpiochip3: (44e07000.gpio): created GPIO range 21->21 ==> 44e10800.pinmux PIN 73->73
+[    0.961270] gpio gpiochip3: (44e07000.gpio): created GPIO range 22->23 ==> 44e10800.pinmux PIN 8->9
+[    0.961287] gpio gpiochip3: (44e07000.gpio): created GPIO range 26->27 ==> 44e10800.pinmux PIN 10->11
+[    0.961305] gpio gpiochip3: (44e07000.gpio): created GPIO range 28->28 ==> 44e10800.pinmux PIN 74->74
+[    0.961323] gpio gpiochip3: (44e07000.gpio): created GPIO range 29->29 ==> 44e10800.pinmux PIN 81->81
+[    0.961342] gpio gpiochip3: (44e07000.gpio): created GPIO range 30->31 ==> 44e10800.pinmux PIN 28->29
+[    0.978023] gpio gpiochip3: (44e07000.gpio): added GPIO chardev (254:3)
+[    0.978318] gpio gpiochip3: registered GPIOs 608 to 639 on 44e07000.gpio
+[    0.980462] omap8250 44e09000.serial: using DT '/ocp/interconnect@44c00000/segment@200000/target-module@9000/serial@0' for 'rs485-term' GPIO lookup
+[    0.980533] of_get_named_gpiod_flags: can't parse 'rs485-term-gpios' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@9000/serial@0[0]'
+[    0.980576] of_get_named_gpiod_flags: can't parse 'rs485-term-gpio' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@9000/serial@0[0]'
+[    0.980614] omap8250 44e09000.serial: using lookup tables for GPIO lookup
+[    0.980623] omap8250 44e09000.serial: No GPIO consumer rs485-term found
+[    0.980634] omap8250 44e09000.serial: using DT '/ocp/interconnect@44c00000/segment@200000/target-module@9000/serial@0' for 'rs485-rx-during-tx' GPIO lookup
+[    0.980669] of_get_named_gpiod_flags: can't parse 'rs485-rx-during-tx-gpios' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@9000/serial@0[0]'
+[    0.980707] of_get_named_gpiod_flags: can't parse 'rs485-rx-during-tx-gpio' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@9000/serial@0[0]'
+[    0.980739] omap8250 44e09000.serial: using lookup tables for GPIO lookup
+[    0.980747] omap8250 44e09000.serial: No GPIO consumer rs485-rx-during-tx found
+[    0.981261] 44e09000.serial: ttyS0 MMIO:0x44e09000 (irq = 34, base_baud = 3000000) is a 8250
+[    0.997807] printk: console [ttyS0] enabled
+[    1.098626] i2c i2c-0: using DT '/ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0' for 'scl' GPIO lookup
+[    1.098703] of_get_named_gpiod_flags: can't parse 'scl-gpios' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0[0]'
+[    1.098747] of_get_named_gpiod_flags: can't parse 'scl-gpio' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0[0]'
+[    1.098784] i2c i2c-0: using lookup tables for GPIO lookup
+[    1.098794] i2c i2c-0: No GPIO consumer scl found
+[    1.098815] i2c i2c-0: using DT '/ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0' for 'sda' GPIO lookup
+[    1.098850] of_get_named_gpiod_flags: can't parse 'sda-gpios' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0[0]'
+[    1.098888] of_get_named_gpiod_flags: can't parse 'sda-gpio' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0[0]'
+[    1.098919] i2c i2c-0: using lookup tables for GPIO lookup
+[    1.098927] i2c i2c-0: No GPIO consumer sda found
+[    1.383501] tps65217-pmic: Failed to locate of_node [id: -1]
+[    1.383869] tps65217-bl: Failed to locate of_node [id: -1]
+[    1.546565] platform tps65217-charger: DMA mask not set
+[    1.674109] platform tps65217-pwrbutton: DMA mask not set
+[    1.781843] tps65217 0-0024: TPS65217 ID 0xe version 1.2
+[    1.782912] omap_i2c 44e0b000.i2c: bus 0 rev0.11 at 400 kHz
+[    2.015462] sdhci-omap 48060000.mmc: using DT '/ocp/interconnect@48000000/segment@0/target-module@60000/mmc@0' for 'cd' GPIO lookup
+[    2.015563] of_get_named_gpiod_flags: parsed 'cd-gpios' property of node '/ocp/interconnect@48000000/segment@0/target-module@60000/mmc@0[0]' - status (0)
+[    2.015628] gpio gpiochip3: Persistence not supported for GPIO 6
+[    2.015648] omap_gpio 44e07000.gpio: Could not set line 6 debounce to 200000 microseconds (-22)
+[    2.015661] sdhci-omap 48060000.mmc: Got CD GPIO
+[    2.015670] sdhci-omap 48060000.mmc: using DT '/ocp/interconnect@48000000/segment@0/target-module@60000/mmc@0' for 'wp' GPIO lookup
+[    2.015709] of_get_named_gpiod_flags: can't parse 'wp-gpios' property of node '/ocp/interconnect@48000000/segment@0/target-module@60000/mmc@0[0]'
+[    2.015747] of_get_named_gpiod_flags: can't parse 'wp-gpio' property of node '/ocp/interconnect@48000000/segment@0/target-module@60000/mmc@0[0]'
+[    2.015782] sdhci-omap 48060000.mmc: using lookup tables for GPIO lookup
+[    2.015792] sdhci-omap 48060000.mmc: No GPIO consumer wp found
+[    2.016007] sdhci-omap 48060000.mmc: supply pbias not found, using dummy regulator
+[    2.016954] sdhci-omap 48060000.mmc: supply vqmmc not found, using dummy regulator
+[    2.019471] sdhci-omap 481d8000.mmc: using DT '/ocp/interconnect@48000000/segment@100000/target-module@d8000/mmc@0' for 'wp' GPIO lookup
+[    2.019544] of_get_named_gpiod_flags: can't parse 'wp-gpios' property of node '/ocp/interconnect@48000000/segment@100000/target-module@d8000/mmc@0[0]'
+[    2.019588] of_get_named_gpiod_flags: can't parse 'wp-gpio' property of node '/ocp/interconnect@48000000/segment@100000/target-module@d8000/mmc@0[0]'
+[    2.019625] sdhci-omap 481d8000.mmc: using lookup tables for GPIO lookup
+[    2.019635] sdhci-omap 481d8000.mmc: No GPIO consumer wp found
+[    2.019839] sdhci-omap 481d8000.mmc: supply pbias not found, using dummy regulator
+[    2.130046] sdhci-omap 481d8000.mmc: supply vqmmc not found, using dummy regulator
+[    2.183307] mmc0: SDHCI controller on 48060000.mmc [48060000.mmc] using External DMA
+[    2.183671] mmc1: SDHCI controller on 481d8000.mmc [481d8000.mmc] using External DMA
+[    2.184669] cpsw-switch 4a100000.switch: starting ndev. mode: dual_mac
+[    2.358572] SMSC LAN8710/LAN8720 4a101000.mdio:00: attached PHY driver (mii_bus:phy_addr=4a101000.mdio:00, irq=POLL)
+[    2.505753] mmc1: new high speed MMC card at address 0001
+[    2.507117] mmcblk1: mmc1:0001 MMC04G 3.60 GiB
+[    2.523992] mmc0: new high speed SDHC card at address aaaa
+[    2.530765] mmcblk0: mmc0:aaaa SE32G 29.7 GiB
+[    2.540333]  mmcblk1: p1 p2
+[    2.541717] mmcblk1boot0: mmc1:0001 MMC04G 2.00 MiB
+[    2.558011]  mmcblk0: p1 p2
+[    2.562319] mmcblk1boot1: mmc1:0001 MMC04G 2.00 MiB
+[    2.586609] mmcblk1rpmb: mmc1:0001 MMC04G 128 KiB, chardev (248:0)
+[    5.522572] cpsw-switch 4a100000.switch eth0: Link is Up - 100Mbps/Full - flow control off
+[    5.551838] IP-Config: Complete:
+[    5.551853]      device=eth0, hwaddr=6c:ec:eb:68:de:78, ipaddr=192.168.255.1, mask=255.255.255.0, gw=255.255.255.255
+[    5.551875]      host=bbb1, domain=, nis-domain=(none)
+[    5.551883]      bootserver=192.168.255.126, rootserver=192.168.255.126, rootpath=
+[    5.552296] clk: Disabling unused clocks
+[    5.552495] PM: genpd: Disabling unused power domains
+[    5.552981] KTAP version 1
+[    5.552999] 1..0
+[    5.615184] VFS: Mounted root (nfs filesystem) on device 0:21.
+[    5.616022] devtmpfs: mounted
+[    5.616294] VFS: Pivoted into new rootfs
+[    5.617918] Freeing unused kernel image (initmem) memory: 1024K
+[    5.618556] Run /sbin/init as init process
+[    5.618566]   with arguments:
+[    5.618575]     /sbin/init
+[    5.618581]     nfsrootdebug
+[    5.618587]   with environment:
+[    5.618593]     HOME=/
+[    5.618599]     TERM=linux
+[    6.300017] systemd[1]: System time before build time, advancing clock.
+[    7.821844] random: crng init done
+[    7.830506] systemd[1]: systemd 232 running in system mode. (+PAM +AUDIT +SELINUX +IMA +APPARMOR +SMACK +SYSVINIT +UTMP +LIBCRYPTSETUP +GCRYPT +GNUTLS +ACL +XZ +LZ4 +SECCOMP +BLKID +ELFUTILS +KMOD +IDN)
+[    7.831263] systemd[1]: Detected architecture arm.
+[    7.884759] systemd[1]: Set hostname to <arm>.
+[    8.930548] systemd[1]: Set up automount Arbitrary Executable File Formats File System Automount Point.
+[    8.962332] systemd[1]: Reached target Remote File Systems.
+[    8.985550] systemd[1]: syslog.socket: SO_PASSSEC failed: Operation not supported
+[    8.985745] systemd[1]: Listening on Syslog Socket.
+[    9.005183] systemd[1]: systemd-journald-dev-log.socket: SO_PASSSEC failed: Operation not supported
+[    9.005419] systemd[1]: Listening on Journal Socket (/dev/log).
+[    9.028853] systemd[1]: Listening on /dev/initctl Compatibility Named Pipe.
+[   11.206470] systemd-journald[87]: Received request to flush runtime journal from PID 1
+[   12.646782] omap_prm 44e00d00.prm: sync_state() pending due to 44d00000.cpu
+[   14.464291] leds-gpio leds: using DT '/leds/led2' for '(default)' GPIO lookup
+[   14.464378] of_get_named_gpiod_flags: parsed 'gpios' property of node '/leds/led2[0]' - status (0)
+[   14.464436] gpio gpiochip0: Persistence not supported for GPIO 21
+[   14.464447] gpio-533 (?): no flags found for GPIO (default)
+[   14.552921] leds-gpio leds: using DT '/leds/led3' for '(default)' GPIO lookup
+[   14.553014] of_get_named_gpiod_flags: parsed 'gpios' property of node '/leds/led3[0]' - status (0)
+[   14.553071] gpio gpiochip0: Persistence not supported for GPIO 22
+[   14.553082] gpio-534 (?): no flags found for GPIO (default)
+[   14.579909] leds-gpio leds: using DT '/leds/led4' for '(default)' GPIO lookup
+[   14.579992] of_get_named_gpiod_flags: parsed 'gpios' property of node '/leds/led4[0]' - status (0)
+[   14.580040] gpio gpiochip0: Persistence not supported for GPIO 23
+[   14.580051] gpio-535 (?): no flags found for GPIO (default)
+[   14.672972] leds-gpio leds: using DT '/leds/led5' for '(default)' GPIO lookup
+[   14.673256] of_get_named_gpiod_flags: parsed 'gpios' property of node '/leds/led5[0]' - status (0)
+[   14.673316] gpio gpiochip0: Persistence not supported for GPIO 24
+[   14.673327] gpio-536 (?): no flags found for GPIO (default)
+[   14.907449] remoteproc remoteproc0: wkup_m3 is available
+[   15.226923] omap_rtc 44e3e000.rtc: registered as rtc0
+[   15.227027] omap_rtc 44e3e000.rtc: setting system clock to 2000-01-01T00:00:00 UTC (946684800)
+[   15.227110] omap_rtc 44e3e000.rtc: using DT '/ocp/interconnect@44c00000/segment@200000/target-module@3e000/rtc@0' for 'wp' GPIO lookup
+[   15.227178] of_get_named_gpiod_flags: can't parse 'wp-gpios' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@3e000/rtc@0[0]'
+[   15.227225] of_get_named_gpiod_flags: can't parse 'wp-gpio' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@3e000/rtc@0[0]'
+[   15.227261] omap_rtc 44e3e000.rtc: using lookup tables for GPIO lookup
+[   15.227272] omap_rtc 44e3e000.rtc: No GPIO consumer wp found
+[   15.247151] omap_wdt: OMAP Watchdog Timer Rev 0x01: initial timeout 60 sec
+[   15.327909] at24 2-0054: supply vcc not found, using dummy regulator
+[   15.376458] at24 2-0055: supply vcc not found, using dummy regulator
+[   15.414970] at24 2-0056: supply vcc not found, using dummy regulator
+[   15.464895] at24 2-0057: supply vcc not found, using dummy regulator
+[   15.495625] am335x-phy-driver 47401300.usb-phy: using DT '/ocp/target-module@47400000/usb-phy@1300' for 'reset' GPIO lookup
+[   15.495709] of_get_named_gpiod_flags: can't parse 'reset-gpios' property of node '/ocp/target-module@47400000/usb-phy@1300[0]'
+[   15.495751] of_get_named_gpiod_flags: can't parse 'reset-gpio' property of node '/ocp/target-module@47400000/usb-phy@1300[0]'
+[   15.495787] am335x-phy-driver 47401300.usb-phy: using lookup tables for GPIO lookup
+[   15.495798] am335x-phy-driver 47401300.usb-phy: No GPIO consumer reset found
+[   15.495809] am335x-phy-driver 47401300.usb-phy: using DT '/ocp/target-module@47400000/usb-phy@1300' for 'vbus-detect' GPIO lookup
+[   15.495836] of_get_named_gpiod_flags: can't parse 'vbus-detect-gpios' property of node '/ocp/target-module@47400000/usb-phy@1300[0]'
+[   15.495865] of_get_named_gpiod_flags: can't parse 'vbus-detect-gpio' property of node '/ocp/target-module@47400000/usb-phy@1300[0]'
+[   15.495888] am335x-phy-driver 47401300.usb-phy: using lookup tables for GPIO lookup
+[   15.495896] am335x-phy-driver 47401300.usb-phy: No GPIO consumer vbus-detect found
+[   15.522247] at24 0-0050: using DT '/ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0/eeprom@50' for 'wp' GPIO lookup
+[   15.522345] of_get_named_gpiod_flags: can't parse 'wp-gpios' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0/eeprom@50[0]'
+[   15.522398] of_get_named_gpiod_flags: can't parse 'wp-gpio' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0/eeprom@50[0]'
+[   15.522441] at24 0-0050: using lookup tables for GPIO lookup
+[   15.522452] at24 0-0050: No GPIO consumer wp found
+[   15.523206] at24 0-0050: 4096 byte 24c32 EEPROM, writable, 1 bytes/write
+[   15.524195] am335x-phy-driver 47401300.usb-phy: dummy supplies not allowed for exclusive requests (id=vbus)
+[   15.941028] input: tps65217_pwrbutton as /devices/platform/ocp/44c00000.interconnect/44c00000.interconnect:segment@200000/44e0b000.target-module/44e0b000.i2c/i2c-0/0-0024/tps65217-pwrbutton/input/input0
+[   16.123790] am335x-phy-driver 47401b00.usb-phy: using DT '/ocp/target-module@47400000/usb-phy@1b00' for 'reset' GPIO lookup
+[   16.123869] of_get_named_gpiod_flags: can't parse 'reset-gpios' property of node '/ocp/target-module@47400000/usb-phy@1b00[0]'
+[   16.123907] of_get_named_gpiod_flags: can't parse 'reset-gpio' property of node '/ocp/target-module@47400000/usb-phy@1b00[0]'
+[   16.123943] am335x-phy-driver 47401b00.usb-phy: using lookup tables for GPIO lookup
+[   16.123954] am335x-phy-driver 47401b00.usb-phy: No GPIO consumer reset found
+[   16.123965] am335x-phy-driver 47401b00.usb-phy: using DT '/ocp/target-module@47400000/usb-phy@1b00' for 'vbus-detect' GPIO lookup
+[   16.123994] of_get_named_gpiod_flags: can't parse 'vbus-detect-gpios' property of node '/ocp/target-module@47400000/usb-phy@1b00[0]'
+[   16.124023] of_get_named_gpiod_flags: can't parse 'vbus-detect-gpio' property of node '/ocp/target-module@47400000/usb-phy@1b00[0]'
+[   16.124046] am335x-phy-driver 47401b00.usb-phy: using lookup tables for GPIO lookup
+[   16.124054] am335x-phy-driver 47401b00.usb-phy: No GPIO consumer vbus-detect found
+[   16.124207] am335x-phy-driver 47401b00.usb-phy: dummy supplies not allowed for exclusive requests (id=vbus)
+[   16.700267] usbcore: registered new interface driver usbfs
+[   16.700364] usbcore: registered new interface driver hub
+[   16.700478] usbcore: registered new device driver usb
+[   17.428823] musb-hdrc musb-hdrc.1: MUSB HDRC host driver
+[   17.428886] musb-hdrc musb-hdrc.1: new USB bus registered, assigned bus number 1
+[   17.539296] usb usb1: New USB device found: idVendor=1d6b, idProduct=0002, bcdDevice=7.04
+[   17.546642] usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[   17.546682] usb usb1: Product: MUSB HDRC host driver
+[   17.546692] usb usb1: Manufacturer: Linux 7.4.0-rc5-next-20261201 musb-hcd
+[   17.546701] usb usb1: SerialNumber: musb-hdrc.1
+[   17.582660] hub 1-0:1.0: USB hub found
+[   17.584370] hub 1-0:1.0: 1 port detected
+[   17.717551] omap-mailbox 480c8000.mailbox: omap mailbox rev 0x400
+[   17.762552] remoteproc remoteproc0: powering up wkup_m3
+[   17.824718] remoteproc remoteproc0: Direct firmware load for am335x-pm-firmware.elf failed with error -2
+[   17.824774] remoteproc remoteproc0: request_firmware failed: -2
+[   17.824789] wkup_m3_ipc 44e11324.wkup_m3_ipc: rproc_boot failed
+[   18.144236] tda998x 0-0070: found TDA19988
+[   20.798192] omap_rng 48310000.rng: Random Number Generator ver. 20
+[   22.035889] [drm] Initialized tilcdc 1.0.0 for 4830e000.lcdc on minor 0
+[   22.037106] tilcdc 4830e000.lcdc: [drm] Cannot find any crtc or sizes
+[   22.041510] tilcdc 4830e000.lcdc: [drm] Cannot find any crtc or sizes
+[   22.595648] omap-aes 53500000.aes: OMAP AES hw accel rev: 3.2
+[   22.623939] omap-aes 53500000.aes: will run requests pump with realtime priority
+[   22.639393] omap-sham 53100000.sham: hw accel on OMAP rev 4.3
+[   22.664928] PM: Cannot get wkup_m3_ipc handle
+[   22.677669] omap-sham 53100000.sham: will run requests pump with realtime priority
+[   22.696363] PM: Cannot get wkup_m3_ipc handle
+[   24.230507] Bluetooth: Core ver 2.22
+[   24.230683] NET: Registered PF_BLUETOOTH protocol family
+[   24.230694] Bluetooth: HCI device and connection manager initialized
+[   24.230728] Bluetooth: HCI socket layer initialized
+[   24.230744] Bluetooth: L2CAP socket layer initialized
+[   24.230774] Bluetooth: SCO socket layer initialized
+[   26.705710] tda998x 0-0070: using DT '/ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0/tda19988@70' for 'nxp,calib' GPIO lookup
+[   26.705841] of_get_named_gpiod_flags: parsed 'nxp,calib-gpios' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0/tda19988@70[0]' - status (0)
+[   26.706078] gpio gpiochip0: Persistence not supported for GPIO 25
+[   26.706095] gpio-537 (nxp,calib): no flags found for GPIO nxp,calib
+[   26.722866] gpio-537 (nxp,calib): gpiod_direction_output_nonotify: tried to set a GPIO tied to an IRQ as output
+[   26.727938] PM: Cannot get wkup_m3_ipc handle
+[   26.729422] asoc-simple-card sound: using DT '/sound' for 'simple-audio-card,hp-det' GPIO lookup
+[   26.729479] of_get_named_gpiod_flags: can't parse 'simple-audio-card,hp-det-gpios' property of node '/sound[0]'
+[   26.729509] of_get_named_gpiod_flags: can't parse 'simple-audio-card,hp-det-gpio' property of node '/sound[0]'
+[   26.729531] asoc-simple-card sound: using lookup tables for GPIO lookup
+[   26.729541] asoc-simple-card sound: No GPIO consumer simple-audio-card,hp-det found
+[   26.729553] asoc-simple-card sound: using DT '/sound' for 'simple-audio-card,mic-det' GPIO lookup
+[   26.729574] of_get_named_gpiod_flags: can't parse 'simple-audio-card,mic-det-gpios' property of node '/sound[0]'
+[   26.729596] of_get_named_gpiod_flags: can't parse 'simple-audio-card,mic-det-gpio' property of node '/sound[0]'
+[   26.729611] asoc-simple-card sound: using lookup tables for GPIO lookup
+[   26.729620] asoc-simple-card sound: No GPIO consumer simple-audio-card,mic-det found
+[   26.835468] PM: Cannot get wkup_m3_ipc handle
+[   26.926169] tda9950 0-0034: TDA9950 CEC interface, hardware version 3.3
+[   26.961693] PM: Cannot get wkup_m3_ipc handle
+[   28.223850] userial_init: registered 8 ttyGS* devices
+[   28.460198] rndis_register: configNr = 0
+[   28.557210] udc musb-hdrc.0: binding gadget driver [g_multi]
+[   28.557294] configfs-gadget.g_multi gadget.0: adding 'rndis'/745c50b7 to config 'c'/ee31d7bc
+[   28.570296] configfs-gadget.g_multi gadget.0 usb0: HOST MAC 1c:ba:8c:a2:ed:6c
+[   28.570487] configfs-gadget.g_multi gadget.0 usb0: MAC 1c:ba:8c:a2:ed:70
+[   28.570547] rndis_set_param_medium: 0 0
+[   28.570564] configfs-gadget.g_multi gadget.0: RNDIS: IN/ep1in OUT/ep1out NOTIFY/ep2in
+[   28.570579] configfs-gadget.g_multi gadget.0: adding 'cdc_ethernet'/776afcd4 to config 'c'/ee31d7bc
+[   28.591990] configfs-gadget.g_multi gadget.0 usb1: HOST MAC 1c:ba:8c:a2:ed:6c
+[   28.592033] configfs-gadget.g_multi gadget.0 usb1: MAC 1c:ba:8c:a2:ed:6d
+[   28.593860] configfs-gadget.g_multi gadget.0: CDC Ethernet: IN/ep3in OUT/ep2out NOTIFY/ep4in
+[   28.593898] configfs-gadget.g_multi gadget.0: adding 'acm'/5d79ba44 to config 'c'/ee31d7bc
+[   28.593938] configfs-gadget.g_multi gadget.0: acm ttyGS0: IN/ep5in OUT/ep3out NOTIFY/ep6in
+[   28.597359] PM: Cannot get wkup_m3_ipc handle
+[   29.805990] configfs-gadget.g_multi gadget.0 usb1: eth_open
+[   34.736328] gs_open: ttyGS0 (f0c4f0b7,08ec112c)
+[   34.736476] gs_close: ttyGS0 (f0c4f0b7,08ec112c) ...
+[   34.736498] gs_close: ttyGS0 (f0c4f0b7,08ec112c) done!
+[   34.737678] gs_open: ttyGS0 (91490e58,08ec112c)
+[   34.737783] gs_close: ttyGS0 (91490e58,08ec112c) ...
+[   34.737800] gs_close: ttyGS0 (91490e58,08ec112c) done!
+[   34.870346] gs_open: ttyGS0 (f0c4f0b7,832a8106)
+[   34.870584] gs_close: ttyGS0 (f0c4f0b7,832a8106) ...
+[   34.870606] gs_close: ttyGS0 (f0c4f0b7,832a8106) done!
+[   34.876411] gs_open: ttyGS0 (f0c4f0b7,832a8106)
+[   55.050570] KTAP version 1
+[   55.050609] 1..1
+[   55.050629]     KTAP version 1
+[   55.050637]     # Subtest: linear-ranges-test
+[   55.050653]     # module: test_linear_ranges
+[   55.050668]     1..4
+[   55.051594]     ok 1 range_test_get_value_amount
+[   55.058700]     ok 2 range_test_get_selector_high
+[   55.061625]     ok 3 range_test_get_selector_low
+[   55.063714]     ok 4 range_test_get_value
+[   55.063751] # linear-ranges-test: pass:4 fail:0 skip:0 total:4
+[   55.063763] # Totals: pass:4 fail:0 skip:0 total:4
+[   55.063772] ok 1 linear-ranges-test
+ZVAZBGESGC 0
+root@arm:~# echo 'FPUW''PQHMJN'
+FPUWPQHMJN
+root@arm:~# MARKER='JYTH''WAVHKX' run 'modprobe iio-test-gts'
+JYTHWAVHKXJYTHWAVHKX 0
+root@arm:~# echo 'KBXG''EGAYBK'
+KBXGEGAYBK
+root@arm:~# MARKER='JMXK''JOBGSZ' run dmesg
+JMXKJOBGSZ[    0.000000] Booting Linux on physical CPU 0x0
+[    0.000000] Linux version 7.4.0-rc5-next-20261201 (user01@drvtest01) (arm-none-eabi-gcc (Arm GNU Toolchain 14.2.Rel1 (Build arm-14.52)) 14.2.1 20241119, GNU ld (Arm GNU Toolchain 14.2.Rel1 (Build arm-14.52)) 2.43.1.20241119) #1 SMP Tue Dec  1 22:39:53 EET 2026
+[    0.000000] CPU: ARMv7 Processor [413fc082] revision 2 (ARMv7), cr=10c5387d
+[    0.000000] CPU: PIPT / VIPT nonaliasing data cache, VIPT aliasing instruction cache
+[    0.000000] OF: fdt: Machine model: TI AM335x BeagleBone Black
+[    0.000000] Memory policy: Data cache writeback
+[    0.000000] cma: Reserved 16 MiB at 0x9e800000
+[    0.000000] CPU: All CPU(s) started in SVC mode.
+[    0.000000] AM335X ES2.1 (sgx neon)
+[    0.000000] Zone ranges:
+[    0.000000]   Normal   [mem 0x0000000080000000-0x000000009fdfffff]
+[    0.000000]   HighMem  empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000080000000-0x000000009fdfffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000080000000-0x000000009fdfffff]
+[    0.000000] On node 0, zone Normal: 512 pages in unavailable ranges
+[    0.000000] percpu: Embedded 18 pages/cpu s42316 r8192 d23220 u73728
+[    0.000000] pcpu-alloc: s42316 r8192 d23220 u73728 alloc=18*4096
+[    0.000000] pcpu-alloc: [0] 0 
+[    0.000000] Kernel command line: console=ttyO0,115200n8 root=/dev/nfs rw nfsroot=192.168.255.126:/home/user01/nfs,nfsvers=3 ip=192.168.255.1:192.168.255.126::255.255.255.0:bbb1:eth0 nfsrootdebug fw_devlink=no
+[    0.000000] Unknown kernel command line parameters "nfsrootdebug", will be passed to user space.
+[    0.000000] printk: log buffer data + meta data: 65536 + 204800 = 270336 bytes
+[    0.000000] Dentry cache hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 32768 (order: 5, 131072 bytes, linear)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 130560
+[    0.000000] mem auto-init: stack:off, heap alloc:off, heap free:off
+[    0.000000] SLUB: HWalign=16, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.000000] rcu: Hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU event tracing is enabled.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=2 to nr_cpu_ids=1.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 10 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+[    0.000000] NR_IRQS: 16, nr_irqs: 16, preallocated irqs: 16
+[    0.000000] IRQ: Found an INTC at 0x(ptrval) (revision 5.0) with 128 interrupts
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+[    0.000000] TI gptimer clocksource: always-on /ocp/interconnect@44c00000/segment@200000/target-module@31000
+[    0.000003] sched_clock: 32 bits at 24MHz, resolution 41ns, wraps every 89478484971ns
+[    0.000027] clocksource: dmtimer: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 79635851949 ns
+[    0.000660] TI gptimer clockevent: 24000000 Hz at /ocp/interconnect@48000000/segment@0/target-module@40000
+[    0.002674] Console: colour dummy device 80x30
+[    0.002758] WARNING: Your 'console=ttyO0' has been replaced by 'ttyS0'
+[    0.002766] This ensures that you still see kernel messages. Please
+[    0.002771] update your kernel commandline.
+[    0.002812] Calibrating delay loop... 996.14 BogoMIPS (lpj=4980736)
+[    0.090709] CPU: Testing write buffer coherency: ok
+[    0.090822] CPU0: Spectre v2: using BPIALL workaround
+[    0.090832] pid_max: default: 32768 minimum: 301
+[    0.091181] VFS: Disk quotas dquot_6.6.0
+[    0.091210] VFS: Dquot-cache hash table entries: 1024 (4096 bytes)
+[    0.091264] Mount-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.091281] Mountpoint-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.091728] VFS: Finished mounting rootfs on nullfs
+[    0.093343] CPU0: thread -1, cpu 0, socket -1, mpidr 0
+[    0.095527] Setting up static identity map for 0x80100000 - 0x80100078
+[    0.095815] rcu: Hierarchical SRCU implementation.
+[    0.095825] rcu: 	Max phase no-delay instances is 1000.
+[    0.098135] smp: Bringing up secondary CPUs ...
+[    0.098208] smp: Brought up 1 node, 1 CPU
+[    0.098221] SMP: Total of 1 processors activated (996.14 BogoMIPS).
+[    0.098233] CPU: All CPU(s) started in SVC mode.
+[    0.098506] Memory: 479212K/522240K available (12288K kernel code, 1297K rwdata, 3208K rodata, 1024K init, 270K bss, 24448K reserved, 16384K cma-reserved, 0K highmem)
+[    0.099351] devtmpfs: initialized
+[    0.117008] VFP support v0.3: implementor 41 architecture 3 part 30 variant c rev 3
+[    0.117430] posixtimers hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.117469] futex hash table entries: 256 (16384 bytes on 1 NUMA nodes, total 16 KiB, linear).
+[    0.120996] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.122610] DMA: preallocated 256 KiB pool for atomic coherent allocations
+[    0.123102] audit: initializing netlink subsys (disabled)
+[    0.123647] audit: type=2000 audit(0.120:1): state=initialized audit_enabled=0 res=1
+[    0.124620] thermal_sys: Registered thermal governor 'fair_share'
+[    0.124633] thermal_sys: Registered thermal governor 'step_wise'
+[    0.124642] thermal_sys: Registered thermal governor 'user_space'
+[    0.124764] cpuidle: using governor menu
+[    0.142826] /ocp/interconnect@48000000/segment@300000/target-module@e000/lcdc@0: Fixed dependency cycle(s) with /ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0/tda19988@70
+[    0.142910] /ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0/tda19988@70: Fixed dependency cycle(s) with /ocp/interconnect@48000000/segment@300000/target-module@e000/lcdc@0
+[    0.146316] No ATAGs?
+[    0.146339] hw-breakpoint: debug architecture 0x4 unsupported.
+[    0.148640] kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+[    0.154640] reg-fixed-voltage fixedregulator0: using DT '/fixedregulator0' for '(default)' GPIO lookup
+[    0.154701] of_get_named_gpiod_flags: can't parse 'gpios' property of node '/fixedregulator0[0]'
+[    0.154729] of_get_named_gpiod_flags: can't parse 'gpio' property of node '/fixedregulator0[0]'
+[    0.154748] reg-fixed-voltage fixedregulator0: using lookup tables for GPIO lookup
+[    0.154758] reg-fixed-voltage fixedregulator0: No GPIO consumer (default) found
+[    0.162385] iommu: Default domain type: Translated
+[    0.162403] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.165025] SCSI subsystem initialized
+[    0.165504] libata version 3.00 loaded.
+[    0.165928] pps_core: LinuxPPS API ver. 1 registered
+[    0.165939] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.165963] PTP clock support registered
+[    0.171442] vgaarb: loaded
+[    0.171817] clocksource: Switched to clocksource dmtimer
+[    0.195960] NET: Registered PF_INET protocol family
+[    0.196253] IP idents hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.197571] tcp_listen_portaddr_hash hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.197608] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.197625] TCP established hash table entries: 4096 (order: 2, 16384 bytes, linear)
+[    0.197670] TCP bind hash table entries: 4096 (order: 4, 65536 bytes, linear)
+[    0.197770] TCP: Hash tables configured (established 4096 bind 4096)
+[    0.197877] UDP hash table entries: 256 (order: 2, 14336 bytes, linear)
+[    0.198063] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.203059] RPC: Registered named UNIX socket transport module.
+[    0.203080] RPC: Registered udp transport module.
+[    0.203086] RPC: Registered tcp transport module.
+[    0.203091] RPC: Registered tcp-with-tls transport module.
+[    0.203096] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    0.203122] PCI: CLS 0 bytes, default 64
+[    0.203450] NET: Registered PF_INET6 protocol family
+[    0.213240] Segment Routing with IPv6
+[    0.213346] In-situ OAM (IOAM) with IPv6
+[    0.214823] Initialise system trusted keyrings
+[    0.215669] workingset: timestamp_bits=14 (anon: 9) max_order=17 bucket_order=3 (anon: 8)
+[    0.216530] Key type nfs_keyring registered
+[    0.217532] NFS: Registering the id_resolver key type
+[    0.217611] Key type id_resolver registered
+[    0.217619] Key type id_legacy registered
+[    0.217634] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    0.217645] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    0.217752] jffs2: version 2.2. (NAND) (SUMMARY)  © 2001-2006 Red Hat, Inc.
+[    0.218313] Key type asymmetric registered
+[    0.218333] Asymmetric key parser 'x509' registered
+[    0.218380] io scheduler mq-deadline registered
+[    0.218390] io scheduler kyber registered
+[    0.218476] io scheduler bfq registered
+[    0.220733] target-module@4b000000:target-module@140000:pmu@0:fck: device ID is greater than 24
+[    0.233509] ledtrig-cpu: registered to indicate activity on CPUs
+[    0.237737] Serial: 8250/16550 driver, 6 ports, IRQ sharing enabled
+[    0.284236] brd: module loaded
+[    0.295438] loop: module loaded
+[    0.296492] mtdoops: mtd device (mtddev=name/number) must be supplied
+[    0.302856] mdio_bus fixed-0: using lookup tables for GPIO lookup
+[    0.302881] mdio_bus fixed-0: No GPIO consumer reset found
+[    0.304508] i2c_dev: i2c /dev entries driver
+[    0.305762] cpuidle: enable-method property 'ti,am3352' found operations
+[    0.321309] hw perfevents: enabled with armv7_cortex_a8 PMU driver, 5 (8000000f) counters available
+[    0.322116] Initializing XFRM netlink socket
+[    0.322171] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    0.323175] NET: Registered PF_PACKET protocol family
+[    0.323197] PFKEY is deprecated and scheduled to be removed in 2027, please contact the netdev mailing list
+[    0.323220] NET: Registered PF_KEY protocol family
+[    0.323400] Key type dns_resolver registered
+[    0.323628] ThumbEE CPU extension supported.
+[    0.323650] Registering SWP/SWPB emulation handler
+[    0.324227] omap_voltage_late_init: Voltage driver support not added
+[    0.324950] SmartReflex Class3 initialized
+[    0.349485] Loading compiled-in X.509 certificates
+[    0.450601] gpiochip_find_base_unlocked: found new base at 512
+[    0.469884] /ocp/interconnect@44c00000/segment@200000/target-module@10000/scm@0/pinmux@800: Fixed dependency cycle(s) with /ocp/interconnect@44c00000/segment@200000/target-module@10000/scm@0/pinmux@800/clkout2-pins
+[    0.470552] pinctrl-single 44e10800.pinmux: 142 pins, size 568
+[    0.574655] gpiochip_find_base_unlocked: found new base at 512
+[    0.574739] gpio gpiochip0: (4804c000.gpio): created GPIO range 0->7 ==> 44e10800.pinmux PIN 0->7
+[    0.574758] gpio gpiochip0: (4804c000.gpio): created GPIO range 8->11 ==> 44e10800.pinmux PIN 90->93
+[    0.574774] gpio gpiochip0: (4804c000.gpio): created GPIO range 12->27 ==> 44e10800.pinmux PIN 12->27
+[    0.574790] gpio gpiochip0: (4804c000.gpio): created GPIO range 28->31 ==> 44e10800.pinmux PIN 30->33
+[    0.575903] gpio gpiochip0: (4804c000.gpio): added GPIO chardev (254:0)
+[    0.576091] gpio gpiochip0: registered GPIOs 512 to 543 on 4804c000.gpio
+[    0.576186] OMAP GPIO hardware version 0.1
+[    0.590099] i2c i2c-2: using DT '/ocp/interconnect@48000000/segment@100000/target-module@9c000/i2c@0' for 'scl' GPIO lookup
+[    0.590181] of_get_named_gpiod_flags: can't parse 'scl-gpios' property of node '/ocp/interconnect@48000000/segment@100000/target-module@9c000/i2c@0[0]'
+[    0.590224] of_get_named_gpiod_flags: can't parse 'scl-gpio' property of node '/ocp/interconnect@48000000/segment@100000/target-module@9c000/i2c@0[0]'
+[    0.590262] i2c i2c-2: using lookup tables for GPIO lookup
+[    0.590272] i2c i2c-2: No GPIO consumer scl found
+[    0.590293] i2c i2c-2: using DT '/ocp/interconnect@48000000/segment@100000/target-module@9c000/i2c@0' for 'sda' GPIO lookup
+[    0.590329] of_get_named_gpiod_flags: can't parse 'sda-gpios' property of node '/ocp/interconnect@48000000/segment@100000/target-module@9c000/i2c@0[0]'
+[    0.590366] of_get_named_gpiod_flags: can't parse 'sda-gpio' property of node '/ocp/interconnect@48000000/segment@100000/target-module@9c000/i2c@0[0]'
+[    0.590397] i2c i2c-2: using lookup tables for GPIO lookup
+[    0.590404] i2c i2c-2: No GPIO consumer sda found
+[    0.603726] omap_i2c 4819c000.i2c: bus 2 rev0.11 at 100 kHz
+[    0.610381] gpiochip_find_base_unlocked: found new base at 544
+[    0.610459] gpio gpiochip1: (481ac000.gpio): created GPIO range 0->17 ==> 44e10800.pinmux PIN 34->51
+[    0.610478] gpio gpiochip1: (481ac000.gpio): created GPIO range 18->21 ==> 44e10800.pinmux PIN 77->80
+[    0.610494] gpio gpiochip1: (481ac000.gpio): created GPIO range 22->31 ==> 44e10800.pinmux PIN 56->65
+[    0.611096] gpio gpiochip1: (481ac000.gpio): added GPIO chardev (254:1)
+[    0.611282] gpio gpiochip1: registered GPIOs 544 to 575 on 481ac000.gpio
+[    0.614237] gpiochip_find_base_unlocked: found new base at 576
+[    0.614308] gpio gpiochip2: (481ae000.gpio): created GPIO range 0->4 ==> 44e10800.pinmux PIN 66->70
+[    0.614327] gpio gpiochip2: (481ae000.gpio): created GPIO range 5->6 ==> 44e10800.pinmux PIN 98->99
+[    0.614342] gpio gpiochip2: (481ae000.gpio): created GPIO range 7->8 ==> 44e10800.pinmux PIN 75->76
+[    0.614358] gpio gpiochip2: (481ae000.gpio): created GPIO range 13->13 ==> 44e10800.pinmux PIN 141->141
+[    0.614374] gpio gpiochip2: (481ae000.gpio): created GPIO range 14->21 ==> 44e10800.pinmux PIN 100->107
+[    0.622436] gpio gpiochip2: (481ae000.gpio): added GPIO chardev (254:2)
+[    0.622627] gpio gpiochip2: registered GPIOs 576 to 607 on 481ae000.gpio
+[    0.628227] sdhci-omap 481d8000.mmc: using DT '/ocp/interconnect@48000000/segment@100000/target-module@d8000/mmc@0' for 'wp' GPIO lookup
+[    0.628297] of_get_named_gpiod_flags: can't parse 'wp-gpios' property of node '/ocp/interconnect@48000000/segment@100000/target-module@d8000/mmc@0[0]'
+[    0.628338] of_get_named_gpiod_flags: can't parse 'wp-gpio' property of node '/ocp/interconnect@48000000/segment@100000/target-module@d8000/mmc@0[0]'
+[    0.628375] sdhci-omap 481d8000.mmc: using lookup tables for GPIO lookup
+[    0.628384] sdhci-omap 481d8000.mmc: No GPIO consumer wp found
+[    0.628575] sdhci-omap 481d8000.mmc: supply pbias not found, using dummy regulator
+[    0.628990] sdhci-omap 481d8000.mmc: supply vqmmc not found, using dummy regulator
+[    0.634061] 48000000.interconnect:segment@200000:target-module@0:mpu@0:fck: device ID is greater than 24
+[    0.688596] mdio_bus 4a101000.mdio: using DT '/ocp/interconnect@4a000000/segment@0/target-module@100000/switch@0/mdio@1000' for 'reset' GPIO lookup
+[    0.688668] of_get_named_gpiod_flags: can't parse 'reset-gpios' property of node '/ocp/interconnect@4a000000/segment@0/target-module@100000/switch@0/mdio@1000[0]'
+[    0.688714] of_get_named_gpiod_flags: can't parse 'reset-gpio' property of node '/ocp/interconnect@4a000000/segment@0/target-module@100000/switch@0/mdio@1000[0]'
+[    0.688762] mdio_bus 4a101000.mdio: using lookup tables for GPIO lookup
+[    0.688771] mdio_bus 4a101000.mdio: No GPIO consumer reset found
+[    0.738238] davinci_mdio 4a101000.mdio: davinci mdio revision 1.6, bus freq 1000000
+[    0.745058] mdio_bus 4a101000.mdio:00: using DT '/ocp/interconnect@4a000000/segment@0/target-module@100000/switch@0/mdio@1000/ethernet-phy@0' for 'reset' GPIO lookup
+[    0.745153] of_get_named_gpiod_flags: parsed 'reset-gpios' property of node '/ocp/interconnect@4a000000/segment@0/target-module@100000/switch@0/mdio@1000/ethernet-phy@0[0]' - status (0)
+[    0.745319] gpio gpiochip0: Persistence not supported for GPIO 8
+[    0.878317] davinci_mdio 4a101000.mdio: phy[0]: device 4a101000.mdio:00, driver SMSC LAN8710/LAN8720
+[    0.879083] cpsw-switch 4a100000.switch: initialized cpsw ale version 1.4
+[    0.879104] cpsw-switch 4a100000.switch: ALE Table size 1024, Policers 0
+[    0.879295] cpsw-switch 4a100000.switch: cpts: overflow check period 500 (jiffies)
+[    0.879312] cpsw-switch 4a100000.switch: CPTS: ref_clk_freq:250000000 calc_mult:2147483648 calc_shift:29 error:0 nsec/sec
+[    0.879430] cpsw-switch 4a100000.switch: Detected MACID = 6c:ec:eb:68:de:78
+[    0.881243] cpsw-switch 4a100000.switch: initialized (regs 0x4a100000, pool size 256) hw_ver:0019010C 1.12 (0)
+[    0.918661] edma 49000000.dma: TI EDMA DMA engine driver
+[    0.960130] gpio-clk clk_mcasp0: using DT '/clk_mcasp0' for 'enable' GPIO lookup
+[    0.960208] of_get_named_gpiod_flags: parsed 'enable-gpios' property of node '/clk_mcasp0[0]' - status (0)
+[    0.960253] gpio gpiochip0: Persistence not supported for GPIO 27
+[    0.961078] gpiochip_find_base_unlocked: found new base at 608
+[    0.961153] gpio gpiochip3: (44e07000.gpio): created GPIO range 0->7 ==> 44e10800.pinmux PIN 82->89
+[    0.961173] gpio gpiochip3: (44e07000.gpio): created GPIO range 8->11 ==> 44e10800.pinmux PIN 52->55
+[    0.961188] gpio gpiochip3: (44e07000.gpio): created GPIO range 12->15 ==> 44e10800.pinmux PIN 94->97
+[    0.961204] gpio gpiochip3: (44e07000.gpio): created GPIO range 16->17 ==> 44e10800.pinmux PIN 71->72
+[    0.961219] gpio gpiochip3: (44e07000.gpio): created GPIO range 18->18 ==> 44e10800.pinmux PIN 135->135
+[    0.961236] gpio gpiochip3: (44e07000.gpio): created GPIO range 19->20 ==> 44e10800.pinmux PIN 108->109
+[    0.961253] gpio gpiochip3: (44e07000.gpio): created GPIO range 21->21 ==> 44e10800.pinmux PIN 73->73
+[    0.961270] gpio gpiochip3: (44e07000.gpio): created GPIO range 22->23 ==> 44e10800.pinmux PIN 8->9
+[    0.961287] gpio gpiochip3: (44e07000.gpio): created GPIO range 26->27 ==> 44e10800.pinmux PIN 10->11
+[    0.961305] gpio gpiochip3: (44e07000.gpio): created GPIO range 28->28 ==> 44e10800.pinmux PIN 74->74
+[    0.961323] gpio gpiochip3: (44e07000.gpio): created GPIO range 29->29 ==> 44e10800.pinmux PIN 81->81
+[    0.961342] gpio gpiochip3: (44e07000.gpio): created GPIO range 30->31 ==> 44e10800.pinmux PIN 28->29
+[    0.978023] gpio gpiochip3: (44e07000.gpio): added GPIO chardev (254:3)
+[    0.978318] gpio gpiochip3: registered GPIOs 608 to 639 on 44e07000.gpio
+[    0.980462] omap8250 44e09000.serial: using DT '/ocp/interconnect@44c00000/segment@200000/target-module@9000/serial@0' for 'rs485-term' GPIO lookup
+[    0.980533] of_get_named_gpiod_flags: can't parse 'rs485-term-gpios' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@9000/serial@0[0]'
+[    0.980576] of_get_named_gpiod_flags: can't parse 'rs485-term-gpio' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@9000/serial@0[0]'
+[    0.980614] omap8250 44e09000.serial: using lookup tables for GPIO lookup
+[    0.980623] omap8250 44e09000.serial: No GPIO consumer rs485-term found
+[    0.980634] omap8250 44e09000.serial: using DT '/ocp/interconnect@44c00000/segment@200000/target-module@9000/serial@0' for 'rs485-rx-during-tx' GPIO lookup
+[    0.980669] of_get_named_gpiod_flags: can't parse 'rs485-rx-during-tx-gpios' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@9000/serial@0[0]'
+[    0.980707] of_get_named_gpiod_flags: can't parse 'rs485-rx-during-tx-gpio' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@9000/serial@0[0]'
+[    0.980739] omap8250 44e09000.serial: using lookup tables for GPIO lookup
+[    0.980747] omap8250 44e09000.serial: No GPIO consumer rs485-rx-during-tx found
+[    0.981261] 44e09000.serial: ttyS0 MMIO:0x44e09000 (irq = 34, base_baud = 3000000) is a 8250
+[    0.997807] printk: console [ttyS0] enabled
+[    1.098626] i2c i2c-0: using DT '/ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0' for 'scl' GPIO lookup
+[    1.098703] of_get_named_gpiod_flags: can't parse 'scl-gpios' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0[0]'
+[    1.098747] of_get_named_gpiod_flags: can't parse 'scl-gpio' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0[0]'
+[    1.098784] i2c i2c-0: using lookup tables for GPIO lookup
+[    1.098794] i2c i2c-0: No GPIO consumer scl found
+[    1.098815] i2c i2c-0: using DT '/ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0' for 'sda' GPIO lookup
+[    1.098850] of_get_named_gpiod_flags: can't parse 'sda-gpios' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0[0]'
+[    1.098888] of_get_named_gpiod_flags: can't parse 'sda-gpio' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0[0]'
+[    1.098919] i2c i2c-0: using lookup tables for GPIO lookup
+[    1.098927] i2c i2c-0: No GPIO consumer sda found
+[    1.383501] tps65217-pmic: Failed to locate of_node [id: -1]
+[    1.383869] tps65217-bl: Failed to locate of_node [id: -1]
+[    1.546565] platform tps65217-charger: DMA mask not set
+[    1.674109] platform tps65217-pwrbutton: DMA mask not set
+[    1.781843] tps65217 0-0024: TPS65217 ID 0xe version 1.2
+[    1.782912] omap_i2c 44e0b000.i2c: bus 0 rev0.11 at 400 kHz
+[    2.015462] sdhci-omap 48060000.mmc: using DT '/ocp/interconnect@48000000/segment@0/target-module@60000/mmc@0' for 'cd' GPIO lookup
+[    2.015563] of_get_named_gpiod_flags: parsed 'cd-gpios' property of node '/ocp/interconnect@48000000/segment@0/target-module@60000/mmc@0[0]' - status (0)
+[    2.015628] gpio gpiochip3: Persistence not supported for GPIO 6
+[    2.015648] omap_gpio 44e07000.gpio: Could not set line 6 debounce to 200000 microseconds (-22)
+[    2.015661] sdhci-omap 48060000.mmc: Got CD GPIO
+[    2.015670] sdhci-omap 48060000.mmc: using DT '/ocp/interconnect@48000000/segment@0/target-module@60000/mmc@0' for 'wp' GPIO lookup
+[    2.015709] of_get_named_gpiod_flags: can't parse 'wp-gpios' property of node '/ocp/interconnect@48000000/segment@0/target-module@60000/mmc@0[0]'
+[    2.015747] of_get_named_gpiod_flags: can't parse 'wp-gpio' property of node '/ocp/interconnect@48000000/segment@0/target-module@60000/mmc@0[0]'
+[    2.015782] sdhci-omap 48060000.mmc: using lookup tables for GPIO lookup
+[    2.015792] sdhci-omap 48060000.mmc: No GPIO consumer wp found
+[    2.016007] sdhci-omap 48060000.mmc: supply pbias not found, using dummy regulator
+[    2.016954] sdhci-omap 48060000.mmc: supply vqmmc not found, using dummy regulator
+[    2.019471] sdhci-omap 481d8000.mmc: using DT '/ocp/interconnect@48000000/segment@100000/target-module@d8000/mmc@0' for 'wp' GPIO lookup
+[    2.019544] of_get_named_gpiod_flags: can't parse 'wp-gpios' property of node '/ocp/interconnect@48000000/segment@100000/target-module@d8000/mmc@0[0]'
+[    2.019588] of_get_named_gpiod_flags: can't parse 'wp-gpio' property of node '/ocp/interconnect@48000000/segment@100000/target-module@d8000/mmc@0[0]'
+[    2.019625] sdhci-omap 481d8000.mmc: using lookup tables for GPIO lookup
+[    2.019635] sdhci-omap 481d8000.mmc: No GPIO consumer wp found
+[    2.019839] sdhci-omap 481d8000.mmc: supply pbias not found, using dummy regulator
+[    2.130046] sdhci-omap 481d8000.mmc: supply vqmmc not found, using dummy regulator
+[    2.183307] mmc0: SDHCI controller on 48060000.mmc [48060000.mmc] using External DMA
+[    2.183671] mmc1: SDHCI controller on 481d8000.mmc [481d8000.mmc] using External DMA
+[    2.184669] cpsw-switch 4a100000.switch: starting ndev. mode: dual_mac
+[    2.358572] SMSC LAN8710/LAN8720 4a101000.mdio:00: attached PHY driver (mii_bus:phy_addr=4a101000.mdio:00, irq=POLL)
+[    2.505753] mmc1: new high speed MMC card at address 0001
+[    2.507117] mmcblk1: mmc1:0001 MMC04G 3.60 GiB
+[    2.523992] mmc0: new high speed SDHC card at address aaaa
+[    2.530765] mmcblk0: mmc0:aaaa SE32G 29.7 GiB
+[    2.540333]  mmcblk1: p1 p2
+[    2.541717] mmcblk1boot0: mmc1:0001 MMC04G 2.00 MiB
+[    2.558011]  mmcblk0: p1 p2
+[    2.562319] mmcblk1boot1: mmc1:0001 MMC04G 2.00 MiB
+[    2.586609] mmcblk1rpmb: mmc1:0001 MMC04G 128 KiB, chardev (248:0)
+[    5.522572] cpsw-switch 4a100000.switch eth0: Link is Up - 100Mbps/Full - flow control off
+[    5.551838] IP-Config: Complete:
+[    5.551853]      device=eth0, hwaddr=6c:ec:eb:68:de:78, ipaddr=192.168.255.1, mask=255.255.255.0, gw=255.255.255.255
+[    5.551875]      host=bbb1, domain=, nis-domain=(none)
+[    5.551883]      bootserver=192.168.255.126, rootserver=192.168.255.126, rootpath=
+[    5.552296] clk: Disabling unused clocks
+[    5.552495] PM: genpd: Disabling unused power domains
+[    5.552981] KTAP version 1
+[    5.552999] 1..0
+[    5.615184] VFS: Mounted root (nfs filesystem) on device 0:21.
+[    5.616022] devtmpfs: mounted
+[    5.616294] VFS: Pivoted into new rootfs
+[    5.617918] Freeing unused kernel image (initmem) memory: 1024K
+[    5.618556] Run /sbin/init as init process
+[    5.618566]   with arguments:
+[    5.618575]     /sbin/init
+[    5.618581]     nfsrootdebug
+[    5.618587]   with environment:
+[    5.618593]     HOME=/
+[    5.618599]     TERM=linux
+[    6.300017] systemd[1]: System time before build time, advancing clock.
+[    7.821844] random: crng init done
+[    7.830506] systemd[1]: systemd 232 running in system mode. (+PAM +AUDIT +SELINUX +IMA +APPARMOR +SMACK +SYSVINIT +UTMP +LIBCRYPTSETUP +GCRYPT +GNUTLS +ACL +XZ +LZ4 +SECCOMP +BLKID +ELFUTILS +KMOD +IDN)
+[    7.831263] systemd[1]: Detected architecture arm.
+[    7.884759] systemd[1]: Set hostname to <arm>.
+[    8.930548] systemd[1]: Set up automount Arbitrary Executable File Formats File System Automount Point.
+[    8.962332] systemd[1]: Reached target Remote File Systems.
+[    8.985550] systemd[1]: syslog.socket: SO_PASSSEC failed: Operation not supported
+[    8.985745] systemd[1]: Listening on Syslog Socket.
+[    9.005183] systemd[1]: systemd-journald-dev-log.socket: SO_PASSSEC failed: Operation not supported
+[    9.005419] systemd[1]: Listening on Journal Socket (/dev/log).
+[    9.028853] systemd[1]: Listening on /dev/initctl Compatibility Named Pipe.
+[   11.206470] systemd-journald[87]: Received request to flush runtime journal from PID 1
+[   12.646782] omap_prm 44e00d00.prm: sync_state() pending due to 44d00000.cpu
+[   14.464291] leds-gpio leds: using DT '/leds/led2' for '(default)' GPIO lookup
+[   14.464378] of_get_named_gpiod_flags: parsed 'gpios' property of node '/leds/led2[0]' - status (0)
+[   14.464436] gpio gpiochip0: Persistence not supported for GPIO 21
+[   14.464447] gpio-533 (?): no flags found for GPIO (default)
+[   14.552921] leds-gpio leds: using DT '/leds/led3' for '(default)' GPIO lookup
+[   14.553014] of_get_named_gpiod_flags: parsed 'gpios' property of node '/leds/led3[0]' - status (0)
+[   14.553071] gpio gpiochip0: Persistence not supported for GPIO 22
+[   14.553082] gpio-534 (?): no flags found for GPIO (default)
+[   14.579909] leds-gpio leds: using DT '/leds/led4' for '(default)' GPIO lookup
+[   14.579992] of_get_named_gpiod_flags: parsed 'gpios' property of node '/leds/led4[0]' - status (0)
+[   14.580040] gpio gpiochip0: Persistence not supported for GPIO 23
+[   14.580051] gpio-535 (?): no flags found for GPIO (default)
+[   14.672972] leds-gpio leds: using DT '/leds/led5' for '(default)' GPIO lookup
+[   14.673256] of_get_named_gpiod_flags: parsed 'gpios' property of node '/leds/led5[0]' - status (0)
+[   14.673316] gpio gpiochip0: Persistence not supported for GPIO 24
+[   14.673327] gpio-536 (?): no flags found for GPIO (default)
+[   14.907449] remoteproc remoteproc0: wkup_m3 is available
+[   15.226923] omap_rtc 44e3e000.rtc: registered as rtc0
+[   15.227027] omap_rtc 44e3e000.rtc: setting system clock to 2000-01-01T00:00:00 UTC (946684800)
+[   15.227110] omap_rtc 44e3e000.rtc: using DT '/ocp/interconnect@44c00000/segment@200000/target-module@3e000/rtc@0' for 'wp' GPIO lookup
+[   15.227178] of_get_named_gpiod_flags: can't parse 'wp-gpios' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@3e000/rtc@0[0]'
+[   15.227225] of_get_named_gpiod_flags: can't parse 'wp-gpio' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@3e000/rtc@0[0]'
+[   15.227261] omap_rtc 44e3e000.rtc: using lookup tables for GPIO lookup
+[   15.227272] omap_rtc 44e3e000.rtc: No GPIO consumer wp found
+[   15.247151] omap_wdt: OMAP Watchdog Timer Rev 0x01: initial timeout 60 sec
+[   15.327909] at24 2-0054: supply vcc not found, using dummy regulator
+[   15.376458] at24 2-0055: supply vcc not found, using dummy regulator
+[   15.414970] at24 2-0056: supply vcc not found, using dummy regulator
+[   15.464895] at24 2-0057: supply vcc not found, using dummy regulator
+[   15.495625] am335x-phy-driver 47401300.usb-phy: using DT '/ocp/target-module@47400000/usb-phy@1300' for 'reset' GPIO lookup
+[   15.495709] of_get_named_gpiod_flags: can't parse 'reset-gpios' property of node '/ocp/target-module@47400000/usb-phy@1300[0]'
+[   15.495751] of_get_named_gpiod_flags: can't parse 'reset-gpio' property of node '/ocp/target-module@47400000/usb-phy@1300[0]'
+[   15.495787] am335x-phy-driver 47401300.usb-phy: using lookup tables for GPIO lookup
+[   15.495798] am335x-phy-driver 47401300.usb-phy: No GPIO consumer reset found
+[   15.495809] am335x-phy-driver 47401300.usb-phy: using DT '/ocp/target-module@47400000/usb-phy@1300' for 'vbus-detect' GPIO lookup
+[   15.495836] of_get_named_gpiod_flags: can't parse 'vbus-detect-gpios' property of node '/ocp/target-module@47400000/usb-phy@1300[0]'
+[   15.495865] of_get_named_gpiod_flags: can't parse 'vbus-detect-gpio' property of node '/ocp/target-module@47400000/usb-phy@1300[0]'
+[   15.495888] am335x-phy-driver 47401300.usb-phy: using lookup tables for GPIO lookup
+[   15.495896] am335x-phy-driver 47401300.usb-phy: No GPIO consumer vbus-detect found
+[   15.522247] at24 0-0050: using DT '/ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0/eeprom@50' for 'wp' GPIO lookup
+[   15.522345] of_get_named_gpiod_flags: can't parse 'wp-gpios' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0/eeprom@50[0]'
+[   15.522398] of_get_named_gpiod_flags: can't parse 'wp-gpio' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0/eeprom@50[0]'
+[   15.522441] at24 0-0050: using lookup tables for GPIO lookup
+[   15.522452] at24 0-0050: No GPIO consumer wp found
+[   15.523206] at24 0-0050: 4096 byte 24c32 EEPROM, writable, 1 bytes/write
+[   15.524195] am335x-phy-driver 47401300.usb-phy: dummy supplies not allowed for exclusive requests (id=vbus)
+[   15.941028] input: tps65217_pwrbutton as /devices/platform/ocp/44c00000.interconnect/44c00000.interconnect:segment@200000/44e0b000.target-module/44e0b000.i2c/i2c-0/0-0024/tps65217-pwrbutton/input/input0
+[   16.123790] am335x-phy-driver 47401b00.usb-phy: using DT '/ocp/target-module@47400000/usb-phy@1b00' for 'reset' GPIO lookup
+[   16.123869] of_get_named_gpiod_flags: can't parse 'reset-gpios' property of node '/ocp/target-module@47400000/usb-phy@1b00[0]'
+[   16.123907] of_get_named_gpiod_flags: can't parse 'reset-gpio' property of node '/ocp/target-module@47400000/usb-phy@1b00[0]'
+[   16.123943] am335x-phy-driver 47401b00.usb-phy: using lookup tables for GPIO lookup
+[   16.123954] am335x-phy-driver 47401b00.usb-phy: No GPIO consumer reset found
+[   16.123965] am335x-phy-driver 47401b00.usb-phy: using DT '/ocp/target-module@47400000/usb-phy@1b00' for 'vbus-detect' GPIO lookup
+[   16.123994] of_get_named_gpiod_flags: can't parse 'vbus-detect-gpios' property of node '/ocp/target-module@47400000/usb-phy@1b00[0]'
+[   16.124023] of_get_named_gpiod_flags: can't parse 'vbus-detect-gpio' property of node '/ocp/target-module@47400000/usb-phy@1b00[0]'
+[   16.124046] am335x-phy-driver 47401b00.usb-phy: using lookup tables for GPIO lookup
+[   16.124054] am335x-phy-driver 47401b00.usb-phy: No GPIO consumer vbus-detect found
+[   16.124207] am335x-phy-driver 47401b00.usb-phy: dummy supplies not allowed for exclusive requests (id=vbus)
+[   16.700267] usbcore: registered new interface driver usbfs
+[   16.700364] usbcore: registered new interface driver hub
+[   16.700478] usbcore: registered new device driver usb
+[   17.428823] musb-hdrc musb-hdrc.1: MUSB HDRC host driver
+[   17.428886] musb-hdrc musb-hdrc.1: new USB bus registered, assigned bus number 1
+[   17.539296] usb usb1: New USB device found: idVendor=1d6b, idProduct=0002, bcdDevice=7.04
+[   17.546642] usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[   17.546682] usb usb1: Product: MUSB HDRC host driver
+[   17.546692] usb usb1: Manufacturer: Linux 7.4.0-rc5-next-20261201 musb-hcd
+[   17.546701] usb usb1: SerialNumber: musb-hdrc.1
+[   17.582660] hub 1-0:1.0: USB hub found
+[   17.584370] hub 1-0:1.0: 1 port detected
+[   17.717551] omap-mailbox 480c8000.mailbox: omap mailbox rev 0x400
+[   17.762552] remoteproc remoteproc0: powering up wkup_m3
+[   17.824718] remoteproc remoteproc0: Direct firmware load for am335x-pm-firmware.elf failed with error -2
+[   17.824774] remoteproc remoteproc0: request_firmware failed: -2
+[   17.824789] wkup_m3_ipc 44e11324.wkup_m3_ipc: rproc_boot failed
+[   18.144236] tda998x 0-0070: found TDA19988
+[   20.798192] omap_rng 48310000.rng: Random Number Generator ver. 20
+[   22.035889] [drm] Initialized tilcdc 1.0.0 for 4830e000.lcdc on minor 0
+[   22.037106] tilcdc 4830e000.lcdc: [drm] Cannot find any crtc or sizes
+[   22.041510] tilcdc 4830e000.lcdc: [drm] Cannot find any crtc or sizes
+[   22.595648] omap-aes 53500000.aes: OMAP AES hw accel rev: 3.2
+[   22.623939] omap-aes 53500000.aes: will run requests pump with realtime priority
+[   22.639393] omap-sham 53100000.sham: hw accel on OMAP rev 4.3
+[   22.664928] PM: Cannot get wkup_m3_ipc handle
+[   22.677669] omap-sham 53100000.sham: will run requests pump with realtime priority
+[   22.696363] PM: Cannot get wkup_m3_ipc handle
+[   24.230507] Bluetooth: Core ver 2.22
+[   24.230683] NET: Registered PF_BLUETOOTH protocol family
+[   24.230694] Bluetooth: HCI device and connection manager initialized
+[   24.230728] Bluetooth: HCI socket layer initialized
+[   24.230744] Bluetooth: L2CAP socket layer initialized
+[   24.230774] Bluetooth: SCO socket layer initialized
+[   26.705710] tda998x 0-0070: using DT '/ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0/tda19988@70' for 'nxp,calib' GPIO lookup
+[   26.705841] of_get_named_gpiod_flags: parsed 'nxp,calib-gpios' property of node '/ocp/interconnect@44c00000/segment@200000/target-module@b000/i2c@0/tda19988@70[0]' - status (0)
+[   26.706078] gpio gpiochip0: Persistence not supported for GPIO 25
+[   26.706095] gpio-537 (nxp,calib): no flags found for GPIO nxp,calib
+[   26.722866] gpio-537 (nxp,calib): gpiod_direction_output_nonotify: tried to set a GPIO tied to an IRQ as output
+[   26.727938] PM: Cannot get wkup_m3_ipc handle
+[   26.729422] asoc-simple-card sound: using DT '/sound' for 'simple-audio-card,hp-det' GPIO lookup
+[   26.729479] of_get_named_gpiod_flags: can't parse 'simple-audio-card,hp-det-gpios' property of node '/sound[0]'
+[   26.729509] of_get_named_gpiod_flags: can't parse 'simple-audio-card,hp-det-gpio' property of node '/sound[0]'
+[   26.729531] asoc-simple-card sound: using lookup tables for GPIO lookup
+[   26.729541] asoc-simple-card sound: No GPIO consumer simple-audio-card,hp-det found
+[   26.729553] asoc-simple-card sound: using DT '/sound' for 'simple-audio-card,mic-det' GPIO lookup
+[   26.729574] of_get_named_gpiod_flags: can't parse 'simple-audio-card,mic-det-gpios' property of node '/sound[0]'
+[   26.729596] of_get_named_gpiod_flags: can't parse 'simple-audio-card,mic-det-gpio' property of node '/sound[0]'
+[   26.729611] asoc-simple-card sound: using lookup tables for GPIO lookup
+[   26.729620] asoc-simple-card sound: No GPIO consumer simple-audio-card,mic-det found
+[   26.835468] PM: Cannot get wkup_m3_ipc handle
+[   26.926169] tda9950 0-0034: TDA9950 CEC interface, hardware version 3.3
+[   26.961693] PM: Cannot get wkup_m3_ipc handle
+[   28.223850] userial_init: registered 8 ttyGS* devices
+[   28.460198] rndis_register: configNr = 0
+[   28.557210] udc musb-hdrc.0: binding gadget driver [g_multi]
+[   28.557294] configfs-gadget.g_multi gadget.0: adding 'rndis'/745c50b7 to config 'c'/ee31d7bc
+[   28.570296] configfs-gadget.g_multi gadget.0 usb0: HOST MAC 1c:ba:8c:a2:ed:6c
+[   28.570487] configfs-gadget.g_multi gadget.0 usb0: MAC 1c:ba:8c:a2:ed:70
+[   28.570547] rndis_set_param_medium: 0 0
+[   28.570564] configfs-gadget.g_multi gadget.0: RNDIS: IN/ep1in OUT/ep1out NOTIFY/ep2in
+[   28.570579] configfs-gadget.g_multi gadget.0: adding 'cdc_ethernet'/776afcd4 to config 'c'/ee31d7bc
+[   28.591990] configfs-gadget.g_multi gadget.0 usb1: HOST MAC 1c:ba:8c:a2:ed:6c
+[   28.592033] configfs-gadget.g_multi gadget.0 usb1: MAC 1c:ba:8c:a2:ed:6d
+[   28.593860] configfs-gadget.g_multi gadget.0: CDC Ethernet: IN/ep3in OUT/ep2out NOTIFY/ep4in
+[   28.593898] configfs-gadget.g_multi gadget.0: adding 'acm'/5d79ba44 to config 'c'/ee31d7bc
+[   28.593938] configfs-gadget.g_multi gadget.0: acm ttyGS0: IN/ep5in OUT/ep3out NOTIFY/ep6in
+[   28.597359] PM: Cannot get wkup_m3_ipc handle
+[   29.805990] configfs-gadget.g_multi gadget.0 usb1: eth_open
+[   34.736328] gs_open: ttyGS0 (f0c4f0b7,08ec112c)
+[   34.736476] gs_close: ttyGS0 (f0c4f0b7,08ec112c) ...
+[   34.736498] gs_close: ttyGS0 (f0c4f0b7,08ec112c) done!
+[   34.737678] gs_open: ttyGS0 (91490e58,08ec112c)
+[   34.737783] gs_close: ttyGS0 (91490e58,08ec112c) ...
+[   34.737800] gs_close: ttyGS0 (91490e58,08ec112c) done!
+[   34.870346] gs_open: ttyGS0 (f0c4f0b7,832a8106)
+[   34.870584] gs_close: ttyGS0 (f0c4f0b7,832a8106) ...
+[   34.870606] gs_close: ttyGS0 (f0c4f0b7,832a8106) done!
+[   34.876411] gs_open: ttyGS0 (f0c4f0b7,832a8106)
+[   55.050570] KTAP version 1
+[   55.050609] 1..1
+[   55.050629]     KTAP version 1
+[   55.050637]     # Subtest: linear-ranges-test
+[   55.050653]     # module: test_linear_ranges
+[   55.050668]     1..4
+[   55.051594]     ok 1 range_test_get_value_amount
+[   55.058700]     ok 2 range_test_get_selector_high
+[   55.061625]     ok 3 range_test_get_selector_low
+[   55.063714]     ok 4 range_test_get_value
+[   55.063751] # linear-ranges-test: pass:4 fail:0 skip:0 total:4
+[   55.063763] # Totals: pass:4 fail:0 skip:0 total:4
+[   55.063772] ok 1 linear-ranges-test
+[   65.601520] KTAP version 1
+[   65.601552] 1..1
+[   65.601567]     KTAP version 1
+[   65.601572]     # Subtest: iio-gain-time-scale
+[   65.601584]     # module: iio_test_gts
+[   65.601595]     1..6
+[   65.607094] PM: Cannot get wkup_m3_ipc handle
+[   65.608091]     ok 1 test_init_iio_gts_invalid
+[   65.613853] PM: Cannot get wkup_m3_ipc handle
+[   65.630533]     ok 2 test_iio_gts_find_gain_for_scale_using_time
+[   65.634785] PM: Cannot get wkup_m3_ipc handle
+[   65.638796]     ok 3 test_iio_gts_find_new_gain_sel_by_old_gain_time
+[   65.656665] PM: Cannot get wkup_m3_ipc handle
+[   65.657280]     ok 4 test_iio_find_closest_gain_low
+[   65.661007]     ok 5 test_iio_gts_total_gain_to_scale
+[   65.661515] PM: Cannot get wkup_m3_ipc handle
+[   65.672403] PM: Cannot get wkup_m3_ipc handle
+[   65.677069]     ok 6 test_iio_gts_avail_test
+[   65.677100] # iio-gain-time-scale: pass:6 fail:0 skip:0 total:6
+[   65.677115] # Totals: pass:6 fail:0 skip:0 total:6
+[   65.677123] ok 1 iio-gain-time-scale
+JMXKJOBGSZ 0
+root@arm:~# 
