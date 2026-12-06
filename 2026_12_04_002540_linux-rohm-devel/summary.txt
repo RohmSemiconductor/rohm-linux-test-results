@@ -1,0 +1,52 @@
+BuildBot project: linux-rohm-devel
+Linux version: None
+Commit hash: 3ff323cf35bf8489ab215108f5f6c69b7aa2feab
+
+Kunit test result: test_linear_ranges: PASSED
+
+Kunit test result: iio_test_gts: PASSED
+
+Testing: kx022acr_z sensor
+Test results: kx022acr_z: PASSED
+
+Testing: kx132acr_lbz sensor
+Test results: kx132acr_lbz: PASSED
+
+Testing: bm1390 sensor
+Test results: bm1390: PASSED
+
+Testing: bu27034 sensor
+Test results: bu27034: PASSED
+
+Git bisect state: failed
+0723d51fa973f0204e1c436c08a784b7b1cca795 is the first 'bad' commit
+commit 0723d51fa973f0204e1c436c08a784b7b1cca795
+Author: Matti Vaittinen <mazziesaccount@gmail.com>
+Date:   Thu Nov 26 09:02:45 2026 +0200
+
+    iio: dac: rohm-bd79703: Fix full-scale voltages
+    
+    The BD79702 and BD79703 have a VFS pin which can be used to supply a
+    full-scale voltage to be output with maximum DAC word. The driver
+    assumes this voltage is the full-scale voltage for all of the DAC
+    channels. This, however, is not true.
+    
+    The VFS-pin voltage is only used for the first half of the channels. Eg.
+    on BD79703, channels AO1 and AO2 use VFS, AO3 and, AO4 use the VCC.
+    Similarly, the BD79703 channels AO1, AO2, and, AO3 use VFS, AO4, AO5, and
+    AO6 use the VCC.
+    
+    Fix the driver to use correct full-scale voltages (VCC instead of VFS) on
+    the last channels of the BD79702 and BD79703. The BD79700 and BD79701
+    logic should not be changed.
+    
+    NOTE: This change is visible to the user-space, it makes the scale a
+    per-channel property so the sysFS file out_voltage_scale gets replaced
+    by per-channel variants out_voltageN_scale
+    
+    Fixes: af6aca656a85 ("iio: dac: Support ROHM BD79703 DAC")
+    Signed-off-by: Matti Vaittinen <mazziesaccount@gmail.com>
+
+ drivers/iio/dac/rohm-bd79703.c | 77 ++++++++++++++++++++++++++++--------------
+ 1 file changed, 51 insertions(+), 26 deletions(-)
+
