@@ -36,3 +36,502 @@ Test results: bd96806: PASSED
 Testing: bd72720 PMIC
 Test results: bd72720: PASSED
 
+Git bisect state: failed
+8393801fbfcfb3803eef5b236597a14fa2a1026b is the first 'bad' commit
+commit 8393801fbfcfb3803eef5b236597a14fa2a1026b
+Merge: 48c22793b772 cee8d70a6bb5
+Author: David Hildenbrand (Arm) <david@kernel.org>
+Date:   Mon Nov 30 16:45:51 2026 +0100
+
+    Merge https://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm.git mm-unstable into for-next
+    
+    Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+    
+    # Conflicts:
+    #       include/linux/alloc_tag.h
+    #       mm/khugepaged.c
+    #       mm/vmscan.c
+    
+    # Conflict resolution:
+    #
+    # diff --git a/include/linux/alloc_tag.h b/include/linux/alloc_tag.h
+    # index 21ecfd0238d9..94a62dd55fff 100644
+    # --- a/include/linux/alloc_tag.h
+    # +++ b/include/linux/alloc_tag.h
+    # @@ -139,7 +139,8 @@ static inline bool mem_alloc_profiling_enabled(void)
+    #
+    #  static inline void alloc_tag_set_inaccurate(struct alloc_tag *tag)
+    #  {
+    # -     atomic_or(CODETAG_FLAG_INACCURATE, &tag->ct.flags);
+    # +     if (tag)
+    # +             atomic_or(CODETAG_FLAG_INACCURATE, &tag->ct.flags);
+    #  }
+    #
+    #  static inline bool alloc_tag_is_inaccurate(struct alloc_tag *tag)
+    # @@ -284,20 +285,6 @@ static inline void alloc_tag_sub(union codetag_ref *ref, size_t bytes, const voi
+    #       ref->ct = NULL;
+    #  }
+    #
+    # -<<<<<<< HEAD
+    # -static inline void alloc_tag_set_inaccurate(struct alloc_tag *tag)
+    # -{
+    # -     if (tag)
+    # -             tag->ct.flags |= CODETAG_FLAG_INACCURATE;
+    # -}
+    # -
+    # -static inline bool alloc_tag_is_inaccurate(struct alloc_tag *tag)
+    # -{
+    # -     return !!(tag->ct.flags & CODETAG_FLAG_INACCURATE);
+    # -}
+    # -
+    # -=======
+    # ->>>>>>> akpm/mm-unstable
+    #  #define alloc_tag_record(p)  ((p) = current->alloc_tag)
+    #
+    #  #else /* CONFIG_MEM_ALLOC_PROFILING */
+    # diff --git a/mm/khugepaged.c b/mm/khugepaged.c
+    # index a77235c78a5e..34bb22b73152 100644
+    # --- a/mm/khugepaged.c
+    # +++ b/mm/khugepaged.c
+    # @@ -383,16 +383,11 @@ int hugepage_madvise(struct vm_area_struct *vma,
+    #  {
+    #       switch (advice) {
+    #       case MADV_HUGEPAGE:
+    # -<<<<<<< HEAD
+    #               /* PTE batching doesn't work reliably. */
+    #               if (vma_test_single_mask(vma, VMA_SHADOW_STACK))
+    #                       break;
+    # -             *vm_flags &= ~VM_NOHUGEPAGE;
+    # -             *vm_flags |= VM_HUGEPAGE;
+    # -=======
+    #               vma_flags_clear(vma_flags, VMA_NOHUGEPAGE_BIT);
+    #               vma_flags_set(vma_flags, VMA_HUGEPAGE_BIT);
+    # ->>>>>>> akpm/mm-unstable
+    #               break;
+    #       case MADV_NOHUGEPAGE:
+    #               vma_flags_clear(vma_flags, VMA_HUGEPAGE_BIT);
+    # diff --git a/mm/vmscan.c b/mm/vmscan.c
+    # index 7220d0d5eac8..e49e00438e56 100644
+    # --- a/mm/vmscan.c
+    # +++ b/mm/vmscan.c
+    # @@ -72,122 +72,7 @@
+    #  #include "swap.h"
+    #
+    #  #define CREATE_TRACE_POINTS
+    # -<<<<<<< HEAD
+    # -#include <trace/events/vmscan.h>
+    # -
+    # -struct scan_control {
+    # -     /* How many pages shrink_list() should reclaim */
+    # -     unsigned long nr_to_reclaim;
+    # -
+    # -     /*
+    # -      * Nodemask of nodes allowed by the caller. If NULL, all nodes
+    # -      * are scanned.
+    # -      */
+    # -     const nodemask_t *nodemask;
+    # -
+    # -     /*
+    # -      * The memory cgroup that hit its limit and as a result is the
+    # -      * primary target of this reclaim invocation.
+    # -      */
+    # -     struct mem_cgroup *target_mem_cgroup;
+    # -
+    # -     /*
+    # -      * Scan pressure balancing between anon and file LRUs
+    # -      */
+    # -     unsigned long   anon_cost;
+    # -     unsigned long   file_cost;
+    # -
+    # -     /* Swappiness value for proactive reclaim. Always use sc_swappiness()! */
+    # -     int *proactive_swappiness;
+    # -
+    # -     /* Can active folios be deactivated as part of reclaim? */
+    # -#define DEACTIVATE_ANON 1
+    # -#define DEACTIVATE_FILE 2
+    # -     unsigned int may_deactivate:2;
+    # -     unsigned int force_deactivate:1;
+    # -     unsigned int skipped_deactivate:1;
+    # -
+    # -     /* zone_reclaim_mode, boost reclaim */
+    # -     unsigned int may_writepage:1;
+    # -
+    # -     /* zone_reclaim_mode */
+    # -     unsigned int may_unmap:1;
+    # -
+    # -     /* zone_reclaim_mode, boost reclaim, cgroup restrictions */
+    # -     unsigned int may_swap:1;
+    # -
+    # -     /* Not allow cache_trim_mode to be turned on as part of reclaim? */
+    # -     unsigned int no_cache_trim_mode:1;
+    # -
+    # -     /* Has cache_trim_mode failed at least once? */
+    # -     unsigned int cache_trim_mode_failed:1;
+    # -
+    # -     /* Proactive reclaim invoked by userspace */
+    # -     unsigned int proactive:1;
+    # -
+    # -     /*
+    # -      * Cgroup memory below memory.low is protected as long as we
+    # -      * don't threaten to OOM. If any cgroup is reclaimed at
+    # -      * reduced force or passed over entirely due to its memory.low
+    # -      * setting (memcg_low_skipped), and nothing is reclaimed as a
+    # -      * result, then go back for one more cycle that reclaims the protected
+    # -      * memory (memcg_low_reclaim) to avert OOM.
+    # -      */
+    # -     unsigned int memcg_low_reclaim:1;
+    # -     unsigned int memcg_low_skipped:1;
+    # -
+    # -     /* Shared cgroup tree walk failed, rescan the whole tree */
+    # -     unsigned int memcg_full_walk:1;
+    # -
+    # -     unsigned int hibernation_mode:1;
+    # -
+    # -     /* One of the zones is ready for compaction */
+    # -     unsigned int compaction_ready:1;
+    # -
+    # -     /* The allocation may not steal from other migratetypes' blocks */
+    # -     unsigned int nofragment:1;
+    # -
+    # -     /* There is easily reclaimable cold cache in the current node */
+    # -     unsigned int cache_trim_mode:1;
+    # -
+    # -     /* The file folios on the current node are dangerously low */
+    # -     unsigned int file_is_tiny:1;
+    # -
+    # -     /* Always discard instead of demoting to lower tier memory */
+    # -     unsigned int no_demotion:1;
+    # -
+    # -     /* Allocation order */
+    # -     s8 order;
+    # -
+    # -     /* Scan (total_size >> priority) pages at once */
+    # -     s8 priority;
+    # -
+    # -     /* The highest zone to isolate folios for reclaim from */
+    # -     s8 reclaim_idx;
+    # -
+    # -     /* This context's GFP mask */
+    # -     gfp_t gfp_mask;
+    # -
+    # -     /* Incremented by the number of inactive pages that were scanned */
+    # -     unsigned long nr_scanned;
+    # -
+    # -     /* Number of pages freed so far during a call to shrink_zones() */
+    # -     unsigned long nr_reclaimed;
+    # -
+    # -     struct {
+    # -             unsigned int dirty;
+    # -             unsigned int congested;
+    # -             unsigned int writeback;
+    # -             unsigned int immediate;
+    # -             unsigned int taken;
+    # -     } nr;
+    # -
+    # -     /* for recording the reclaimed slab by now */
+    # -     struct reclaim_state reclaim_state;
+    # -};
+    # -=======
+    #  #include "trace_vmscan.h"
+    # ->>>>>>> akpm/mm-unstable
+    #
+    #  #ifdef ARCH_HAS_PREFETCHW
+    #  static inline void prefetchw_prev_lru_folio(struct folio *folio,
+
+ Documentation/ABI/testing/sysfs-kernel-mm-damon    |  50 ++
+ Documentation/admin-guide/blockdev/zram.rst        |   4 +-
+ Documentation/admin-guide/mm/damon/lru_sort.rst    | 104 +--
+ Documentation/admin-guide/mm/damon/reclaim.rst     |  51 +-
+ Documentation/admin-guide/mm/damon/start.rst       |  18 +-
+ Documentation/admin-guide/mm/damon/stat.rst        |  14 +-
+ Documentation/admin-guide/mm/damon/usage.rst       |  95 +-
+ Documentation/admin-guide/mm/hugetlbpage.rst       |   5 +-
+ Documentation/admin-guide/mm/slab.rst              |   2 +-
+ Documentation/admin-guide/mm/userfaultfd.rst       |  98 ++-
+ Documentation/core-api/memory-allocation.rst       |   2 +-
+ Documentation/dev-tools/kmsan.rst                  |   8 +-
+ Documentation/filesystems/proc.rst                 |   1 +
+ Documentation/mm/allocation-profiling.rst          |  73 ++
+ Documentation/mm/damon/api.rst                     |   2 +-
+ Documentation/mm/damon/design.rst                  | 171 ++--
+ Documentation/mm/damon/maintainer-profile.rst      |  59 +-
+ .../damon/monitoring_intervals_tuning_example.rst  |  28 +-
+ Documentation/mm/hugetlbfs_reserv.rst              |  30 +-
+ Documentation/mm/multigen_lru.rst                  |   4 +-
+ Documentation/mm/vmemmap_dedup.rst                 |   3 +-
+ Documentation/mm/zsmalloc.rst                      |  26 +-
+ Documentation/translations/zh_CN/mm/zsmalloc.rst   |   2 +-
+ MAINTAINERS                                        |  45 +-
+ arch/arm/include/asm/word-at-a-time.h              |   5 +
+ arch/arm64/include/asm/pgtable.h                   |   6 +
+ arch/arm64/include/asm/vmalloc.h                   |  12 +-
+ arch/arm64/include/asm/word-at-a-time.h            |   4 +
+ arch/arm64/mm/hugetlbpage.c                        |   5 +-
+ arch/arm64/mm/mmu.c                                |  32 +-
+ arch/loongarch/include/asm/pgalloc.h               |  48 -
+ arch/loongarch/mm/init.c                           |   7 +-
+ arch/m68k/include/asm/mcf_pgalloc.h                |   5 +-
+ arch/m68k/mm/motorola.c                            |   2 +-
+ arch/mips/include/asm/pgalloc.h                    |  40 -
+ arch/parisc/include/asm/pgalloc.h                  |  17 -
+ arch/powerpc/include/asm/book3s/64/radix.h         |  12 -
+ arch/powerpc/include/asm/nohash/32/pte-8xx.h       |   4 +
+ arch/powerpc/include/asm/word-at-a-time.h          |   4 +
+ arch/powerpc/kvm/book3s_64_vio.c                   |   6 +-
+ arch/powerpc/kvm/book3s_hv_uvmem.c                 |  10 +-
+ arch/powerpc/mm/book3s64/mmu_context.c             |   1 -
+ arch/powerpc/mm/book3s64/pgtable.c                 |   1 -
+ arch/powerpc/mm/book3s64/radix_pgtable.c           |  26 +-
+ arch/powerpc/mm/init_64.c                          |   2 +
+ arch/powerpc/mm/mem.c                              |   5 +-
+ arch/powerpc/mm/nohash/8xx.c                       |  29 +
+ arch/powerpc/mm/pgtable-frag.c                     |   2 -
+ arch/riscv/include/asm/word-at-a-time.h            |   4 +
+ arch/riscv/mm/init.c                               |   5 +-
+ arch/s390/configs/debug_defconfig                  |   1 -
+ arch/s390/configs/defconfig                        |   1 -
+ arch/s390/include/asm/pgalloc.h                    |   4 -
+ arch/s390/include/asm/tlb.h                        |   5 +-
+ arch/s390/include/asm/word-at-a-time.h             |   4 +
+ arch/s390/mm/init.c                                |   5 +-
+ arch/s390/mm/pgalloc.c                             |   4 +-
+ arch/sh/mm/pgtable.c                               |   2 +-
+ arch/sparc/mm/init_64.c                            |   1 -
+ arch/x86/include/asm/word-at-a-time.h              |   4 +
+ arch/x86/kernel/cpu/sgx/virt.c                     |  15 +-
+ arch/x86/mm/hugetlbpage.c                          |   2 +-
+ arch/x86/mm/init_64.c                              |   5 +-
+ arch/x86/mm/pat/set_memory.c                       |  10 +-
+ arch/x86/mm/pgtable.c                              |   5 +-
+ crypto/acompress.c                                 |  18 +-
+ drivers/block/zram/backend_842.c                   |   6 +-
+ drivers/block/zram/backend_deflate.c               |  98 ++-
+ drivers/block/zram/backend_lz4.c                   |  89 +-
+ drivers/block/zram/backend_lz4hc.c                 | 107 +--
+ drivers/block/zram/backend_lzo.c                   |   6 +-
+ drivers/block/zram/backend_lzorle.c                |   6 +-
+ drivers/block/zram/backend_zstd.c                  | 133 ++-
+ drivers/block/zram/zcomp.c                         | 298 ++++++-
+ drivers/block/zram/zcomp.h                         |  53 +-
+ drivers/block/zram/zram_drv.c                      | 326 ++++---
+ drivers/block/zram/zram_drv.h                      |  37 +-
+ drivers/gpu/drm/ci/arm.config                      |   2 +-
+ drivers/gpu/drm/ci/arm64.config                    |   2 +-
+ drivers/gpu/drm/ci/x86_64.config                   |   2 +-
+ drivers/hv/mshv_vtl_main.c                         |  14 +-
+ drivers/misc/bcm-vk/bcm_vk_dev.c                   |  20 +-
+ drivers/ptp/ptp_vmclock.c                          |  19 +-
+ drivers/soc/aspeed/aspeed-lpc-ctrl.c               |  20 +-
+ drivers/soc/aspeed/aspeed-p2a-ctrl.c               |  22 +-
+ drivers/soc/qcom/rmtfs_mem.c                       |  22 +-
+ drivers/tee/tee_shm.c                              |  14 +-
+ drivers/vhost/vdpa.c                               |  23 +-
+ drivers/xen/privcmd.c                              |  11 +-
+ drivers/xen/xenbus/xenbus_dev_backend.c            |  14 +-
+ drivers/xen/xenfs/xenstored.c                      |  14 +-
+ fs/afs/server.c                                    |   1 +
+ fs/coredump.c                                      |  16 +-
+ fs/hugetlbfs/inode.c                               |  20 +-
+ fs/proc/task_mmu.c                                 | 103 ++-
+ fs/udf/file.c                                      |   8 +-
+ include/asm-generic/codetag.lds.h                  |  14 +-
+ include/asm-generic/pgalloc.h                      |  41 +-
+ include/asm-generic/tlb.h                          |   7 +-
+ include/linux/alloc_tag.h                          | 119 ++-
+ include/linux/cma.h                                |   5 +-
+ include/linux/codetag.h                            |   5 +-
+ include/linux/damon.h                              |  61 +-
+ include/linux/huge_mm.h                            |   4 +-
+ include/linux/hugetlb.h                            |  17 +
+ include/linux/kmsan.h                              |   2 +
+ include/linux/ksm.h                                |   4 +-
+ include/linux/leafops.h                            |  51 ++
+ include/linux/memcontrol.h                         |  61 +-
+ include/linux/memory_hotplug.h                     |   8 +-
+ include/linux/mempolicy.h                          |   5 +-
+ include/linux/mm.h                                 | 117 +--
+ include/linux/mm_inline.h                          |  24 +-
+ include/linux/mm_types.h                           |  14 +-
+ include/linux/mmap_lock.h                          |  42 +-
+ include/linux/mmzone.h                             |  22 +-
+ include/linux/oom.h                                |   9 +
+ include/linux/page_ext.h                           |  61 +-
+ include/linux/pgtable.h                            |  29 +
+ include/linux/swap_ops.h                           |  10 +
+ include/linux/userfaultfd_k.h                      |   9 +-
+ include/linux/vmemmap-optimization.h               |  37 +-
+ include/linux/vmstat.h                             |   8 +-
+ include/linux/zsmalloc.h                           |  36 +-
+ include/linux/zswap.h                              |   6 +
+ include/trace/events/alloc_tag.h                   | 122 +++
+ include/trace/events/mmflags.h                     |   9 +-
+ include/uapi/linux/alloc_tag.h                     |  37 +-
+ kernel/events/core.c                               |  26 +-
+ kernel/events/uprobes.c                            |  12 +-
+ lib/Kconfig.kmsan                                  |   1 +
+ lib/test_hmm.c                                     |  44 +-
+ lib/test_maple_tree.c                              |  13 +
+ lib/test_xarray.c                                  |  64 ++
+ lib/xarray.c                                       |  13 +-
+ mm/Kconfig                                         |  22 +-
+ mm/Makefile                                        |   2 +
+ mm/alloc_tag.c                                     | 167 +++-
+ mm/arch_numa.c                                     |   2 +-
+ mm/backing-dev.c                                   |   3 +-
+ mm/cma.c                                           | 328 +++----
+ mm/compaction.c                                    |  14 +-
+ mm/damon/Kconfig                                   |  43 +-
+ mm/damon/core.c                                    | 194 +++-
+ mm/damon/ops-common.c                              |  16 +-
+ mm/damon/ops-common.h                              |   2 +-
+ mm/damon/paddr.c                                   |  25 +-
+ mm/damon/reclaim.c                                 |  14 +-
+ mm/damon/stat.c                                    |   5 +-
+ mm/damon/sysfs-schemes.c                           |  24 +-
+ mm/damon/sysfs.c                                   | 511 ++++++++++-
+ mm/damon/tests/.kunitconfig                        |   4 +
+ mm/damon/tests/core-kunit.h                        | 294 ++++++-
+ mm/damon/tests/paddr-kunit.h                       |  56 ++
+ mm/damon/tests/sysfs-kunit.h                       |   2 +-
+ mm/damon/tests/vaddr-kunit.h                       |   2 +-
+ mm/damon/vaddr.c                                   |  47 +-
+ mm/filemap.c                                       |  51 +-
+ mm/hmm.c                                           |   9 +-
+ mm/huge_memory.c                                   |  33 +-
+ mm/hugetlb.c                                       | 709 ++++++++-------
+ mm/hugetlb_cgroup.c                                |  34 +-
+ mm/hugetlb_cma.c                                   |   9 +-
+ mm/hugetlb_internal.h                              |  24 +
+ mm/hugetlb_sysfs.c                                 |   2 +-
+ mm/hugetlb_vmemmap.c                               | 447 ++++------
+ mm/hugetlb_vmemmap.h                               |  34 +-
+ mm/hwpoison-inject.c                               |   1 +
+ mm/internal.h                                      |  42 +-
+ mm/kasan/kasan_test_c.c                            |  24 +
+ mm/kfence/core.c                                   |   6 +-
+ mm/khugepaged.c                                    |  19 +-
+ mm/kmemleak.c                                      |  55 +-
+ mm/kmsan/shadow.c                                  | 199 +++--
+ mm/ksm.c                                           |   9 +-
+ mm/list_lru.c                                      |   2 +-
+ mm/madvise.c                                       |  77 +-
+ mm/memcontrol.c                                    | 338 +++----
+ mm/memfd.c                                         |  17 +
+ mm/memory-failure.c                                |  17 +
+ mm/memory-failure.h                                |  36 +
+ mm/memory.c                                        |  20 +-
+ mm/memory_hotplug.c                                |  17 +-
+ mm/mempolicy.c                                     |  18 +-
+ mm/memremap.c                                      |   4 +-
+ mm/mlock.c                                         |  29 +-
+ mm/mm_init.c                                       | 278 +++---
+ mm/mm_init.h                                       |  13 +-
+ mm/mmap.c                                          |  17 +-
+ mm/mmap_lock.c                                     |  10 +-
+ mm/mmu_gather.c                                    |  16 +-
+ mm/mprotect.c                                      |  48 +-
+ mm/mremap.c                                        | 173 ++--
+ mm/msync.c                                         |   4 +-
+ mm/nommu.c                                         |   1 +
+ mm/oom_kill.c                                      |   8 +-
+ mm/page-writeback.c                                |  11 +-
+ mm/page_alloc.c                                    |   7 +-
+ mm/page_ext.c                                      | 221 ++---
+ mm/page_io.c                                       |  94 +-
+ mm/page_owner.c                                    |   2 +-
+ mm/page_vma_mapped.c                               |   1 +
+ mm/pagewalk.c                                      |   2 +-
+ mm/percpu.c                                        | 144 ++-
+ mm/readahead.c                                     |   8 +-
+ mm/rmap.c                                          |   5 +-
+ mm/shmem.c                                         |  11 +
+ mm/shrinker.c                                      |   2 +-
+ mm/shrinker_debug.c                                |   5 +
+ mm/slub.c                                          |   6 +-
+ mm/sparse-vmemmap.c                                |  84 +-
+ mm/sparse.c                                        |   6 +-
+ mm/swap.h                                          |  25 +
+ mm/swap_state.c                                    |  11 +-
+ mm/swap_table.h                                    |  14 +
+ mm/swapfile.c                                      |  25 +-
+ mm/tests/vmstat_kunit.c                            | 157 ++++
+ include/trace/events/vmscan.h => mm/trace_vmscan.h | 198 ++++-
+ mm/truncate.c                                      |  10 +-
+ mm/userfaultfd.c                                   | 153 ++--
+ mm/vma.c                                           |  75 +-
+ mm/vma.h                                           |   7 +-
+ mm/vma_exec.c                                      |  22 +-
+ mm/vmalloc.c                                       | 302 +++++--
+ mm/vmpressure.c                                    |  18 +-
+ mm/vmscan.c                                        | 767 ++++++++--------
+ mm/vmscan.h                                        | 135 +++
+ mm/workingset.c                                    |  11 +-
+ mm/zsmalloc.c                                      | 373 ++++----
+ mm/zswap.c                                         | 265 ++++--
+ security/apparmor/lsm.c                            |   2 +-
+ security/integrity/ima/ima_main.c                  |   2 +-
+ security/ipe/hooks.c                               |   2 +-
+ security/selinux/hooks.c                           |  14 +-
+ security/selinux/selinuxfs.c                       |  24 +-
+ tools/mm/.gitignore                                |   2 +
+ tools/mm/Makefile                                  |   2 +
+ tools/mm/memory-failure/hwpoison-panic.c           | 359 ++++++++
+ tools/mm/page_owner_sort.c                         |   3 +-
+ tools/mm/thpmaps                                   |   6 +-
+ .../selftests/alloc_tag/allocinfo_ioctl_test.c     | 115 ++-
+ tools/testing/selftests/cgroup/test_zswap.c        |   2 +
+ .../selftests/cpu-hotplug/cpu-on-off-test.sh       |   2 +-
+ .../selftests/damon/damos_apply_interval.py        |   2 -
+ tools/testing/selftests/damon/damos_quota.py       |   7 +-
+ tools/testing/selftests/damon/sysfs.py             |  12 +-
+ tools/testing/selftests/damon/sysfs.sh             |  52 ++
+ .../selftests/damon/sysfs_no_op_commit_break.py    |   1 -
+ .../sysfs_update_schemes_tried_regions_hang.py     |   1 -
+ tools/testing/selftests/memfd/memfd_test.c         |  16 +-
+ .../selftests/memory-hotplug/mem-on-off-test.sh    |   2 +-
+ tools/testing/selftests/mm/Makefile                |   2 +
+ tools/testing/selftests/mm/cow.c                   |   2 +-
+ tools/testing/selftests/mm/folio_split_race_test.c |   2 +-
+ tools/testing/selftests/mm/guard-regions.c         |  10 +-
+ tools/testing/selftests/mm/hmm-tests.c             |  26 +-
+ tools/testing/selftests/mm/hugetlb-mremap.c        |  69 +-
+ tools/testing/selftests/mm/khugepaged.c            |  89 +-
+ tools/testing/selftests/mm/khugepaged_race.c       |   2 +-
+ tools/testing/selftests/mm/khugepaged_sync_check.c |   2 +-
+ .../testing/selftests/mm/ksft_madv_cold_pageout.sh |   4 +
+ tools/testing/selftests/mm/ksm_tests.c             |  16 +-
+ tools/testing/selftests/mm/madv_cold_pageout.c     | 971 +++++++++++++++++++++
+ tools/testing/selftests/mm/madv_populate.c         |   5 +
+ tools/testing/selftests/mm/memory-failure.c        | 128 ++-
+ tools/testing/selftests/mm/migration.c             |   8 +-
+ tools/testing/selftests/mm/mkdirty.c               |   2 +-
+ tools/testing/selftests/mm/mlock2-tests.c          | 198 ++++-
+ tools/testing/selftests/mm/mremap_test.c           |  64 +-
+ tools/testing/selftests/mm/pagemap_ioctl.c         |  63 +-
+ tools/testing/selftests/mm/prctl_thp_disable.c     |   4 +-
+ tools/testing/selftests/mm/process_madv.c          |   2 +-
+ tools/testing/selftests/mm/protection_keys.c       |  20 +-
+ tools/testing/selftests/mm/run_vmtests.sh          |  42 +-
+ tools/testing/selftests/mm/soft-dirty.c            |   2 +-
+ tools/testing/selftests/mm/split_huge_page_test.c  |   2 +-
+ tools/testing/selftests/mm/transhuge-stress.c      |  25 +-
+ tools/testing/selftests/mm/uffd-common.c           |   8 +-
+ tools/testing/selftests/mm/uffd-unit-tests.c       | 423 ++++++++-
+ tools/testing/selftests/mm/uffd-wp-mremap.c        |  19 +-
+ tools/testing/selftests/mm/vm_util.c               |  71 +-
+ tools/testing/selftests/mm/vm_util.h               |  38 +-
+ .../powerpc/primitives/linux/instrumented.h        |   3 +
+ tools/testing/selftests/proc/proc-maps-race.c      |  89 +-
+ tools/testing/vma/include/dup.h                    |  20 +-
+ 285 files changed, 10265 insertions(+), 4548 deletions(-)
+ create mode 100644 include/trace/events/alloc_tag.h
+ create mode 100644 mm/damon/tests/paddr-kunit.h
+ create mode 100644 mm/memory-failure.h
+ create mode 100644 mm/tests/vmstat_kunit.c
+ rename include/trace/events/vmscan.h => mm/trace_vmscan.h (75%)
+ create mode 100644 mm/vmscan.h
+ create mode 100644 tools/mm/memory-failure/hwpoison-panic.c
+ create mode 100755 tools/testing/selftests/mm/ksft_madv_cold_pageout.sh
+ create mode 100644 tools/testing/selftests/mm/madv_cold_pageout.c
+ create mode 100644 tools/testing/selftests/powerpc/primitives/linux/instrumented.h
+
