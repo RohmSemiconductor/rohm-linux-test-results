@@ -1,0 +1,51 @@
+BuildBot project: linux-next
+Linux version: next-20261215
+Commit hash: 25e3826fd0e2526f64bf8b664a2da5ea970c2ef0
+
+Kunit test result: test_linear_ranges: PASSED
+
+Kunit test result: iio_test_gts: PASSED
+
+Testing: kx022acr_z sensor
+Test results: kx022acr_z: PASSED
+
+Testing: kx132acr_lbz sensor
+Test results: kx132acr_lbz: PASSED
+
+Testing: bm1390 sensor
+Test results: bm1390: PASSED
+
+Testing: bu27034 sensor
+Test results: bu27034: PASSED
+
+Git bisect state: failed
+ad3bee5c582e95754ac483f00dbeed882b9eb5dc is the first 'bad' commit
+commit ad3bee5c582e95754ac483f00dbeed882b9eb5dc
+Author: Keegan Freyhof <keegan.freyhof@broadcom.com>
+Date:   Tue Nov 10 09:49:42 2026 -0800
+
+    bnxt_en: Map HWRM_ERR_CODE_PF_UNAVAILABLE to -ECOMM
+    
+    The current use of -ENODEV for both PCI being disabled and FW's
+    HWRM_ERR_CODE_PF_UNAVAILABLE errors makes it impossible for the
+    caller to distinguish between the 2 errors.  As a result, a disabled
+    VF device will cause the driver to pointlessly retry setting L2
+    filters believing that the PF is down.
+    
+    Fix it by using -ECOMM instead for HWRM_ERR_CODE_PF_UNAVAILABLE
+    which means that the FW is failing the command on the VF because the
+    PF is down.  This new -ECOMM error code which is more accurate will
+    now propagate to userspace instead of -ENODEV on some VF failure
+    paths when the PF is down.
+    
+    Fixes: 662c9b22f5b5 ("bnxt_en: improve VF error messages when PF is unavailable")
+    Reviewed-by: Kalesh AP <kalesh-anakkur.purayil@broadcom.com>
+    Signed-off-by: Keegan Freyhof <keegan.freyhof@broadcom.com>
+    Signed-off-by: Michael Chan <michael.chan@broadcom.com>
+    Link: https://patch.msgid.link/20261110174943.2106347-2-michael.chan@broadcom.com
+    Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+
+ drivers/net/ethernet/broadcom/bnxt/bnxt.c      | 14 +++++++-------
+ drivers/net/ethernet/broadcom/bnxt/bnxt_hwrm.c |  4 +++-
+ 2 files changed, 10 insertions(+), 8 deletions(-)
+
